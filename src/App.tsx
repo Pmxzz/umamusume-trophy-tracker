@@ -14,8 +14,8 @@ import { pct } from "./lib/format";
 type Tab = "tracker" | "shelf" | "planner" | "sparks" | "about";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "tracker", label: "Tracker" },
   { id: "shelf", label: "Shelf" },
+  { id: "tracker", label: "Tracker" },
   { id: "planner", label: "Planner" },
   { id: "sparks", label: "Sparks" },
   { id: "about", label: "Notes" },
@@ -23,7 +23,7 @@ const TABS: { id: Tab; label: string }[] = [
 
 export default function App() {
   const initial = useMemo(() => loadSave(), []);
-  const [tab, setTab] = useState<Tab>("tracker");
+  const [tab, setTab] = useState<Tab>("shelf");
   const [progress, setProgress] = useState<Progress>(initial.progress);
   const [selectedId, setSelectedId] = useState(
     initial.selectedUmaId && characters.some((character) => character.id === initial.selectedUmaId) ? initial.selectedUmaId : "1001",
