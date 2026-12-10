@@ -50,8 +50,8 @@ describe("inheritance thresholds", () => {
     const mayano = umas.filter((uma) => uma.name === "Mayano Top Gun");
     expect(mayano.length).toBeGreaterThan(0);
     for (const uma of mayano) {
-      expect(uma.aptitudes.dirt).toBe("E");
-      expect(uma.aptitudes.mile).toBe("D");
+      expect(uma.aptitudes?.dirt).toBe("E");
+      expect(uma.aptitudes?.mile).toBe("D");
     }
     const dirt = need("dirt", "E", "A");
     const mile = need("mile", "D", "A");
