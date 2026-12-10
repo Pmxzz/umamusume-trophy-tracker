@@ -69,6 +69,16 @@ export function calendarRank(trophy: Pick<Trophy, "years" | "month" | "half">): 
   return year * 1000 + trophy.month * 10 + (trophy.half === "early" ? 0 : 1);
 }
 
+/** Case-insensitive substring match on the English name, short name, racecourse, and Japanese name when present. */
+export function trophyMatches(trophy: Trophy, query: string): boolean {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  const nameJa = (trophy as Trophy & { nameJa?: string }).nameJa;
+  return [trophy.name, trophy.short, trophy.track, nameJa].some(
+    (part) => typeof part === "string" && part.toLowerCase().includes(q),
+  );
+}
+
 export function pct(done: number, total: number): string {
   if (total <= 0 || done <= 0) return "0%";
   const value = Math.round((1000 * done) / total) / 10;

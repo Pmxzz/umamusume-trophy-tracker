@@ -3,9 +3,10 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
 import type { Progress, RaceGrade, Surface, Distance, Trophy, Year } from "../lib/types";
-import { calendarRank, courseLabel, directionLabel, pct, whenLabel } from "../lib/format";
+import { calendarRank, courseLabel, directionLabel, pct, trophyMatches, whenLabel } from "../lib/format";
 import { countUnlocked } from "../lib/storage";
 import { TrophyArt } from "./TrophyGlyph";
+import { TrophySearch } from "./TrophySearch";
 import { UmaFace } from "./UmaFace";
 
 type SortUma = "name" | "completion" | "remaining";
@@ -33,6 +34,7 @@ export function Tracker({
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
+  const [trophyQuery, setTrophyQuery] = useState("");
   const [grades, setGrades] = useState<Set<RaceGrade>>(new Set());
   const [surfaces, setSurfaces] = useState<Set<Surface>>(new Set());
   const [distances, setDistances] = useState<Set<Distance>>(new Set());
@@ -48,6 +50,7 @@ export function Tracker({
       if (surfaces.size && !surfaces.has(trophy.surface)) return false;
       if (distances.size && !distances.has(trophy.distanceCategory)) return false;
       if (years.size && !trophy.years.some((year) => years.has(year))) return false;
+      if (!trophyMatches(trophy, trophyQuery)) return false;
       return true;
     });
     const gradeRank = { G1: 0, G2: 1, G3: 2 };
@@ -58,7 +61,19 @@ export function Tracker({
       return a.roomOrder - b.roomOrder;
     });
     return list;
-  }, [trophies, grades, surfaces, distances, years, sortTrophy]);
+  }, [trophies, grades, surfaces, distances, years, sortTrophy, trophyQuery]);
+
+  const scopedTrophyCount = useMemo(
+    () =>
+      trophies.filter((trophy) => {
+        if (grades.size && !grades.has(trophy.grade)) return false;
+        if (surfaces.size && !surfaces.has(trophy.surface)) return false;
+        if (distances.size && !distances.has(trophy.distanceCategory)) return false;
+        if (years.size && !trophy.years.some((year) => years.has(year))) return false;
+        return true;
+      }).length,
+    [trophies, grades, surfaces, distances, years],
+  );
 
   const filteredUmas = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -96,7 +111,10 @@ export function Tracker({
     overscan: 8,
   });
 
-  const detail = trophies.find((trophy) => trophy.id === selectedTrophy) ?? null;
+  const visibleTrophyId = filteredTrophies.some((trophy) => trophy.id === selectedTrophy)
+    ? selectedTrophy
+    : (filteredTrophies[0]?.id ?? null);
+  const detail = trophies.find((trophy) => trophy.id === visibleTrophyId) ?? null;
   const visibleDone = filteredUmas.reduce(
     (sum, uma) => sum + filteredTrophies.filter((trophy) => progress[uma.id]?.[trophy.id]).length,
     0,
@@ -119,6 +137,12 @@ export function Tracker({
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search character"
           aria-label="Search trainees"
+        />
+        <TrophySearch
+          value={trophyQuery}
+          onChange={setTrophyQuery}
+          matched={filteredTrophies.length}
+          total={scopedTrophyCount}
         />
         <div className="chips" role="group" aria-label="Grade">
           {GRADES.map((grade) => (
@@ -228,7 +252,7 @@ export function Tracker({
                 return (
                   <button
                     key={trophy.id}
-                    className={`col-head grade-${trophy.grade} ${selectedTrophy === trophy.id ? "is-selected" : ""}`}
+                    className={`col-head grade-${trophy.grade} ${visibleTrophyId === trophy.id ? "is-selected" : ""}`}
                     style={{ transform: `translateX(${col.start}px)`, width: col.size }}
                     onClick={() => setSelectedTrophy(trophy.id)}
                     title={trophy.name}

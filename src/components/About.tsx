@@ -8,7 +8,9 @@ export function About() {
       <h3>Shelf</h3>
       <p>
         Pick a character and click a trophy to mark it won or still locked. Won trophies stay in color. Locked ones are
-        grey. G1, G2, and G3 each start on their own row, in career-calendar order. Per row sets how many trophies sit
+        grey. G1, G2, and G3 each start on their own row, in career-calendar order. Each grade header has Complete
+        all and Clear all. After you confirm, they mark every trophy of that grade won or locked for the selected
+        character, including races a search is hiding. Per row sets how many trophies sit
         on a shelf (3 to 20). Auto-fit chooses a count that fits the window. Sprite size is Room, Medium, or Compact.
         In Compact, the name shows when you hover.
       </p>

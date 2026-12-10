@@ -6,8 +6,8 @@ import { Shelf } from "./components/Shelf";
 import { PlannerPanel } from "./components/PlannerPanel";
 import { SparkPanel } from "./components/SparkPanel";
 import { About } from "./components/About";
-import type { Progress, SaveFile, ShelfDensity, TargetGrade } from "./lib/types";
-import { downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
+import type { Progress, RaceGrade, SaveFile, ShelfDensity, TargetGrade } from "./lib/types";
+import { applyGrade, downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
 import { pct } from "./lib/format";
 
 type Tab = "tracker" | "shelf" | "planner" | "sparks" | "about";
@@ -81,6 +81,11 @@ export default function App() {
       else row[trophyId] = true;
       return { ...current, [umaId]: row };
     });
+  }
+
+  function setGrade(characterId: string, grade: RaceGrade, won: boolean) {
+    const ids = trophies.filter((trophy) => trophy.grade === grade).map((trophy) => trophy.id);
+    setProgress((current) => applyGrade(current, characterId, ids, won));
   }
 
   function onImport(file: File) {
@@ -183,6 +188,7 @@ export default function App() {
           selectedId={selectedId}
           onSelect={setSelectedId}
           onToggle={toggle}
+          onSetGrade={setGrade}
           shelfColumns={shelfColumns}
           shelfDensity={shelfDensity}
           onShelfColumns={setShelfColumns}

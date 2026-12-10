@@ -85,6 +85,16 @@ export function countUnlocked(progress: Progress, umaId: string): number {
   return Object.keys(progress[umaId] ?? {}).length;
 }
 
+/** Mark every listed trophy won or locked for one character. Other characters and other trophies stay as they are. */
+export function applyGrade(progress: Progress, characterId: string, trophyIds: readonly string[], won: boolean): Progress {
+  const row = { ...(progress[characterId] ?? {}) };
+  for (const id of trophyIds) {
+    if (won) row[id] = true;
+    else delete row[id];
+  }
+  return { ...progress, [characterId]: row };
+}
+
 export function isTarget(value: string | undefined): value is TargetGrade {
   return value === "A" || value === "B";
 }

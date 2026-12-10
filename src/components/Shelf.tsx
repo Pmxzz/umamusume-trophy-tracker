@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
 import type { Distance, Progress, RaceGrade, ShelfDensity, Surface, Trophy } from "../lib/types";
-import { calendarRank, pct } from "../lib/format";
+import { calendarRank, pct, trophyMatches } from "../lib/format";
 import { TrophyArt } from "./TrophyGlyph";
+import { TrophySearch } from "./TrophySearch";
 import { UmaFace, UmaPicker } from "./UmaFace";
 
 const GRADE_ORDER: RaceGrade[] = ["G1", "G2", "G3"];
@@ -21,6 +22,7 @@ export function Shelf({
   selectedId,
   onSelect,
   onToggle,
+  onSetGrade,
   shelfColumns,
   shelfDensity,
   onShelfColumns,
@@ -32,12 +34,14 @@ export function Shelf({
   selectedId: string;
   onSelect: (id: string) => void;
   onToggle: (characterId: string, trophyId: string) => void;
+  onSetGrade: (characterId: string, grade: RaceGrade, won: boolean) => void;
   shelfColumns: number | "auto";
   shelfDensity: ShelfDensity;
   onShelfColumns: (value: number | "auto") => void;
   onShelfDensity: (value: ShelfDensity) => void;
 }) {
   const [query, setQuery] = useState("");
+  const [trophyQuery, setTrophyQuery] = useState("");
   const [grade, setGrade] = useState<RaceGrade | "all">("all");
   const [surface, setSurface] = useState<Surface | "all">("all");
   const [distance, setDistance] = useState<Distance | "all">("all");
@@ -48,10 +52,11 @@ export function Shelf({
     const q = query.trim().toLowerCase();
     return characters.filter((item) => !q || characterHaystack(item).includes(q));
   }, [characters, query]);
-  const shown = trophies
+  const scoped = trophies
     .filter((trophy) => (grade === "all" ? true : trophy.grade === grade))
     .filter((trophy) => (surface === "all" ? true : trophy.surface === surface))
     .filter((trophy) => (distance === "all" ? true : trophy.distanceCategory === distance));
+  const shown = scoped.filter((trophy) => trophyMatches(trophy, trophyQuery));
   const sections = GRADE_ORDER.map((raceGrade) =>
     shown
       .filter((trophy) => trophy.grade === raceGrade)
@@ -67,6 +72,16 @@ export function Shelf({
   const columns = auto ? fitted.cols : shelfColumns;
   const sprite = auto ? fitted.sprite : DENSITY[shelfDensity].sprite;
 
+  function askGrade(raceGrade: RaceGrade, won: boolean) {
+    const count = trophies.filter((trophy) => trophy.grade === raceGrade).length;
+    const action = won ? "Complete" : "Clear";
+    const effect = won ? "won" : "locked";
+    const ok = window.confirm(
+      `${action} all ${count} ${raceGrade} trophies for ${character.name}? This marks every ${raceGrade} ${effect}, including races hidden by the search.`,
+    );
+    if (ok) onSetGrade(character.id, raceGrade, won);
+  }
+
   useEffect(() => {
     const el = roomRef.current;
     if (!el) return;
@@ -81,6 +96,7 @@ export function Shelf({
     <section className="panel shelf-panel">
       <div className="toolbar">
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
+        <TrophySearch value={trophyQuery} onChange={setTrophyQuery} matched={shown.length} total={scoped.length} />
         <UmaPicker label="Trophy shelf" options={matches} selected={character} onSelect={onSelect} />
         <label className="field">
           Grade
@@ -159,9 +175,20 @@ export function Shelf({
           ["--shelf-pad" as string]: `${DENSITY[shelfDensity].pad}px`,
         }}
       >
+        {sections.length === 0 && <p className="shelf-empty">No trophies match this search.</p>}
         {sections.map((group) => (
           <section className="shelf-grade" key={group[0].grade} aria-label={group[0].grade}>
-            <h3 className={`shelf-grade-label grade-${group[0].grade}`}>{group[0].grade}</h3>
+            <div className="shelf-grade-head">
+              <h3 className={`shelf-grade-label grade-${group[0].grade}`}>{group[0].grade}</h3>
+              <div className="grade-actions">
+                <button type="button" onClick={() => askGrade(group[0].grade, true)}>
+                  Complete all
+                </button>
+                <button type="button" onClick={() => askGrade(group[0].grade, false)}>
+                  Clear all
+                </button>
+              </div>
+            </div>
             {chunk(group, columns).map((row, index) => (
               <div className="shelf-row" key={index} data-grade={group[0].grade}>
                 {row.map((trophy) => {
