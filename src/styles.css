@@ -187,6 +187,13 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
   padding: 12px 10px 6px;
   box-shadow: var(--shadow);
 }
+.shelf-grade-label {
+  margin: 2px 6px 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.room.is-compact .shelf-grade-label { font-size: 10px; margin-bottom: -2px; }
 .shelf-row {
   display: grid;
   grid-template-columns: repeat(var(--shelf-cols), minmax(0, 1fr));

@@ -2,9 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
 import type { Distance, Progress, RaceGrade, ShelfDensity, Surface, Trophy } from "../lib/types";
-import { pct } from "../lib/format";
+import { calendarRank, pct } from "../lib/format";
 import { TrophyArt, useTrophyArt } from "./TrophyGlyph";
 import { UmaFace, UmaPicker } from "./UmaFace";
+
+const GRADE_ORDER: RaceGrade[] = ["G1", "G2", "G3"];
 
 const DENSITY: Record<ShelfDensity, { sprite: number; label: number; gap: number; bar: number; pad: number }> = {
   room: { sprite: 112, label: 14, gap: 10, bar: 8, pad: 8 },
@@ -49,15 +51,19 @@ export function Shelf({
   const shown = trophies
     .filter((trophy) => (grade === "all" ? true : trophy.grade === grade))
     .filter((trophy) => (surface === "all" ? true : trophy.surface === surface))
-    .filter((trophy) => (distance === "all" ? true : trophy.distanceCategory === distance))
-    .slice()
-    .sort((a, b) => a.roomOrder - b.roomOrder);
+    .filter((trophy) => (distance === "all" ? true : trophy.distanceCategory === distance));
+  const sections = GRADE_ORDER.map((raceGrade) =>
+    shown
+      .filter((trophy) => trophy.grade === raceGrade)
+      .slice()
+      .sort((a, b) => calendarRank(a) - calendarRank(b) || a.name.localeCompare(b.name)),
+  ).filter((group) => group.length > 0);
   const done = shown.filter((trophy) => progress[character.id]?.[trophy.id]).length;
   const trophyArt = useTrophyArt();
   const auto = shelfColumns === "auto";
   const fitted = useMemo(
-    () => fitShelf(shown.length, box.w, box.h, shelfDensity),
-    [shown.length, box.w, box.h, shelfDensity],
+    () => fitShelf(sections.map((group) => group.length), box.w, box.h, shelfDensity),
+    [sections, box.w, box.h, shelfDensity],
   );
   const columns = auto ? fitted.cols : shelfColumns;
   const sprite = auto ? fitted.sprite : DENSITY[shelfDensity].sprite;
@@ -140,7 +146,7 @@ export function Shelf({
       <p className="summary-line">
         <UmaFace id={character.base.id} name={character.name} /> {character.name}
         {character.region === "jp" && <span className="jp-badge">JP</span>} · {done}/{shown.length} on this shelf ·{" "}
-        {pct(done, shown.length)} · {columns} per row
+        {pct(done, shown.length)} · {columns} per row · G1, then G2, then G3, in calendar order
       </p>
       <div
         className={`room ${trophyArt === "original" ? "is-original" : "is-basic"} ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
@@ -154,42 +160,49 @@ export function Shelf({
           ["--shelf-pad" as string]: `${DENSITY[shelfDensity].pad}px`,
         }}
       >
-        {chunk(shown, columns).map((row, index) => (
-          <div className="shelf-row" key={index}>
-            {row.map((trophy) => {
-              const on = Boolean(progress[character.id]?.[trophy.id]);
-              return (
-                <button
-                  key={trophy.id}
-                  className={`shelf-slot ${on ? "is-open" : "is-locked"}`}
-                  onClick={() => onToggle(character.id, trophy.id)}
-                  aria-pressed={on}
-                  title={trophy.name}
-                >
-                  <span className="spot" />
-                  <TrophyArt id={trophy.id} grade={trophy.grade} locked={!on} variant="shelf" />
-                  <span className="shelf-name">{trophy.short}</span>
-                </button>
-              );
-            })}
-          </div>
+        {sections.map((group) => (
+          <section className="shelf-grade" key={group[0].grade} aria-label={group[0].grade}>
+            <h3 className={`shelf-grade-label grade-${group[0].grade}`}>{group[0].grade}</h3>
+            {chunk(group, columns).map((row, index) => (
+              <div className="shelf-row" key={index} data-grade={group[0].grade}>
+                {row.map((trophy) => {
+                  const on = Boolean(progress[character.id]?.[trophy.id]);
+                  return (
+                    <button
+                      key={trophy.id}
+                      className={`shelf-slot ${on ? "is-open" : "is-locked"}`}
+                      onClick={() => onToggle(character.id, trophy.id)}
+                      aria-pressed={on}
+                      title={trophy.name}
+                    >
+                      <span className="spot" />
+                      <TrophyArt id={trophy.id} grade={trophy.grade} locked={!on} variant="shelf" />
+                      <span className="shelf-name">{trophy.short}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </section>
         ))}
       </div>
     </section>
   );
 }
 
-function fitShelf(count: number, width: number, height: number, density: ShelfDensity): { cols: number; sprite: number } {
+function fitShelf(groups: number[], width: number, height: number, density: ShelfDensity): { cols: number; sprite: number } {
   const spec = DENSITY[density];
-  const safeCount = Math.max(1, count);
+  const counts = groups.filter((count) => count > 0);
+  const safeCount = Math.max(1, counts.reduce((sum, count) => sum + count, 0));
   if (width < 80 || height < 80) return { cols: 3, sprite: spec.sprite };
   const labelBlock = density === "compact" ? 0 : spec.label + 4;
   const extra = spec.bar + spec.pad * 2 + spec.gap + labelBlock;
+  const heading = counts.length * (density === "compact" ? 16 : 22);
   let best = { cols: 3, sprite: -1 };
   for (let cols = 3; cols <= safeCount; cols += 1) {
-    const rows = Math.ceil(safeCount / cols);
+    const rows = counts.reduce((sum, count) => sum + Math.ceil(count / cols), 0);
     const byWidth = width / cols - 8;
-    const byHeight = height / rows - extra;
+    const byHeight = (height - heading) / rows - extra;
     const sprite = Math.floor(Math.min(spec.sprite, byWidth, byHeight));
     if (sprite > best.sprite) best = { cols, sprite };
     if (sprite >= spec.sprite) return { cols, sprite: spec.sprite };
