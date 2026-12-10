@@ -3,7 +3,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Progress, RaceGrade, Surface, Distance, Trophy, Uma, Year } from "../lib/types";
 import { calendarRank, courseLabel, directionLabel, pct, umaLabel, whenLabel } from "../lib/format";
 import { countUnlocked } from "../lib/storage";
-import { TrophyGlyph } from "./TrophyGlyph";
+import { TrophyArt } from "./TrophyGlyph";
 
 type SortUma = "name" | "completion" | "remaining";
 type SortTrophy = "room" | "calendar" | "grade" | "name";
@@ -195,7 +195,7 @@ export function Tracker({
 
       {detail && (
         <div className="detail-strip">
-          <TrophyGlyph grade={detail.grade} locked={false} />
+            <TrophyArt id={detail.id} grade={detail.grade} locked={false} variant="detail" />
           <div>
             <strong>
               {detail.grade} · {detail.name}
@@ -264,7 +264,7 @@ export function Tracker({
                           aria-label={`${umaLabel(uma)} ${trophy.name} ${on ? "unlocked" : "locked"}`}
                           onClick={() => onToggle(uma.id, trophy.id)}
                         >
-                          <TrophyGlyph grade={trophy.grade} locked={!on} />
+                          <TrophyArt id={trophy.id} grade={trophy.grade} locked={!on} variant="grid" />
                         </button>
                       );
                     })}

@@ -80,6 +80,7 @@ export default defineConfig({
     target: "es2022",
     cssCodeSplit: false,
     modulePreload: false,
+    assetsInlineLimit: 1024 * 1024,
     rollupOptions: {
       output: {
         inlineDynamicImports: true,

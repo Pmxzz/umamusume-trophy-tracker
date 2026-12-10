@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { Distance, Progress, RaceGrade, Surface, Trophy, Uma } from "../lib/types";
 import { pct, umaLabel } from "../lib/format";
-import { TrophyGlyph } from "./TrophyGlyph";
+import { TrophyArt } from "./TrophyGlyph";
 
 export function Shelf({
   umas,
@@ -93,7 +93,7 @@ export function Shelf({
                   aria-pressed={on}
                 >
                   <span className="spot" />
-                  <TrophyGlyph grade={trophy.grade} locked={!on} />
+                  <TrophyArt id={trophy.id} grade={trophy.grade} locked={!on} variant="shelf" />
                   <span className="shelf-name">{trophy.short}</span>
                 </button>
               );
