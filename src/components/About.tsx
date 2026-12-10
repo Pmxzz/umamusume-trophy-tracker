@@ -8,7 +8,8 @@ export function About() {
       <h3>Shelf</h3>
       <p>
         Pick a character and click a trophy to mark it won or still locked. Won trophies stay in color. Locked ones are
-        grey. G1, G2, and G3 each start on their own row, in career-calendar order. Each grade header has Complete
+        grey. G1, G2, and G3 each start on their own row. Sort is Calendar (career order) or In-game (the trophy
+        room’s order), and that choice stays in this browser. Each grade header has Complete
         all and Clear all. After you confirm, they mark every trophy of that grade won or locked for the selected
         character, including races a search is hiding. Per row sets how many trophies sit
         on a shelf (3 to 20). Auto-fit chooses a count that fits the window. Sprite size is Room, Medium, or Compact.
@@ -50,7 +51,9 @@ export function About() {
       </p>
       <p>
         Calendar and List are the same plan. Already-won races can appear grey on the calendar, but they are not
-        targets. If you toggle a trophy after building a plan, the page asks you to build it again.
+        targets. Hide won trophies takes those grey races off the calendar and the list. The unlocked count stays
+        the same, and the choice is remembered in this browser. If you toggle a trophy after building a plan, the
+        page asks you to build it again.
       </p>
       <p>
         Aptitudes normally follow the original outfit. When outfits disagree, a Training as menu appears. On Global

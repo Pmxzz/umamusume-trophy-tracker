@@ -1,19 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
-import type { Distance, Progress, RaceGrade, ShelfDensity, Surface, Trophy } from "../lib/types";
+import type { Distance, Progress, RaceGrade, ShelfDensity, ShelfSort, Surface, Trophy } from "../lib/types";
+import { byDispOrder } from "../lib/disp-order";
 import { calendarRank, pct, trophyMatches } from "../lib/format";
+import { fitShelf, SHELF_DENSITY } from "../lib/shelf";
 import { TrophyArt } from "./TrophyGlyph";
 import { TrophySearch } from "./TrophySearch";
 import { UmaFace, UmaPicker } from "./UmaFace";
 
 const GRADE_ORDER: RaceGrade[] = ["G1", "G2", "G3"];
-
-const DENSITY: Record<ShelfDensity, { sprite: number; label: number; gap: number; bar: number; pad: number }> = {
-  room: { sprite: 112, label: 14, gap: 10, bar: 8, pad: 8 },
-  medium: { sprite: 64, label: 11, gap: 6, bar: 6, pad: 4 },
-  compact: { sprite: 42, label: 11, gap: 3, bar: 4, pad: 2 },
-};
 
 export function Shelf({
   characters,
@@ -25,8 +21,10 @@ export function Shelf({
   onSetGrade,
   shelfColumns,
   shelfDensity,
+  shelfSort,
   onShelfColumns,
   onShelfDensity,
+  onShelfSort,
 }: {
   characters: Character[];
   trophies: Trophy[];
@@ -37,8 +35,10 @@ export function Shelf({
   onSetGrade: (characterId: string, grade: RaceGrade, won: boolean) => void;
   shelfColumns: number | "auto";
   shelfDensity: ShelfDensity;
+  shelfSort: ShelfSort;
   onShelfColumns: (value: number | "auto") => void;
   onShelfDensity: (value: ShelfDensity) => void;
+  onShelfSort: (value: ShelfSort) => void;
 }) {
   const [query, setQuery] = useState("");
   const [trophyQuery, setTrophyQuery] = useState("");
@@ -61,16 +61,17 @@ export function Shelf({
     shown
       .filter((trophy) => trophy.grade === raceGrade)
       .slice()
-      .sort((a, b) => calendarRank(a) - calendarRank(b) || a.name.localeCompare(b.name)),
+      .sort(shelfSort === "ingame" ? byDispOrder : byCalendar),
   ).filter((group) => group.length > 0);
   const done = shown.filter((trophy) => progress[character.id]?.[trophy.id]).length;
   const auto = shelfColumns === "auto";
+  const layoutKey = GRADE_ORDER.map((raceGrade) => scoped.filter((trophy) => trophy.grade === raceGrade).length).join(",");
   const fitted = useMemo(
-    () => fitShelf(sections.map((group) => group.length), box.w, box.h, shelfDensity),
-    [sections, box.w, box.h, shelfDensity],
+    () => fitShelf(layoutKey.split(",").map(Number), box.w, box.h, shelfDensity),
+    [layoutKey, box.w, box.h, shelfDensity],
   );
   const columns = auto ? fitted.cols : shelfColumns;
-  const sprite = auto ? fitted.sprite : DENSITY[shelfDensity].sprite;
+  const sprite = auto ? fitted.sprite : SHELF_DENSITY[shelfDensity].sprite;
 
   function askGrade(raceGrade: RaceGrade, won: boolean) {
     const count = trophies.filter((trophy) => trophy.grade === raceGrade).length;
@@ -127,6 +128,13 @@ export function Shelf({
         </label>
       </div>
       <div className="shelf-controls">
+        <label className="field">
+          Sort
+          <select value={shelfSort} aria-label="Shelf sort" onChange={(event) => onShelfSort(event.target.value as ShelfSort)}>
+            <option value="calendar">Calendar</option>
+            <option value="ingame">In-game</option>
+          </select>
+        </label>
         <label className="field shelf-slider">
           Per row
           <span className="slider-line">
@@ -161,7 +169,8 @@ export function Shelf({
       <p className="summary-line">
         <UmaFace id={character.base.id} name={character.name} /> {character.name}
         {character.region === "jp" && <span className="jp-badge">JP</span>} · {done}/{shown.length} on this shelf ·{" "}
-        {pct(done, shown.length)} · {columns} per row · G1, then G2, then G3, in calendar order
+        {pct(done, shown.length)} · {columns} per row · G1, then G2, then G3,{" "}
+        {shelfSort === "ingame" ? "in the in-game trophy room order" : "in calendar order"}
       </p>
       <div
         className={`room ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
@@ -169,10 +178,10 @@ export function Shelf({
         style={{
           ["--shelf-cols" as string]: columns,
           ["--shelf-sprite" as string]: `${sprite}px`,
-          ["--shelf-label" as string]: `${DENSITY[shelfDensity].label}px`,
-          ["--shelf-gap" as string]: `${DENSITY[shelfDensity].gap}px`,
-          ["--shelf-bar" as string]: `${DENSITY[shelfDensity].bar}px`,
-          ["--shelf-pad" as string]: `${DENSITY[shelfDensity].pad}px`,
+          ["--shelf-label" as string]: `${SHELF_DENSITY[shelfDensity].label}px`,
+          ["--shelf-gap" as string]: `${SHELF_DENSITY[shelfDensity].gap}px`,
+          ["--shelf-bar" as string]: `${SHELF_DENSITY[shelfDensity].bar}px`,
+          ["--shelf-pad" as string]: `${SHELF_DENSITY[shelfDensity].pad}px`,
         }}
       >
         {sections.length === 0 && <p className="shelf-empty">No trophies match this search.</p>}
@@ -216,24 +225,8 @@ export function Shelf({
   );
 }
 
-function fitShelf(groups: number[], width: number, height: number, density: ShelfDensity): { cols: number; sprite: number } {
-  const spec = DENSITY[density];
-  const counts = groups.filter((count) => count > 0);
-  const safeCount = Math.max(1, counts.reduce((sum, count) => sum + count, 0));
-  if (width < 80 || height < 80) return { cols: 3, sprite: spec.sprite };
-  const labelBlock = density === "compact" ? 0 : spec.label + 4;
-  const extra = spec.bar + spec.pad * 2 + spec.gap + labelBlock;
-  const heading = counts.length * (density === "compact" ? 16 : 22);
-  let best = { cols: 3, sprite: -1 };
-  for (let cols = 3; cols <= safeCount; cols += 1) {
-    const rows = counts.reduce((sum, count) => sum + Math.ceil(count / cols), 0);
-    const byWidth = width / cols - 8;
-    const byHeight = (height - heading) / rows - extra;
-    const sprite = Math.floor(Math.min(spec.sprite, byWidth, byHeight));
-    if (sprite > best.sprite) best = { cols, sprite };
-    if (sprite >= spec.sprite) return { cols, sprite: spec.sprite };
-  }
-  return { cols: best.cols, sprite: Math.max(16, best.sprite) };
+function byCalendar(a: Trophy, b: Trophy): number {
+  return calendarRank(a) - calendarRank(b) || a.name.localeCompare(b.name);
 }
 
 function chunk<T>(items: T[], size: number): T[][] {

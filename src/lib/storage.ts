@@ -1,6 +1,6 @@
 import { umas } from "../data";
 import { migrateProgress, migrateSelection } from "./characters";
-import type { Progress, SaveFile, ShelfDensity, TargetGrade } from "./types";
+import type { Progress, SaveFile, ShelfDensity, ShelfSort, TargetGrade } from "./types";
 
 const KEY = "umamusume-trophy-tracker-v1";
 
@@ -65,6 +65,8 @@ function normalizeSave(parsed: Partial<SaveFile>): SaveFile {
     showJapan: parsed.showJapan === true,
     shelfColumns: readShelfColumns(parsed.shelfColumns),
     shelfDensity: readShelfDensity(parsed.shelfDensity),
+    shelfSort: readShelfSort(parsed.shelfSort),
+    hideWon: parsed.hideWon === true,
   };
 }
 
@@ -74,6 +76,10 @@ export function readShelfColumns(value: unknown): number | "auto" {
     return Math.min(20, Math.max(3, Math.round(value)));
   }
   return 3;
+}
+
+export function readShelfSort(value: unknown): ShelfSort {
+  return value === "ingame" ? "ingame" : "calendar";
 }
 
 export function readShelfDensity(value: unknown): ShelfDensity {

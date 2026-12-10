@@ -3,6 +3,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
 import type { Progress, RaceGrade, Surface, Distance, Trophy, Year } from "../lib/types";
+import { byDispOrder } from "../lib/disp-order";
 import { calendarRank, courseLabel, directionLabel, pct, trophyMatches, whenLabel } from "../lib/format";
 import { countUnlocked } from "../lib/storage";
 import { TrophyArt } from "./TrophyGlyph";
@@ -10,7 +11,7 @@ import { TrophySearch } from "./TrophySearch";
 import { UmaFace } from "./UmaFace";
 
 type SortUma = "name" | "completion" | "remaining";
-type SortTrophy = "room" | "calendar" | "grade" | "name";
+type SortTrophy = "room" | "calendar" | "grade" | "ingame" | "name";
 
 const GRADES: RaceGrade[] = ["G1", "G2", "G3"];
 const SURFACES: Surface[] = ["turf", "dirt"];
@@ -58,6 +59,7 @@ export function Tracker({
       if (sortTrophy === "name") return a.name.localeCompare(b.name);
       if (sortTrophy === "grade") return gradeRank[a.grade] - gradeRank[b.grade] || a.roomOrder - b.roomOrder;
       if (sortTrophy === "calendar") return calendarRank(a) - calendarRank(b) || a.name.localeCompare(b.name);
+      if (sortTrophy === "ingame") return gradeRank[a.grade] - gradeRank[b.grade] || byDispOrder(a, b);
       return a.roomOrder - b.roomOrder;
     });
     return list;
@@ -204,6 +206,7 @@ export function Tracker({
           Trophies
           <select value={sortTrophy} onChange={(event) => setSortTrophy(event.target.value as SortTrophy)}>
             <option value="room">Trophy room</option>
+            <option value="ingame">In-game</option>
             <option value="calendar">Calendar</option>
             <option value="grade">Grade</option>
             <option value="name">Name</option>

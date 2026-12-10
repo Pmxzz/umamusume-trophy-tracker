@@ -69,6 +69,12 @@ export type SaveFile = {
   shelfColumns?: number | "auto";
   /** Absent means the in-game room size. */
   shelfDensity?: ShelfDensity;
+  /** Absent means career-calendar order within each grade. */
+  shelfSort?: ShelfSort;
+  /** Absent or false keeps already-won races visible (grey) on the planner. */
+  hideWon?: boolean;
 };
+
+export type ShelfSort = "calendar" | "ingame";
 
 export type ShelfDensity = "room" | "medium" | "compact";

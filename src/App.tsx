@@ -6,7 +6,7 @@ import { Shelf } from "./components/Shelf";
 import { PlannerPanel } from "./components/PlannerPanel";
 import { SparkPanel } from "./components/SparkPanel";
 import { About } from "./components/About";
-import type { Progress, RaceGrade, SaveFile, ShelfDensity, TargetGrade } from "./lib/types";
+import type { Progress, RaceGrade, SaveFile, ShelfDensity, ShelfSort, TargetGrade } from "./lib/types";
 import { applyGrade, downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
 import { pct } from "./lib/format";
 
@@ -33,6 +33,8 @@ export default function App() {
   const [showJapan, setShowJapan] = useState(initial.showJapan === true);
   const [shelfColumns, setShelfColumns] = useState<number | "auto">(initial.shelfColumns ?? 3);
   const [shelfDensity, setShelfDensity] = useState<ShelfDensity>(initial.shelfDensity ?? "room");
+  const [shelfSort, setShelfSort] = useState<ShelfSort>(initial.shelfSort ?? "calendar");
+  const [hideWon, setHideWon] = useState(initial.hideWon === true);
   const [notice, setNotice] = useState("");
   const visibleCharacters = useMemo(
     () => characters.filter((character) => showJapan || character.region !== "jp"),
@@ -51,10 +53,12 @@ export default function App() {
       showJapan,
       shelfColumns,
       shelfDensity,
+      shelfSort,
+      hideWon,
       trainingOutfitId,
     };
     writeSave(save);
-  }, [progress, selectedId, target, affinity, showJapan, shelfColumns, shelfDensity, trainingOutfitId]);
+  }, [progress, selectedId, target, affinity, showJapan, shelfColumns, shelfDensity, shelfSort, hideWon, trainingOutfitId]);
 
   useEffect(() => {
     if (!visibleCharacters.some((character) => character.id === selectedId)) {
@@ -100,6 +104,8 @@ export default function App() {
         setShowJapan(save.showJapan === true);
         if (save.shelfColumns) setShelfColumns(save.shelfColumns);
         if (save.shelfDensity) setShelfDensity(save.shelfDensity);
+        if (save.shelfSort) setShelfSort(save.shelfSort);
+        setHideWon(save.hideWon === true);
         setNotice("Backup imported. It replaced the checklists in this browser.");
       } catch (reason) {
         setNotice(reason instanceof Error ? reason.message : "Could not read that file.");
@@ -137,6 +143,8 @@ export default function App() {
                 showJapan,
                 shelfColumns,
                 shelfDensity,
+                shelfSort,
+                hideWon,
                 trainingOutfitId,
               })
             }
@@ -191,8 +199,10 @@ export default function App() {
           onSetGrade={setGrade}
           shelfColumns={shelfColumns}
           shelfDensity={shelfDensity}
+          shelfSort={shelfSort}
           onShelfColumns={setShelfColumns}
           onShelfDensity={setShelfDensity}
+          onShelfSort={setShelfSort}
         />
       )}
       {selectedCharacter && trainingOutfit && (
@@ -207,6 +217,8 @@ export default function App() {
             showJapan={showJapan}
             target={target}
             progress={progress}
+            hideWon={hideWon}
+            onHideWon={setHideWon}
           />
         </div>
       )}

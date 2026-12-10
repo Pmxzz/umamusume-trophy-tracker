@@ -15,12 +15,14 @@ export function CareerCalendar({
   progress,
   characterId,
   won = [],
+  hideWon = false,
 }: {
   careers: { career: number; races: { trophy: Trophy; year: Year }[] }[];
   trophies: Trophy[];
   progress: Progress;
   characterId: string;
   won?: Trophy[];
+  hideWon?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<{ year: Year; month: number; half: Half } | null>(null);
@@ -31,14 +33,19 @@ export function CareerCalendar({
       placed.set(race.trophy.id, { trophy: race.trophy, year: race.year, career: entry.career });
     }
   }
+  const unlocked = progress[characterId] ?? {};
   const onThisCareer = new Map<string, Trophy>();
   if (career) {
-    for (const race of career.races) onThisCareer.set(turnKey(race.year, race.trophy.month, race.trophy.half), race.trophy);
+    for (const race of career.races) {
+      if (hideWon && unlocked[race.trophy.id]) continue;
+      onThisCareer.set(turnKey(race.year, race.trophy.month, race.trophy.half), race.trophy);
+    }
   }
-  const unlocked = progress[characterId] ?? {};
+  const visibleWon = hideWon ? [] : won;
   const alternatives = open
     ? trophies
         .filter((trophy) => trophy.years.includes(open.year) && trophy.month === open.month && trophy.half === open.half)
+        .filter((trophy) => !(hideWon && unlocked[trophy.id]))
         .sort((a, b) => a.grade.localeCompare(b.grade) || a.name.localeCompare(b.name))
     : [];
 
@@ -76,7 +83,7 @@ export function CareerCalendar({
                 year={year}
                 half={half}
                 onThisCareer={onThisCareer}
-                won={won}
+                won={visibleWon}
                 open={open}
                 onOpen={setOpen}
               />

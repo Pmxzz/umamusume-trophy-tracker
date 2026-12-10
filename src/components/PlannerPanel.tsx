@@ -29,6 +29,8 @@ export function PlannerPanel({
   showJapan,
   target,
   progress,
+  hideWon,
+  onHideWon,
 }: {
   characters: Character[];
   trophies: Trophy[];
@@ -39,6 +41,8 @@ export function PlannerPanel({
   showJapan: boolean;
   target: TargetGrade;
   progress: Progress;
+  hideWon: boolean;
+  onHideWon: (value: boolean) => void;
 }) {
   const won = progress[character.id] ?? {};
   const wonKey = useMemo(
@@ -112,6 +116,10 @@ export function PlannerPanel({
             </select>
           </label>
         )}
+        <label className="check">
+          <input type="checkbox" checked={hideWon} onChange={(event) => onHideWon(event.target.checked)} />
+          Hide won trophies
+        </label>
         <button className="primary" onClick={compute} disabled={status === "solving" || remaining.length === 0}>
           {status === "solving" ? "Solving…" : remaining.length === 0 ? "Nothing left" : "Build minimum plan"}
         </button>
@@ -187,20 +195,23 @@ export function PlannerPanel({
               progress={progress}
               characterId={character.id}
               won={trophies.filter((trophy) => won[trophy.id])}
+              hideWon={hideWon}
             />
           ) : (
             <div className="career-list">
-              {described.careers.map((career) => (
+              {described.careers.map((career) => {
+                const visibleRaces = hideWon ? career.races.filter((race) => !won[race.trophy.id]) : career.races;
+                return (
                 <article key={career.career} className="career-card">
                   <header>
                     <h3>Career {career.career + 1}</h3>
                     <span>
-                      {career.races.length} races · {career.report.pack.slotsUsed} pink sparks ·{" "}
+                      {visibleRaces.length} races · {career.report.pack.slotsUsed} pink sparks ·{" "}
                       {career.report.pack.inspirationGrades} grades left to inspiration
                     </span>
                   </header>
                   {(["junior", "classic", "senior"] as const).map((year) => {
-                    const races = career.races.filter((race) => race.year === year);
+                    const races = visibleRaces.filter((race) => race.year === year);
                     if (!races.length) return null;
                     return (
                       <div key={year} className="year-block">
@@ -221,7 +232,8 @@ export function PlannerPanel({
                     );
                   })}
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </>
