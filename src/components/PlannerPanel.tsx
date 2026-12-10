@@ -210,31 +210,33 @@ export function PlannerPanel({
                       {career.report.pack.inspirationGrades} grades left to inspiration
                     </span>
                   </header>
-                  {(["junior", "classic", "senior"] as const).map((year) => {
-                    const races = visibleRaces.filter((race) => race.year === year);
-                    if (!races.length) return null;
-                    return (
-                      <div key={year} className="year-block">
-                        <h4>{YEAR_LABEL[year]}</h4>
-                        <ol>
-                          {races.map((race) => (
-                            <li key={race.trophy.id}>
-                              <span className="race-title">
-                                <b className={`grade-${race.trophy.grade}`}>{race.trophy.grade}</b>
-                                <span className="race-name">{race.trophy.name}</span>
-                                <span className="race-when">
-                                  {halfLabel(race.trophy.half)} {MONTHS[race.trophy.month]}
+                  <div className="year-columns">
+                    {(["junior", "classic", "senior"] as const).map((year) => {
+                      const races = visibleRaces.filter((race) => race.year === year);
+                      if (!races.length) return null;
+                      return (
+                        <div key={year} className="year-block">
+                          <h4>{YEAR_LABEL[year]}</h4>
+                          <ol>
+                            {races.map((race) => (
+                              <li key={race.trophy.id}>
+                                <span className="race-title">
+                                  <b className={`grade-${race.trophy.grade}`}>{race.trophy.grade}</b>
+                                  <span className="race-name">{race.trophy.name}</span>
+                                  <span className="race-when">
+                                    {halfLabel(race.trophy.half)} {MONTHS[race.trophy.month]}
+                                  </span>
                                 </span>
-                              </span>
-                              <span className="race-meta">
-                                {SURFACE_LABEL[race.trophy.surface]} {DISTANCE_LABEL[race.trophy.distanceCategory]} {race.trophy.distance}m · {race.trophy.track}
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    );
-                  })}
+                                <span className="race-meta">
+                                  {SURFACE_LABEL[race.trophy.surface]} {DISTANCE_LABEL[race.trophy.distanceCategory]} {race.trophy.distance}m · {race.trophy.track}
+                                </span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </article>
                 );
               })}
