@@ -298,18 +298,20 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .career-list .career-card h3 { font-size: 18px; line-height: 1.2; }
 .career-card h4 { margin: 12px 0 4px; color: var(--accent); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
 .career-list .year-block h4 { margin: 5px 0 1px; font-size: 11px; }
-.year-block ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.year-block ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 1px; }
 .year-block li {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
   font-size: 13px;
-  line-height: 1.35;
-  padding: 1px 0;
+  line-height: 1.2;
+  padding: 1px 0 2px;
 }
-.year-block .race-when { flex: none; width: 7.2rem; color: var(--muted); }
-.year-block .race-name { flex: 1; min-width: 0; }
-.year-block .race-meta { flex: none; color: var(--muted); font-size: 12px; }
+.year-block .race-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.year-block .race-when { color: var(--muted); font-size: 12px; }
+.year-block .race-name { min-width: 0; }
+.year-block .race-meta { margin: 0 0 0 1.9rem; color: var(--muted); font-size: 12px; line-height: 1.15; }
 .grade-G1 { color: var(--gold); }
 .grade-G2 { color: var(--silver); }
 .grade-G3 { color: var(--bronze); }
