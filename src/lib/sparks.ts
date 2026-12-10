@@ -401,7 +401,7 @@ export const ASSUMPTIONS: { title: string; body: string }[] = [
   },
   {
     title: "Two legacies, three pink sparks each",
-    body: "You borrow two legacies. Each legacy is one parent plus that parent’s two parents, and each of those three veterans has exactly one pink spark of 1–3★. A legacy is therefore at most 3 sparks and 9★, and a career is at most 6 sparks and 18★. The parent slot uses the parent proc rate. Each grandparent slot uses half of that. The panel fills those six slots. It minimizes grades still missing, then stars you have to farm, then slots used. If the full budget needs more than six sparks, one or more aptitudes are left short on purpose and the remainder is assigned to inspiration.",
+    body: "You borrow two legacies. Each legacy is one parent plus that parent’s two parents, and each of those three veterans has exactly one pink spark of 1–3★. A legacy is therefore at most 3 sparks and 9★, and a career is at most 6 sparks and 18★. A rank and B rank are two alternative goals for that same pair of legacies, not four legacies. The parent slot uses the parent proc rate. Each grandparent slot uses half of that. The panel fills those six slots for each goal. It minimizes grades still missing, then stars you have to farm, then slots used. If the full budget needs more than six sparks, one or more aptitudes are left short on purpose and the remainder is assigned to inspiration.",
   },
   {
     title: "Inspiration procs are probabilistic",

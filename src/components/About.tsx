@@ -65,8 +65,9 @@ export function About() {
       <p>
         Pink sparks raise Turf, Dirt, distance, and running style. A career borrows two legacies. Each legacy is
         one parent and that parent’s two parents, so it holds 3 pink sparks of up to 3★ each: 9★ per legacy, and 6
-        sparks / 18★ per career. The schedule is grouped to minimize sparks for Target A. Target B is scored on that
-        same schedule, and both numbers are shown as A | B.
+        sparks / 18★ per career. A rank and B rank are two alternative goals, and each one uses those same two
+        legacies. The schedule is grouped to minimize sparks for A rank. B rank is scored on that same schedule, and
+        both are shown as A rank | B rank.
       </p>
       <p>
         At career start, the stars you bring raise an aptitude by one grade at 1–3 stars, two at 4–6, three at 7–9,

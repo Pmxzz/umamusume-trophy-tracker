@@ -146,7 +146,8 @@ export function SparkPanel({
 
       <p className="summary-line">
         {unlockedCount} of {trophies.length} already unlocked, {remaining.length} remaining. Races are grouped to
-        minimize sparks for Target A, and Target B is scored on that same schedule. Aptitudes follow{" "}
+        minimize sparks for an A-rank goal. The B-rank goal is scored on that same schedule. Each goal uses your 2
+        legacies. Aptitudes follow{" "}
         {choices.length > 1 ? outfit.outfit : `the original outfit, ${character.base.outfit}`}.
       </p>
       {remaining.length === 0 && (
@@ -178,23 +179,23 @@ export function SparkPanel({
         <>
           <div className="stat-row">
             <article>
-              <span>Pink sparks across all careers · A | B</span>
+              <span>Pink sparks across all careers · A rank | B rank</span>
               <strong>
                 {totals.a.sparks} | {totals.b.sparks}
               </strong>
               <em>
-                {reports.minimumRuns} careers · 6 per career · {reports.styleA.label} for A, {reports.styleB.label} for B
+                {reports.minimumRuns} careers · 6 per career · {reports.styleA.label} for A rank, {reports.styleB.label} for B rank
               </em>
             </article>
             <article>
-              <span>Stars across all careers · A | B</span>
+              <span>Stars across all careers · A rank | B rank</span>
               <strong>
                 {totals.a.stars} | {totals.b.stars}
               </strong>
               <em>each career at most 18★ · each legacy at most 9★</em>
             </article>
             <article>
-              <span>Grades still up to chance · A | B</span>
+              <span>Grades still up to chance · A rank | B rank</span>
               <strong>
                 {totals.a.inspire} | {totals.b.inspire}
               </strong>
@@ -212,7 +213,8 @@ export function SparkPanel({
                   {reports.careers.map((career) => (
                     <th key={career.career}>
                       C{career.career + 1}
-                      <br />A | B
+                      <br />
+                      A rank | B rank
                     </th>
                   ))}
                 </tr>
@@ -230,24 +232,29 @@ export function SparkPanel({
               </tbody>
             </table>
           </div>
+          <p className="spark-note">Two alternative goals — each uses your 2 legacies.</p>
           <div className="spark-grid">
             {reports.careers.map((career) => (
               <article key={career.career} className="career-card spark-mini">
                 <header>
                   <h3>Career {career.career + 1}</h3>
-                  <span>
-                    A {career.a.pack.slotsUsed}/6 · {career.a.pack.starsBrought}/18★ · B {career.b.pack.slotsUsed}/6 ·{" "}
-                    {career.b.pack.starsBrought}/18★ · {career.a.pack.inspirationGrades}|{career.b.pack.inspirationGrades} left
-                  </span>
                 </header>
+                <h4 className="spark-aim">
+                  Aim for A rank — {career.a.pack.starsBrought}/18★
+                  {career.a.pack.inspirationGrades > 0 ? ` · ${career.a.pack.inspirationGrades} left` : ""}
+                </h4>
                 {career.a.pack.legacies.map((legacy) => (
                   <p key={`a-${legacy.index}`} className="spark-line">
-                    A {legacyText(legacy)}
+                    {legacyText(legacy)}
                   </p>
                 ))}
+                <h4 className="spark-aim">
+                  Aim for B rank — {career.b.pack.starsBrought}/18★
+                  {career.b.pack.inspirationGrades > 0 ? ` · ${career.b.pack.inspirationGrades} left` : ""}
+                </h4>
                 {career.b.pack.legacies.map((legacy) => (
                   <p key={`b-${legacy.index}`} className="spark-line">
-                    B {legacyText(legacy)}
+                    {legacyText(legacy)}
                   </p>
                 ))}
               </article>
