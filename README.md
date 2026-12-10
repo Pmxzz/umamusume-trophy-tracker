@@ -1,6 +1,10 @@
 # Umamusume Completionist Tracker
 
-A fan-made tracker for graded-race trophies in **Umamusume: Pretty Derby** (Global). It is a single static page: a trophy shelf, a character spreadsheet, a minimum-career planner, and a pink-spark calculator. Checklists stay in this browser. You can export and import them as JSON.
+The tracker is live at <https://pmxzz.github.io/umamusume-trophy-tracker/>.
+
+[Download the latest release](https://github.com/Pmxzz/umamusume-trophy-tracker/releases/latest)
+
+A fan-made tracker for graded-race trophies in **Umamusume: Pretty Derby** (Global). It is a single static page: a trophy shelf, a character spreadsheet, a minimum-career planner, and a pink-spark calculator. Checklists stay in this browser. You can export and import them as JSON. The release zip works offline: unzip it and double-click `index.html`.
 
 This project is not affiliated with Cygames. Umamusume and its art belong to their owners.
 
