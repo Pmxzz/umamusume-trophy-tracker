@@ -69,6 +69,9 @@ export type SaveFile = {
   shelfColumns?: number | "auto";
   /** Absent means the in-game room size. */
   shelfDensity?: ShelfDensity;
+  /** Absent means the cropped in-game sprites. */
+  trophyArt?: TrophyArtMode;
 };
 
 export type ShelfDensity = "room" | "medium" | "compact";
+export type TrophyArtMode = "original" | "basic";

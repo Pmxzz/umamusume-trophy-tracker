@@ -3,7 +3,7 @@ import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
 import type { Distance, Progress, RaceGrade, ShelfDensity, Surface, Trophy } from "../lib/types";
 import { pct } from "../lib/format";
-import { TrophyArt } from "./TrophyGlyph";
+import { TrophyArt, useTrophyArt } from "./TrophyGlyph";
 import { UmaFace, UmaPicker } from "./UmaFace";
 
 const DENSITY: Record<ShelfDensity, { sprite: number; label: number; gap: number; bar: number; pad: number }> = {
@@ -53,6 +53,7 @@ export function Shelf({
     .slice()
     .sort((a, b) => a.roomOrder - b.roomOrder);
   const done = shown.filter((trophy) => progress[character.id]?.[trophy.id]).length;
+  const trophyArt = useTrophyArt();
   const auto = shelfColumns === "auto";
   const fitted = useMemo(
     () => fitShelf(shown.length, box.w, box.h, shelfDensity),
@@ -142,7 +143,7 @@ export function Shelf({
         {pct(done, shown.length)} · {columns} per row
       </p>
       <div
-        className={`room ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
+        className={`room ${trophyArt === "original" ? "is-original" : "is-basic"} ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
         ref={roomRef}
         style={{
           ["--shelf-cols" as string]: columns,

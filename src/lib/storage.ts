@@ -1,6 +1,6 @@
 import { umas } from "../data";
 import { migrateProgress, migrateSelection } from "./characters";
-import type { Progress, SaveFile, ShelfDensity, TargetGrade } from "./types";
+import type { Progress, SaveFile, ShelfDensity, TargetGrade, TrophyArtMode } from "./types";
 
 const KEY = "umamusume-trophy-tracker-v1";
 
@@ -65,6 +65,7 @@ function normalizeSave(parsed: Partial<SaveFile>): SaveFile {
     showJapan: parsed.showJapan === true,
     shelfColumns: readShelfColumns(parsed.shelfColumns),
     shelfDensity: readShelfDensity(parsed.shelfDensity),
+    trophyArt: readTrophyArt(parsed.trophyArt),
   };
 }
 
@@ -79,6 +80,10 @@ export function readShelfColumns(value: unknown): number | "auto" {
 export function readShelfDensity(value: unknown): ShelfDensity {
   if (value === "medium" || value === "compact" || value === "room") return value;
   return "room";
+}
+
+export function readTrophyArt(value: unknown): TrophyArtMode {
+  return value === "basic" ? "basic" : "original";
 }
 
 export function countUnlocked(progress: Progress, umaId: string): number {
