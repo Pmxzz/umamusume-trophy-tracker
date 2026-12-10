@@ -18,8 +18,10 @@ export function About() {
       <h2>Trophy list</h2>
       <p>
         The twelve trophy-room screenshots contain {trophies.length} trophies. That matches the global graded calendar
-        exactly: {grades.G1} G1, {grades.G2} G2, and {grades.G3} G3. Open, Pre-OP, maiden, and debut races are not in
-        the room and are not in this list. Names, grades, dates, surfaces, distances, tracks, direction, and
+        exactly: {grades.G1} G1, {grades.G2} G2, and {grades.G3} G3. The pictures are the game’s own textures, extracted
+        from the client: a race with its own cup uses that texture, and the others use the racecourse’s stock trophy.
+        Open, Pre-OP, maiden, and debut races are not in the room and are not in this list. Names, grades, dates,
+        surfaces, distances, tracks, direction, and
         inner/outer course come from Uma Musume Hub’s extract of global game data (race master date {meta.raceMasterDate}
         ). Distance category is the game’s own course field: sprint through 1400m, mile through 1800m, medium through
         2400m, long from 2500m. The same names and grades are the set published on GameTora’s race list.
