@@ -66,7 +66,11 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .field.grow { flex: 1; min-width: 240px; }
 .field select, .field input[type="number"] { width: 100%; }
 .check { display: flex; align-items: center; gap: 6px; font-size: 14px; padding-bottom: 8px; }
-.summary-line { margin: 0; font-size: 14px; }
+.summary-line { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.uma-face { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex: none; background: #3a242c; }
+.uma-face.is-fallback { display: grid; place-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #f6efe9; }
+.uma-picker { display: flex; align-items: center; gap: 8px; }
+.uma-picker select { flex: 1; min-width: 0; }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { border-radius: 999px; border: 1px solid var(--line); background: transparent; padding: 6px 10px; text-transform: capitalize; }
 .chip.grade-G1.is-on { background: var(--gold); color: #2a2108; }
@@ -89,7 +93,7 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .grid-canvas { position: relative; }
 .grid-head { position: sticky; top: 0; z-index: 3; display: flex; height: 156px; background: #1a1216; }
 .corner, .row-name {
-  width: 260px;
+  width: 292px;
   flex: none;
   position: sticky;
   left: 0;
@@ -109,7 +113,8 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .col-head.is-selected { background: #3a2830; }
 .grid-body { position: relative; }
 .grid-row { position: absolute; left: 0; display: flex; width: 100%; }
-.row-name { z-index: 2; text-align: left; padding: 4px 10px; display: flex; flex-direction: column; justify-content: center; }
+.row-name { z-index: 2; text-align: left; padding: 4px 10px; display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.row-copy { display: flex; flex-direction: column; min-width: 0; }
 .row-name.is-selected { background: #4a2c36; }
 .row-title { font-size: 14px; }
 .row-sub { font-size: 11px; }

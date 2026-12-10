@@ -4,6 +4,7 @@ import type { Progress, RaceGrade, Surface, Distance, Trophy, Uma, Year } from "
 import { calendarRank, courseLabel, directionLabel, pct, umaLabel, whenLabel } from "../lib/format";
 import { countUnlocked } from "../lib/storage";
 import { TrophyArt } from "./TrophyGlyph";
+import { UmaFace } from "./UmaFace";
 
 type SortUma = "name" | "completion" | "remaining";
 type SortTrophy = "room" | "calendar" | "grade" | "name";
@@ -82,7 +83,7 @@ export function Tracker({
   const rowVirtualizer = useVirtualizer({
     count: filteredUmas.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: () => 40,
+    estimateSize: () => 48,
     overscan: 8,
   });
   const colVirtualizer = useVirtualizer({
@@ -213,7 +214,7 @@ export function Tracker({
         <div
           className="grid-canvas"
           style={{
-            width: 260 + colVirtualizer.getTotalSize(),
+            width: 292 + colVirtualizer.getTotalSize(),
             height: 156 + rowVirtualizer.getTotalSize(),
           }}
         >
@@ -246,9 +247,12 @@ export function Tracker({
                     className={`row-name ${selectedId === uma.id ? "is-selected" : ""}`}
                     onClick={() => onSelect(uma.id)}
                   >
-                    <span className="row-title">{uma.name}</span>
-                    <span className="row-sub">
-                      {uma.outfit} · {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}
+                    <UmaFace id={uma.id} name={uma.name} />
+                    <span className="row-copy">
+                      <span className="row-title">{uma.name}</span>
+                      <span className="row-sub">
+                        {uma.outfit} · {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}
+                      </span>
                     </span>
                   </button>
                   <div className="row-cells" style={{ width: colVirtualizer.getTotalSize() }}>

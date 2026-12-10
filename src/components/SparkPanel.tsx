@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import type { Plan } from "../lib/planner";
 import { assertFeasible, solveCover, solveForUma } from "../lib/planner";
 import type { TargetGrade, Trophy, Uma } from "../lib/types";
-import { umaLabel } from "../lib/format";
 import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport } from "../lib/sparks";
 import { GRADES } from "../lib/types";
+import { UmaPicker } from "./UmaFace";
 
 type Ready = {
   umaId: string;
@@ -91,16 +91,7 @@ export function SparkPanel({
     <section className="panel">
       <div className="toolbar">
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
-        <label className="field grow">
-          Trainee
-          <select value={uma.id} onChange={(event) => onSelect(event.target.value)}>
-            {matches.map((item) => (
-              <option key={item.id} value={item.id}>
-                {umaLabel(item)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <UmaPicker label="Trainee" options={matches} selected={uma} onSelect={onSelect} />
         <div className="chips" role="group" aria-label="Target aptitude">
           {(["A", "B"] as const).map((grade) => (
             <button key={grade} className={`chip ${target === grade ? "is-on" : ""}`} aria-pressed={target === grade} onClick={() => onTarget(grade)}>

@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import type { Plan } from "../lib/planner";
 import { assertFeasible, pigeonhole, solveCover, solveForUma } from "../lib/planner";
 import type { TargetGrade, Trophy, Uma } from "../lib/types";
-import { DISTANCE_LABEL, MONTHS, SURFACE_LABEL, YEAR_LABEL, halfLabel, umaLabel } from "../lib/format";
+import { DISTANCE_LABEL, MONTHS, SURFACE_LABEL, YEAR_LABEL, halfLabel } from "../lib/format";
 import { chooseStyle, reportCareer } from "../lib/sparks";
+import { UmaPicker } from "./UmaFace";
 
 type Solved = {
   umaId: string;
@@ -70,16 +71,7 @@ export function PlannerPanel({
     <section className="panel">
       <div className="toolbar">
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
-        <label className="field grow">
-          Plan for
-          <select value={uma.id} onChange={(event) => onSelect(event.target.value)}>
-            {matches.map((item) => (
-              <option key={item.id} value={item.id}>
-                {umaLabel(item)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <UmaPicker label="Plan for" options={matches} selected={uma} onSelect={onSelect} />
         <button className="primary" onClick={compute} disabled={status === "solving"}>
           {status === "solving" ? "Solving…" : "Build minimum plan"}
         </button>

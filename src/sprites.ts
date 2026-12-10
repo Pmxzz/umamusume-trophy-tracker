@@ -10,3 +10,14 @@ for (const [path, url] of Object.entries(modules)) {
 }
 
 export const trophySpriteCount = Object.keys(trophySprites).length;
+
+const umaModules = import.meta.glob("./assets/umas/*.webp", {
+  eager: true,
+  import: "default",
+}) as Record<string, string>;
+
+export const umaIcons: Record<string, string> = {};
+for (const [path, url] of Object.entries(umaModules)) {
+  const id = path.split("/").pop()?.replace(/\.webp$/, "");
+  if (id) umaIcons[id] = url;
+}

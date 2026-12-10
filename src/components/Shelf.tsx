@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import type { Distance, Progress, RaceGrade, Surface, Trophy, Uma } from "../lib/types";
-import { pct, umaLabel } from "../lib/format";
+import { pct } from "../lib/format";
 import { TrophyArt } from "./TrophyGlyph";
+import { UmaFace, UmaPicker } from "./UmaFace";
 
 export function Shelf({
   umas,
@@ -39,16 +40,7 @@ export function Shelf({
     <section className="panel">
       <div className="toolbar">
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
-        <label className="field grow">
-          Trophy shelf
-          <select value={uma.id} onChange={(event) => onSelect(event.target.value)}>
-            {matches.map((item) => (
-              <option key={item.id} value={item.id}>
-                {umaLabel(item)}
-              </option>
-            ))}
-          </select>
-        </label>
+        <UmaPicker label="Trophy shelf" options={matches} selected={uma} onSelect={onSelect} />
         <label className="field">
           Grade
           <select value={grade} onChange={(event) => setGrade(event.target.value as RaceGrade | "all")}>
@@ -78,7 +70,8 @@ export function Shelf({
         </label>
       </div>
       <p className="summary-line">
-        {uma.name} · {uma.outfit} · {done}/{shown.length} on this shelf · {pct(done, shown.length)}
+        <UmaFace id={uma.id} name={uma.name} /> {uma.name} · {uma.outfit} · {done}/{shown.length} on this shelf ·{" "}
+        {pct(done, shown.length)}
       </p>
       <div className="room">
         {chunk(shown, 3).map((row, index) => (
