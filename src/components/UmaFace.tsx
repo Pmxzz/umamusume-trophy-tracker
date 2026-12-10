@@ -41,19 +41,24 @@ export function UmaPicker({
       {label}
       <span className="uma-picker">
         <UmaFace id={selected.id} name={selected.name} />
+        {selected.region === "jp" && <span className="jp-badge">JP</span>}
         <select value={selected.id} onChange={(event) => onSelect(event.target.value)} aria-label={label}>
           {options.some((item) => item.id === selected.id) ? null : (
-            <option value={selected.id}>{umaLabel(selected)}</option>
+            <option value={selected.id}>{optionLabel(selected)}</option>
           )}
           {options.map((item) => (
             <option key={item.id} value={item.id}>
-              {umaLabel(item)}
+              {optionLabel(item)}
             </option>
           ))}
         </select>
       </span>
     </label>
   );
+}
+
+function optionLabel(uma: Uma): string {
+  return uma.region === "jp" ? `${umaLabel(uma)} · JP` : umaLabel(uma);
 }
 
 function fallbackColor(id: string): string {

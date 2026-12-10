@@ -101,7 +101,7 @@ function buildLp(trophies: Trophy[], uma: Uma | null, target: TargetGrade, runCo
   const styleSparks = style ? sparkCountForStars(style.plan.stars) : 0;
   const costKeys: AptitudeKey[] = ["turf", "dirt", "sprint", "mile", "medium", "long"];
   const costs = new Map<AptitudeKey, { stars: number; inspire: number; sparks: number }>();
-  if (uma && kind === "sparks") {
+  if (uma && uma.aptitudes && kind === "sparks") {
     for (const key of costKeys) {
       const plan = initialPlan(gapBetween(uma.aptitudes[key], target));
       if (plan.gap > 0) {

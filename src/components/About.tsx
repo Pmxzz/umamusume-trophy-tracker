@@ -25,9 +25,12 @@ export function About() {
       </p>
       <h2>Trainees</h2>
       <p>
-        {meta.umaCount} global outfits of {meta.characterCount} characters, fetched {meta.characterFetchDate}. Every one
-        of them had a confirmed aptitude for all ten ratings. None are marked unknown. Japan-only outfits are omitted.
-        No global outfit has a base S; S is reached through inspiration, not the card’s starting grades. Source:{" "}
+        {meta.umaCount} global outfits of {meta.characterCount} characters, plus {meta.jpOutfitCount} Japan-only outfits
+        ({meta.jpOnlyCharacterCount} characters who have no Global outfit), fetched {meta.characterFetchDate}. Japan-only
+        rows stay hidden until “Show Japan-only outfits” is turned on. Completion counts in the header follow that
+        toggle, so a hidden Japan-only checklist is kept but not included in the percentage. Daiwa Scarlet’s outfit
+        陣風の花紺青 is the one Japan-only card with no aptitude block in the source, and it has no chibi either. Every
+        other outfit had confirmed grades. No outfit in this extract has a base S. Source:{" "}
         <a href={meta.sources.characters}>{meta.sources.characters}</a>.
       </p>
       <h2>Planner</h2>

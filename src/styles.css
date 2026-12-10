@@ -71,6 +71,30 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .uma-face.is-fallback { display: grid; place-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: #f6efe9; }
 .uma-picker { display: flex; align-items: center; gap: 8px; }
 .uma-picker select { flex: 1; min-width: 0; }
+.jp-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--gold);
+  background: #3a2a14;
+  color: var(--gold);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+.jp-toggle.is-on { background: var(--gold); color: #2a2108; }
+.jp-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 4px;
+  border: 1px solid #e6c15a;
+  border-radius: 4px;
+  color: #e6c15a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  vertical-align: 1px;
+}
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { border-radius: 999px; border: 1px solid var(--line); background: transparent; padding: 6px 10px; text-transform: capitalize; }
 .chip.grade-G1.is-on { background: var(--gold); color: #2a2108; }

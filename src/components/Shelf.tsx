@@ -70,7 +70,8 @@ export function Shelf({
         </label>
       </div>
       <p className="summary-line">
-        <UmaFace id={uma.id} name={uma.name} /> {uma.name} · {uma.outfit} · {done}/{shown.length} on this shelf ·{" "}
+        <UmaFace id={uma.id} name={uma.name} /> {uma.name} · {uma.outfit}
+        {uma.region === "jp" && <span className="jp-badge">JP</span>} · {done}/{shown.length} on this shelf ·{" "}
         {pct(done, shown.length)}
       </p>
       <div className="room">

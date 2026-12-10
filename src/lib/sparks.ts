@@ -76,12 +76,16 @@ export type StyleChoice = {
 };
 
 export function chooseStyle(uma: Uma, target: TargetGrade): StyleChoice {
+  const aptitudes = uma.aptitudes;
+  if (!aptitudes || uma.aptitudesKnown === false) {
+    throw new Error("This outfit has no published aptitudes.");
+  }
   const styles: Style[] = ["front", "pace", "late", "end"];
   const ranked = styles.map((key) => ({
     key,
     label: STYLE_LABEL[key],
-    current: uma.aptitudes[key],
-    plan: initialPlan(gapBetween(uma.aptitudes[key], target)),
+    current: aptitudes[key],
+    plan: initialPlan(gapBetween(aptitudes[key], target)),
     defaultRank: uma.strategy === key ? 0 : 1,
   }));
   ranked.sort(
@@ -116,6 +120,8 @@ function kindOf(key: AptitudeKey): AptNeed["kind"] {
 }
 
 export function needsForRaces(uma: Uma, races: Trophy[], target: TargetGrade, style: StyleChoice): AptNeed[] {
+  const aptitudes = uma.aptitudes;
+  if (!aptitudes) throw new Error("This outfit has no published aptitudes.");
   const keys = new Set<AptitudeKey>([style.key]);
   for (const race of races) {
     keys.add(race.surface);
@@ -128,8 +134,8 @@ export function needsForRaces(uma: Uma, races: Trophy[], target: TargetGrade, st
       key,
       label: aptitudeLabel(key),
       kind: kindOf(key),
-      current: uma.aptitudes[key],
-      plan: initialPlan(gapBetween(uma.aptitudes[key], target)),
+      current: aptitudes[key],
+      plan: initialPlan(gapBetween(aptitudes[key], target)),
     }));
 }
 

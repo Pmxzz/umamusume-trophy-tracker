@@ -43,9 +43,12 @@ export type Uma = {
   outfit: string;
   rarity: number;
   globalSince: string | null;
-  strategy: Style;
+  region: "global" | "jp";
+  strategy: Style | null;
   strategyLabel: string;
-  aptitudes: Aptitudes;
+  /** False only when the source has no aptitude block for this outfit. */
+  aptitudesKnown: boolean;
+  aptitudes: Aptitudes | null;
 };
 
 export type Progress = Record<string, Record<string, true>>;
@@ -57,4 +60,6 @@ export type SaveFile = {
   selectedUmaId?: string;
   target?: TargetGrade;
   affinity?: number;
+  /** Absent or false keeps Japan-only outfits hidden, including in older backups. */
+  showJapan?: boolean;
 };

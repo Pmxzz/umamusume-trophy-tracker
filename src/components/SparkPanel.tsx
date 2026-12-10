@@ -43,6 +43,11 @@ export function SparkPanel({
   });
 
   async function compute() {
+    if (uma.aptitudesKnown === false || !uma.aptitudes) {
+      setStatus("error");
+      setError("This outfit has no published aptitudes, so a spark plan would be a guess. Trophy checkboxes still use the Global race list.");
+      return;
+    }
     setStatus("solving");
     setError("");
     await new Promise((resolve) => setTimeout(resolve, 40));
@@ -114,6 +119,7 @@ export function SparkPanel({
         </button>
       </div>
 
+      <p className="summary-line">Spark plans use the Global trophy list. Japan-only trainees do not add Japan-only races.</p>
       {error && <p className="error">{error}</p>}
 
       <article className="assumptions">

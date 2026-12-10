@@ -16,6 +16,7 @@ export function loadSave(): SaveFile {
       selectedUmaId: parsed.selectedUmaId,
       target: parsed.target === "B" ? "B" : parsed.target === "A" ? "A" : undefined,
       affinity: typeof parsed.affinity === "number" ? parsed.affinity : undefined,
+      showJapan: parsed.showJapan === true,
     };
   } catch {
     return EMPTY_SAVE;
@@ -59,6 +60,7 @@ export function parseSave(text: string): SaveFile {
     selectedUmaId: typeof parsed.selectedUmaId === "string" ? parsed.selectedUmaId : undefined,
     target: parsed.target === "A" || parsed.target === "B" ? parsed.target : undefined,
     affinity: typeof parsed.affinity === "number" ? parsed.affinity : undefined,
+    showJapan: parsed.showJapan === true,
   };
 }
 

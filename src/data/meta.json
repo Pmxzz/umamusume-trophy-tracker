@@ -13,5 +13,13 @@
     "races": "https://mihonostudios.com/database/races",
     "characters": "https://mihonostudios.com/database/characters",
     "gametoraRaces": "https://gametora.com/umamusume/races"
-  }
+  },
+  "jpOutfitCount": 154,
+  "jpOnlyCharacterCount": 61,
+  "characterCountAll": 135,
+  "outfitCountAll": 272,
+  "jpFetched": "2026-12-10",
+  "jpAptitudeUnknown": [
+    "Daiwa Scarlet [\u9663\u98a8\u306e\u82b1\u7d3a\u9752] 100903"
+  ]
 }

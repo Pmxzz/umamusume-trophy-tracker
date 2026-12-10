@@ -19,7 +19,9 @@
       "pace": "G",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101901",
@@ -41,7 +43,9 @@
       "pace": "A",
       "late": "A",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101902",
@@ -63,7 +67,9 @@
       "pace": "A",
       "late": "A",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103201",
@@ -85,7 +91,9 @@
       "pace": "A",
       "late": "B",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101801",
@@ -107,7 +115,9 @@
       "pace": "A",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101802",
@@ -129,7 +139,9 @@
       "pace": "A",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103601",
@@ -151,7 +163,9 @@
       "pace": "C",
       "late": "A",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "108701",
@@ -173,7 +187,9 @@
       "pace": "A",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105301",
@@ -195,7 +211,9 @@
       "pace": "E",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102301",
@@ -217,7 +235,9 @@
       "pace": "A",
       "late": "B",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102302",
@@ -239,7 +259,9 @@
       "pace": "A",
       "late": "B",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "109801",
@@ -261,7 +283,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103801",
@@ -283,7 +307,9 @@
       "pace": "A",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103802",
@@ -305,7 +331,9 @@
       "pace": "A",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106501",
@@ -327,7 +355,9 @@
       "pace": "A",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100901",
@@ -349,7 +379,9 @@
       "pace": "A",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100902",
@@ -371,7 +403,9 @@
       "pace": "A",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103701",
@@ -393,7 +427,9 @@
       "pace": "B",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103702",
@@ -415,7 +451,9 @@
       "pace": "B",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101401",
@@ -437,7 +475,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101402",
@@ -459,7 +499,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102201",
@@ -481,7 +523,9 @@
       "pace": "A",
       "late": "E",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102202",
@@ -503,7 +547,9 @@
       "pace": "A",
       "late": "E",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100501",
@@ -525,7 +571,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100502",
@@ -547,7 +595,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104001",
@@ -569,7 +619,9 @@
       "pace": "A",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104002",
@@ -591,7 +643,9 @@
       "pace": "A",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100701",
@@ -613,7 +667,9 @@
       "pace": "B",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100702",
@@ -635,7 +691,9 @@
       "pace": "B",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101101",
@@ -657,7 +715,9 @@
       "pace": "A",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101102",
@@ -679,7 +739,9 @@
       "pace": "A",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105201",
@@ -701,7 +763,9 @@
       "pace": "G",
       "late": "A",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105202",
@@ -723,7 +787,9 @@
       "pace": "G",
       "late": "A",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102801",
@@ -745,7 +811,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101201",
@@ -767,7 +835,9 @@
       "pace": "B",
       "late": "C",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "109901",
@@ -789,7 +859,9 @@
       "pace": "A",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103401",
@@ -811,7 +883,9 @@
       "pace": "B",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103402",
@@ -833,7 +907,9 @@
       "pace": "B",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103101",
@@ -855,7 +931,9 @@
       "pace": "C",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103102",
@@ -877,7 +955,9 @@
       "pace": "C",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103901",
@@ -899,7 +979,9 @@
       "pace": "C",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106101",
@@ -921,7 +1003,9 @@
       "pace": "B",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106102",
@@ -943,7 +1027,9 @@
       "pace": "B",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106801",
@@ -965,7 +1051,9 @@
       "pace": "B",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106802",
@@ -987,7 +1075,9 @@
       "pace": "B",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102501",
@@ -1009,7 +1099,9 @@
       "pace": "C",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100401",
@@ -1031,7 +1123,9 @@
       "pace": "E",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100402",
@@ -1053,7 +1147,9 @@
       "pace": "E",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105601",
@@ -1075,7 +1171,9 @@
       "pace": "B",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105602",
@@ -1097,7 +1195,9 @@
       "pace": "B",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106201",
@@ -1119,7 +1219,9 @@
       "pace": "A",
       "late": "A",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102401",
@@ -1141,7 +1243,9 @@
       "pace": "A",
       "late": "B",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102402",
@@ -1163,7 +1267,9 @@
       "pace": "A",
       "late": "B",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105801",
@@ -1185,7 +1291,9 @@
       "pace": "A",
       "late": "B",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105802",
@@ -1207,7 +1315,9 @@
       "pace": "A",
       "late": "B",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "107101",
@@ -1229,7 +1339,9 @@
       "pace": "A",
       "late": "D",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "107401",
@@ -1251,7 +1363,9 @@
       "pace": "D",
       "late": "A",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105901",
@@ -1273,7 +1387,9 @@
       "pace": "B",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105902",
@@ -1295,7 +1411,9 @@
       "pace": "B",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101301",
@@ -1317,7 +1435,9 @@
       "pace": "A",
       "late": "D",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101302",
@@ -1339,7 +1459,9 @@
       "pace": "A",
       "late": "D",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101303",
@@ -1361,7 +1483,9 @@
       "pace": "A",
       "late": "D",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106401",
@@ -1383,7 +1507,9 @@
       "pace": "E",
       "late": "F",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102701",
@@ -1405,7 +1531,9 @@
       "pace": "A",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102702",
@@ -1427,7 +1555,9 @@
       "pace": "A",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102601",
@@ -1449,7 +1579,9 @@
       "pace": "E",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102602",
@@ -1471,7 +1603,9 @@
       "pace": "E",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105701",
@@ -1493,7 +1627,9 @@
       "pace": "E",
       "late": "A",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104901",
@@ -1515,7 +1651,9 @@
       "pace": "A",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101601",
@@ -1537,7 +1675,9 @@
       "pace": "A",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101602",
@@ -1559,7 +1699,9 @@
       "pace": "A",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105001",
@@ -1581,7 +1723,9 @@
       "pace": "F",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105002",
@@ -1603,7 +1747,9 @@
       "pace": "F",
       "late": "B",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106001",
@@ -1625,7 +1771,9 @@
       "pace": "B",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106002",
@@ -1647,7 +1795,9 @@
       "pace": "B",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "105101",
@@ -1669,7 +1819,9 @@
       "pace": "A",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100601",
@@ -1691,7 +1843,9 @@
       "pace": "A",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100602",
@@ -1713,7 +1867,9 @@
       "pace": "A",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103001",
@@ -1735,7 +1891,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103002",
@@ -1757,7 +1915,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104101",
@@ -1779,7 +1939,9 @@
       "pace": "A",
       "late": "F",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106901",
@@ -1801,7 +1963,9 @@
       "pace": "A",
       "late": "F",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106701",
@@ -1823,7 +1987,9 @@
       "pace": "B",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106702",
@@ -1845,7 +2011,9 @@
       "pace": "B",
       "late": "A",
       "end": "D"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104201",
@@ -1867,7 +2035,9 @@
       "pace": "A",
       "late": "A",
       "end": "B"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102001",
@@ -1889,7 +2059,9 @@
       "pace": "B",
       "late": "D",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102002",
@@ -1911,7 +2083,9 @@
       "pace": "B",
       "late": "D",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104301",
@@ -1933,7 +2107,9 @@
       "pace": "A",
       "late": "B",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100201",
@@ -1955,7 +2131,9 @@
       "pace": "C",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104601",
@@ -1977,7 +2155,9 @@
       "pace": "D",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104602",
@@ -1999,7 +2179,9 @@
       "pace": "D",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100101",
@@ -2021,7 +2203,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100102",
@@ -2043,7 +2227,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100103",
@@ -2065,7 +2251,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104501",
@@ -2087,7 +2275,9 @@
       "pace": "A",
       "late": "B",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104502",
@@ -2109,7 +2299,9 @@
       "pace": "A",
       "late": "B",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104401",
@@ -2131,7 +2323,9 @@
       "pace": "G",
       "late": "A",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101701",
@@ -2153,7 +2347,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101702",
@@ -2175,7 +2371,9 @@
       "pace": "A",
       "late": "A",
       "end": "C"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101501",
@@ -2197,7 +2395,9 @@
       "pace": "A",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101502",
@@ -2219,7 +2419,9 @@
       "pace": "A",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101001",
@@ -2241,7 +2443,9 @@
       "pace": "A",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "101002",
@@ -2263,7 +2467,9 @@
       "pace": "A",
       "late": "E",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102101",
@@ -2285,7 +2491,9 @@
       "pace": "A",
       "late": "A",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102102",
@@ -2307,7 +2515,9 @@
       "pace": "A",
       "late": "A",
       "end": "A"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100301",
@@ -2329,7 +2539,9 @@
       "pace": "A",
       "late": "C",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100302",
@@ -2351,7 +2563,9 @@
       "pace": "A",
       "late": "C",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104801",
@@ -2373,7 +2587,9 @@
       "pace": "A",
       "late": "B",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "106601",
@@ -2395,7 +2611,9 @@
       "pace": "G",
       "late": "G",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100801",
@@ -2417,7 +2635,9 @@
       "pace": "B",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "100802",
@@ -2439,7 +2659,9 @@
       "pace": "B",
       "late": "A",
       "end": "F"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103501",
@@ -2461,7 +2683,9 @@
       "pace": "B",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "103502",
@@ -2483,7 +2707,9 @@
       "pace": "B",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "110001",
@@ -2505,7 +2731,9 @@
       "pace": "A",
       "late": "C",
       "end": "E"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "107201",
@@ -2527,7 +2755,9 @@
       "pace": "A",
       "late": "A",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "107801",
@@ -2549,7 +2779,9 @@
       "pace": "A",
       "late": "C",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "102901",
@@ -2571,7 +2803,9 @@
       "pace": "A",
       "late": "F",
       "end": "G"
-    }
+    },
+    "region": "global",
+    "aptitudesKnown": true
   },
   {
     "id": "104701",
@@ -2582,6 +2816,3693 @@
     "globalSince": "2026-10-07",
     "strategy": "pace",
     "strategyLabel": "Pace Chaser",
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "E"
+    },
+    "region": "global",
+    "aptitudesKnown": true
+  },
+  {
+    "id": "111801",
+    "characterId": "1118",
+    "name": "Admire Groove",
+    "outfit": "Glacial Queen",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "G",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "103302",
+    "characterId": "1033",
+    "name": "Admire Vega",
+    "outfit": "Glacialis Vega",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "C",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "G",
+      "late": "B",
+      "end": "A"
+    }
+  },
+  {
+    "id": "103202",
+    "characterId": "1032",
+    "name": "Agnes Tachyon",
+    "outfit": "Lunatic Lab",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "D",
+      "medium": "A",
+      "long": "B",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "103203",
+    "characterId": "1032",
+    "name": "Agnes Tachyon",
+    "outfit": "\u03a3 Experiment",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "D",
+      "medium": "A",
+      "long": "B",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "101803",
+    "characterId": "1018",
+    "name": "Air Groove",
+    "outfit": "\u60a0\u4e45\u306a\u308b\u30d8\u30ab\u30c6\u30a4\u30a2",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "C",
+      "mile": "B",
+      "medium": "A",
+      "long": "E",
+      "front": "D",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "111101",
+    "characterId": "1111",
+    "name": "Air Messiah",
+    "outfit": "Inherited Hope",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "C",
+      "mile": "B",
+      "medium": "A",
+      "long": "G",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "103602",
+    "characterId": "1036",
+    "name": "Air Shakur",
+    "outfit": "Belphegor's Prime",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "112901",
+    "characterId": "1129",
+    "name": "Almond Eye",
+    "outfit": "The Changer",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "108702",
+    "characterId": "1087",
+    "name": "Aston Machan",
+    "outfit": "\u6eb6\u3051\u306a\u3044\u7802\u7cd6\u83d3\u5b50",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "G",
+      "long": "G",
+      "front": "A",
+      "pace": "A",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "105302",
+    "characterId": "1053",
+    "name": "Bamboo Memory",
+    "outfit": "Ultra\u2606Marine",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "D",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "C",
+      "long": "G",
+      "front": "G",
+      "pace": "E",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "109501",
+    "characterId": "1095",
+    "name": "Believe",
+    "outfit": "\u7cbe\u7c8b",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "D",
+      "medium": "G",
+      "long": "G",
+      "front": "D",
+      "pace": "A",
+      "late": "D",
+      "end": "G"
+    }
+  },
+  {
+    "id": "105401",
+    "characterId": "1054",
+    "name": "Biko Pegasus",
+    "outfit": "\u75be\u98a8\u30da\u30ac\u30b5\u30b9\u30fb\u96f6\u5f0f",
+    "rarity": 2,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "G",
+      "long": "G",
+      "front": "G",
+      "pace": "E",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "102303",
+    "characterId": "1023",
+    "name": "Biwa Hayahide",
+    "outfit": "Engineered Victory",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "F",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "E"
+    }
+  },
+  {
+    "id": "112401",
+    "characterId": "1124",
+    "name": "Bubble Gum Fellow",
+    "outfit": "POPPING!",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "G"
+    }
+  },
+  {
+    "id": "112402",
+    "characterId": "1124",
+    "name": "Bubble Gum Fellow",
+    "outfit": "\u6681\u5149",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "G"
+    }
+  },
+  {
+    "id": "111401",
+    "characterId": "1114",
+    "name": "Buena Vista",
+    "outfit": "Hero\u00edna Inocente",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "112001",
+    "characterId": "1120",
+    "name": "Calstone Light O",
+    "outfit": "\u771f\u5b9f\u4e00\u8def",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "D",
+      "medium": "G",
+      "long": "G",
+      "front": "A",
+      "pace": "C",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "111001",
+    "characterId": "1110",
+    "name": "Cesario",
+    "outfit": "Future Weaver",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "111002",
+    "characterId": "1110",
+    "name": "Cesario",
+    "outfit": "Twinbell Queen",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "108901",
+    "characterId": "1089",
+    "name": "Cheval Grand",
+    "outfit": "Grand itin\u00e9raire",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "108902",
+    "characterId": "1089",
+    "name": "Cheval Grand",
+    "outfit": "\u590f\u51ea\u30cd\u30a4\u30d3\u30fc\u30c9\u30ed\u30c3\u30d7",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "113301",
+    "characterId": "1133",
+    "name": "Chrono Genesis",
+    "outfit": "\u9678\u96e2\u306e\u7de8\u7e82\u8005",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "C",
+      "end": "E"
+    }
+  },
+  {
+    "id": "109802",
+    "characterId": "1098",
+    "name": "Copano Rickey",
+    "outfit": "\u5149\u5f69\u9678\u96e2\u2606\u62db\u798f\u8863",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "F",
+      "dirt": "A",
+      "sprint": "C",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "A",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "113401",
+    "characterId": "1134",
+    "name": "Curren Bouquetd'or",
+    "outfit": "\u82b1\u5bbf\u3057\u306e\u30af\u30c1\u30e5\u30fc\u30eb",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "G"
+    }
+  },
+  {
+    "id": "108502",
+    "characterId": "1085",
+    "name": "Daiichi Ruby",
+    "outfit": "Flowing Blue",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "C",
+      "long": "G",
+      "front": "E",
+      "pace": "B",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "108501",
+    "characterId": "1085",
+    "name": "Daiichi Ruby",
+    "outfit": "Opulent Gem",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "C",
+      "long": "G",
+      "front": "E",
+      "pace": "B",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "106502",
+    "characterId": "1065",
+    "name": "Daitaku Helios",
+    "outfit": "Joyful Jamboree!",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "B",
+      "long": "E",
+      "front": "A",
+      "pace": "A",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "100903",
+    "characterId": "1009",
+    "name": "Daiwa Scarlet",
+    "outfit": "\u9663\u98a8\u306e\u82b1\u7d3a\u9752",
+    "rarity": 0,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": null,
+    "strategyLabel": "Unknown",
+    "aptitudesKnown": false,
+    "aptitudes": null
+  },
+  {
+    "id": "109201",
+    "characterId": "1092",
+    "name": "Dantsu Flame",
+    "outfit": "\u307e\u3093\u306a\u304b\u25ce\u30b9\u30dd\u30c3\u30c8\u30e9\u30a4\u30c8",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "E",
+      "mile": "B",
+      "medium": "A",
+      "long": "D",
+      "front": "G",
+      "pace": "A",
+      "late": "B",
+      "end": "D"
+    }
+  },
+  {
+    "id": "111201",
+    "characterId": "1112",
+    "name": "Daring Heart",
+    "outfit": "Daring Darling!",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "D",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "E",
+      "long": "G",
+      "front": "D",
+      "pace": "A",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "111901",
+    "characterId": "1119",
+    "name": "Dream Journey",
+    "outfit": "\u5922\u8def\u306e\u3088\u3059\u304c",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "G",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "111902",
+    "characterId": "1119",
+    "name": "Dream Journey",
+    "outfit": "\u96ea\u767d\u306e\u5922\u8def",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "G",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "110802",
+    "characterId": "1108",
+    "name": "Duramente",
+    "outfit": "Claret Nosferatu",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "110801",
+    "characterId": "1108",
+    "name": "Duramente",
+    "outfit": "Red in Black",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "112101",
+    "characterId": "1121",
+    "name": "Durandal",
+    "outfit": "Chevalier fid\u00e8le",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "F",
+      "long": "G",
+      "front": "G",
+      "pace": "G",
+      "late": "C",
+      "end": "A"
+    }
+  },
+  {
+    "id": "103703",
+    "characterId": "1037",
+    "name": "Eishin Flash",
+    "outfit": "Reines Pl\u00e4tschern",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "114101",
+    "characterId": "1141",
+    "name": "Epiphaneia",
+    "outfit": "Fate's Chosen Star",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "D",
+      "pace": "A",
+      "late": "B",
+      "end": "G"
+    }
+  },
+  {
+    "id": "108101",
+    "characterId": "1081",
+    "name": "Espoir City",
+    "outfit": "Red Devil Gear",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "E",
+      "dirt": "A",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "B",
+      "long": "G",
+      "front": "A",
+      "pace": "A",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "112702",
+    "characterId": "1127",
+    "name": "Fenomeno",
+    "outfit": "\u525b\u6bc5\u306a\u308b\u7d2b\u7114",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "C",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "112701",
+    "characterId": "1127",
+    "name": "Fenomeno",
+    "outfit": "\u7fa9\u5fc3\u306e\u9ed2\u7114",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "C",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "102203",
+    "characterId": "1022",
+    "name": "Fine Motion",
+    "outfit": "\u9eba\u83ef\u714c\u5f69\u4f1d\u30fb\u6975",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "D",
+      "pace": "A",
+      "late": "E",
+      "end": "C"
+    }
+  },
+  {
+    "id": "100503",
+    "characterId": "1005",
+    "name": "Fuji Kiseki",
+    "outfit": "\u30d6\u30e9\u30f3\u30b7\u30e5\u30fb\u30a8\u30c8\u30ef\u30fc\u30eb",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "C",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "107901",
+    "characterId": "1079",
+    "name": "Furioso",
+    "outfit": "\u8863\u9326\u9084\u90f7\u306e\u745e\u661f",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "G",
+      "dirt": "A",
+      "sprint": "F",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "A",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "111301",
+    "characterId": "1113",
+    "name": "Fusaichi Pandora",
+    "outfit": "Assorted Cuteness\u2661",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "G",
+      "front": "C",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "111302",
+    "characterId": "1113",
+    "name": "Fusaichi Pandora",
+    "outfit": "Snatchin' Hearts \u2661",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "G",
+      "front": "C",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "111602",
+    "characterId": "1116",
+    "name": "Gentildonna",
+    "outfit": "La dama perfetta",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "A",
+      "front": "E",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "111601",
+    "characterId": "1116",
+    "name": "Gentildonna",
+    "outfit": "Regina dei fiori",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "A",
+      "front": "E",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "104003",
+    "characterId": "1040",
+    "name": "Gold City",
+    "outfit": "Boho Flare",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "D",
+      "sprint": "F",
+      "mile": "B",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "100703",
+    "characterId": "1007",
+    "name": "Gold Ship",
+    "outfit": "La mode 564",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "B",
+      "end": "A"
+    }
+  },
+  {
+    "id": "113101",
+    "characterId": "1131",
+    "name": "Gran Alegria",
+    "outfit": "\u3059\u307e\u3044\u308b\u30fb\u307e\u3044\u30fb\u3046\u3047\u3044\uff01",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "C",
+      "long": "G",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "101103",
+    "characterId": "1011",
+    "name": "Grass Wonder",
+    "outfit": "\u84bc\u708e\u306e\u8a89",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "102802",
+    "characterId": "1028",
+    "name": "Hishi Akebono",
+    "outfit": "\u30de\u30b8\u30c3\u30af\u30ca\u30a4\u30c8\u30ac\u30fc\u30e9\u30f3\u30c9",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "F",
+      "long": "G",
+      "front": "B",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "101202",
+    "characterId": "1012",
+    "name": "Hishi Amazon",
+    "outfit": "Hungry Veil",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "B",
+      "late": "C",
+      "end": "A"
+    }
+  },
+  {
+    "id": "110601",
+    "characterId": "1106",
+    "name": "Hishi Miracle",
+    "outfit": "Miracle Maker",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "110602",
+    "characterId": "1106",
+    "name": "Hishi Miracle",
+    "outfit": "\u30cf\u30c3\u30d4\u30fc\u30fb\u30ea\u30c8\u30eb\u30fb\u30ce\u30fc\u30c4",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "109902",
+    "characterId": "1099",
+    "name": "Hokko Tarumae",
+    "outfit": "\u30d1\u30b9\u30c6\u30eb\u30de\u30ea\u30f3\u30fb\u30ed\u30b3\u30c9\u30eb",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "G",
+      "dirt": "A",
+      "sprint": "F",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "B",
+      "pace": "A",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "106301",
+    "characterId": "1063",
+    "name": "Ikuno Dictus",
+    "outfit": "Mantle of Steel",
+    "rarity": 2,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "D",
+      "front": "D",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "106302",
+    "characterId": "1063",
+    "name": "Ikuno Dictus",
+    "outfit": "\u900d\u9065\u3001\u6574\u7136\u305f\u308b\u8def\u3092",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "D",
+      "front": "D",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "103103",
+    "characterId": "1031",
+    "name": "Ines Fujin",
+    "outfit": "Hello Hello Island",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "A",
+      "pace": "C",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "109402",
+    "characterId": "1094",
+    "name": "Jungle Pocket",
+    "outfit": "\u30f4\u30a1\u30fc\u30df\u30ea\u30aa\u30f3\u30fb\u30d8\u30c3\u30c9",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "109401",
+    "characterId": "1094",
+    "name": "Jungle Pocket",
+    "outfit": "\u738b\u8005\u306e\u558a\u58f0",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "109301",
+    "characterId": "1093",
+    "name": "K.S.Miracle",
+    "outfit": "Prism",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "G",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "C"
+    }
+  },
+  {
+    "id": "109302",
+    "characterId": "1093",
+    "name": "K.S.Miracle",
+    "outfit": "\u79cb\u65e5\u8272\u30a2\u30f3\u30c0\u30f3\u30c6",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "G",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "B",
+      "end": "C"
+    }
+  },
+  {
+    "id": "110401",
+    "characterId": "1104",
+    "name": "Katsuragi Ace",
+    "outfit": "Dragon Rising",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "A",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "110402",
+    "characterId": "1104",
+    "name": "Katsuragi Ace",
+    "outfit": "\u96c5\u53f7\u30fb\u58a8\u9f8d",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "A",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "103902",
+    "characterId": "1039",
+    "name": "Kawakami Princess",
+    "outfit": "\u6c34\u5e72\u64ab\u5b50",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "D",
+      "mile": "B",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "106103",
+    "characterId": "1061",
+    "name": "King Halo",
+    "outfit": "Evergreen Identity",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "B",
+      "long": "C",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "113701",
+    "characterId": "1137",
+    "name": "Kiseki",
+    "outfit": "Miracle Author",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "B",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "106803",
+    "characterId": "1068",
+    "name": "Kitasan Black",
+    "outfit": "\u7d50\u9858\u306e\u3057\u307e\u3044\u83ef",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "B",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "113201",
+    "characterId": "1132",
+    "name": "Loves Only You",
+    "outfit": "9927 Wishes",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "113202",
+    "characterId": "1132",
+    "name": "Loves Only You",
+    "outfit": "Love-Linked Aster",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "113001",
+    "characterId": "1130",
+    "name": "Lucky Lilac",
+    "outfit": "\u4e07\u6298\u4e0d\u6493\u306e\u7e8f",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "102503",
+    "characterId": "1025",
+    "name": "Manhattan Cafe",
+    "outfit": "\u5e7d\u7384\u8594\u8587",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "B",
+      "long": "A",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "102502",
+    "characterId": "1025",
+    "name": "Manhattan Cafe",
+    "outfit": "\u67f3\u7dd1\u5c0f\u591c",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "B",
+      "long": "A",
+      "front": "G",
+      "pace": "C",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "100403",
+    "characterId": "1004",
+    "name": "Maruzensky",
+    "outfit": "\u795d\u3072\u5bff\u3050\u795e\u901f\u5929\u5973",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "D",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "B",
+      "long": "C",
+      "front": "A",
+      "pace": "E",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "105501",
+    "characterId": "1055",
+    "name": "Marvelous Sunday",
+    "outfit": "\u2605Super\u221eMarvel\u221eTastic\u2606",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "105502",
+    "characterId": "1055",
+    "name": "Marvelous Sunday",
+    "outfit": "\u30c8\u30ea\u30c3\u30af\u2606\u30ea\u30dc\u30cd\u30c3\u30bf",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "106202",
+    "characterId": "1062",
+    "name": "Matikanetannhauser",
+    "outfit": "Blue Turbulence",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "D",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "102403",
+    "characterId": "1024",
+    "name": "Mayano Top Gun",
+    "outfit": "\u308d\u3063\u304d\u3093\u2606MewMeow",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "D",
+      "mile": "D",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "A",
+      "late": "B",
+      "end": "B"
+    }
+  },
+  {
+    "id": "107102",
+    "characterId": "1071",
+    "name": "Mejiro Ardan",
+    "outfit": "Neige \u00c9meraude",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "E",
+      "mile": "B",
+      "medium": "A",
+      "long": "D",
+      "front": "C",
+      "pace": "A",
+      "late": "D",
+      "end": "G"
+    }
+  },
+  {
+    "id": "107403",
+    "characterId": "1074",
+    "name": "Mejiro Bright",
+    "outfit": "\u6d77\u8fba\u306e\u30a8\u30ec\u30ac\u30f3\u30b9\u30b7\u30d5\u30a9\u30f3",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "107402",
+    "characterId": "1074",
+    "name": "Mejiro Bright",
+    "outfit": "\u6e05\u3089\u306b\u661f\u6f84\u3080\u30b9\u30ce\u30fc\u30ed\u30ea\u30a3\u30bf",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "106402",
+    "characterId": "1064",
+    "name": "Mejiro Palmer",
+    "outfit": "\u8d64\u5fc3\u306e\u30c8\u30ca\u30ab\u30a4\u3055\u3093",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "E",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "108602",
+    "characterId": "1086",
+    "name": "Mejiro Ramonu",
+    "outfit": "Untouchable Eden",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "108601",
+    "characterId": "1086",
+    "name": "Mejiro Ramonu",
+    "outfit": "\u30aa\u30cb\u30ad\u30b9\u30fb\u30e9\u30a4\u30f3",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "105702",
+    "characterId": "1057",
+    "name": "Mr. C.B.",
+    "outfit": "\u7d62\u721b\u82b1\u9053\u6b4c\u821e\u304f\u541b",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "E",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "104902",
+    "characterId": "1049",
+    "name": "Nakayama Festa",
+    "outfit": "\u795d\u796d\u904a\u622f",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "105003",
+    "characterId": "1050",
+    "name": "Narita Taishin",
+    "outfit": "\u8ff7\u5149\u30aa\u30fc\u30f4\u30a1\u30e9\u30a4\u30c9",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "D",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "F",
+      "late": "B",
+      "end": "A"
+    }
+  },
+  {
+    "id": "107702",
+    "characterId": "1077",
+    "name": "Narita Top Road",
+    "outfit": "Celestial Road",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "B",
+      "end": "D"
+    }
+  },
+  {
+    "id": "107701",
+    "characterId": "1077",
+    "name": "Narita Top Road",
+    "outfit": "The Proud Road",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "B",
+      "end": "D"
+    }
+  },
+  {
+    "id": "107703",
+    "characterId": "1077",
+    "name": "Narita Top Road",
+    "outfit": "\u4e07\u798f\u9f8d\u6e6f\u4f1d\u30fb\u9802",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "B",
+      "end": "D"
+    }
+  },
+  {
+    "id": "110502",
+    "characterId": "1105",
+    "name": "Neo Universe",
+    "outfit": "Like \u201cZEER\u201d",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "110501",
+    "characterId": "1105",
+    "name": "Neo Universe",
+    "outfit": "Universe-Naut",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "106003",
+    "characterId": "1060",
+    "name": "Nice Nature",
+    "outfit": "\u30cd\u30ac\u30a4\u30ce\u30ab\u30b5\u30cd",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "F",
+      "pace": "B",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "105102",
+    "characterId": "1051",
+    "name": "Nishino Flower",
+    "outfit": "Sweet Juneberry",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "E",
+      "long": "G",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "109601",
+    "characterId": "1096",
+    "name": "No Reason",
+    "outfit": "\u7d05\u8272\u5857\u65e9\u99c6\u5177\u8db3",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "108201",
+    "characterId": "1082",
+    "name": "North Flight",
+    "outfit": "Looking Fly!",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "C",
+      "mile": "A",
+      "medium": "B",
+      "long": "G",
+      "front": "D",
+      "pace": "A",
+      "late": "D",
+      "end": "C"
+    }
+  },
+  {
+    "id": "108202",
+    "characterId": "1082",
+    "name": "North Flight",
+    "outfit": "\u6c34\u7e39\u306e\u4e00\u9583",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "C",
+      "mile": "A",
+      "medium": "B",
+      "long": "G",
+      "front": "D",
+      "pace": "A",
+      "late": "D",
+      "end": "A"
+    }
+  },
+  {
+    "id": "100603",
+    "characterId": "1006",
+    "name": "Oguri Cap",
+    "outfit": "\u30b7\u30f3\u30c7\u30ec\u30e9\u30b0\u30ec\u30a4",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "B",
+      "sprint": "E",
+      "mile": "A",
+      "medium": "B",
+      "long": "A",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "111501",
+    "characterId": "1115",
+    "name": "Orfevre",
+    "outfit": "\u7dcf\u652c",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "D",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "F",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "114901",
+    "characterId": "1149",
+    "name": "Phalaenopsis",
+    "outfit": "\u7d76\u4f73\u306e\u6681\u95c7",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "113601",
+    "characterId": "1136",
+    "name": "Red Desire",
+    "outfit": "Divine Raiment",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "B",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "110901",
+    "characterId": "1109",
+    "name": "Rhein Kraft",
+    "outfit": "Dream Successor",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "B",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "110902",
+    "characterId": "1109",
+    "name": "Rhein Kraft",
+    "outfit": "Eternal Fairytale",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "103003",
+    "characterId": "1030",
+    "name": "Rice Shower",
+    "outfit": "Yummy Dreamy Fairy",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "B",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "114401",
+    "characterId": "1144",
+    "name": "Rose Kingdom",
+    "outfit": "\u00c9clat de Roseraie",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "A",
+      "late": "B",
+      "end": "G"
+    }
+  },
+  {
+    "id": "110301",
+    "characterId": "1103",
+    "name": "Royce and Royce",
+    "outfit": "Inspiring Genius",
+    "rarity": 2,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "E",
+      "front": "E",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "114501",
+    "characterId": "1145",
+    "name": "Rulership",
+    "outfit": "Monochrome GM",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "104102",
+    "characterId": "1041",
+    "name": "Sakura Bakushin O",
+    "outfit": "Red Hot\u2606Leader",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "G",
+      "long": "G",
+      "front": "A",
+      "pace": "A",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "104103",
+    "characterId": "1041",
+    "name": "Sakura Bakushin O",
+    "outfit": "\u6625\u96f7\u306e\u97cb\u99c4\u5929",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "A",
+      "mile": "B",
+      "medium": "G",
+      "long": "G",
+      "front": "A",
+      "pace": "A",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "106902",
+    "characterId": "1069",
+    "name": "Sakura Chiyono O",
+    "outfit": "Fleur Enneig\u00e9e",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "B",
+      "pace": "A",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "107602",
+    "characterId": "1076",
+    "name": "Sakura Laurel",
+    "outfit": "Nouvelle pousse",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "107601",
+    "characterId": "1076",
+    "name": "Sakura Laurel",
+    "outfit": "Saisir le r\u00eave",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "108802",
+    "characterId": "1088",
+    "name": "Satono Crown",
+    "outfit": "\u6674\u5cf6\u82b1\u9e97",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "E",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "108801",
+    "characterId": "1088",
+    "name": "Satono Crown",
+    "outfit": "\u9ed2\u7fe0\u5343\u91cc\u884c",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "E",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "106703",
+    "characterId": "1067",
+    "name": "Satono Diamond",
+    "outfit": "\u30b7\u30e5\u30f4\u30a1\u30ea\u30a8\u30fb\u30d6\u30eb",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "104202",
+    "characterId": "1042",
+    "name": "Seeking the Pearl",
+    "outfit": "Be\u266aWitched",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "E",
+      "long": "G",
+      "front": "C",
+      "pace": "A",
+      "late": "A",
+      "end": "B"
+    }
+  },
+  {
+    "id": "102003",
+    "characterId": "1020",
+    "name": "Seiun Sky",
+    "outfit": "\u6e1a\u306e\u304d\u307e\u3050\u308c\u30aa\u30e9\u30f3\u30b8\u30e5",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "B",
+      "late": "D",
+      "end": "E"
+    }
+  },
+  {
+    "id": "104302",
+    "characterId": "1043",
+    "name": "Shinko Windy",
+    "outfit": "\u30ac\u30d6\u30ac\u30d6\u2606\u30b9\u30ad\u30e3\u30f3\u30d7",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "F",
+      "dirt": "A",
+      "sprint": "C",
+      "mile": "A",
+      "medium": "B",
+      "long": "G",
+      "front": "G",
+      "pace": "A",
+      "late": "B",
+      "end": "F"
+    }
+  },
+  {
+    "id": "100202",
+    "characterId": "1002",
+    "name": "Silence Suzuka",
+    "outfit": "Emerald Tidings",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "A",
+      "pace": "C",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "107001",
+    "characterId": "1070",
+    "name": "Sirius Symboli",
+    "outfit": "F\u00e9roce",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "C",
+      "front": "E",
+      "pace": "A",
+      "late": "C",
+      "end": "E"
+    }
+  },
+  {
+    "id": "107002",
+    "characterId": "1070",
+    "name": "Sirius Symboli",
+    "outfit": "Louve stellaire",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "C",
+      "front": "E",
+      "pace": "A",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "104603",
+    "characterId": "1046",
+    "name": "Smart Falcon",
+    "outfit": "\u30eb\u30df\u30ca\u30b9\u2606\u30c8\u30ef\u30e9\u30fc",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "E",
+      "dirt": "A",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "A",
+      "pace": "D",
+      "late": "G",
+      "end": "G"
+    }
+  },
+  {
+    "id": "110202",
+    "characterId": "1102",
+    "name": "Sounds of Earth",
+    "outfit": "\u30bd\u30ca\u30bf\u30fb\u30a2\u30c3\u30e9\u30fb\u30e1\u30f3\u30bf",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "110201",
+    "characterId": "1102",
+    "name": "Sounds of Earth",
+    "outfit": "\u30ea\u30c8\u30e2\u30fb\u30c7\u30c3\u30e9\u30fb\u30c6\u30c3\u30e9",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "113501",
+    "characterId": "1135",
+    "name": "Stay Gold",
+    "outfit": "Sunlit Outsider",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "109701",
+    "characterId": "1097",
+    "name": "Still in Love",
+    "outfit": "\u7dcb\u60f3\u306e\u8a93\u8863",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "C",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "F"
+    }
+  },
+  {
+    "id": "104503",
+    "characterId": "1045",
+    "name": "Super Creek",
+    "outfit": "\u6148\u96e8\u83ef\u5f71",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "G",
+      "medium": "A",
+      "long": "A",
+      "front": "D",
+      "pace": "A",
+      "late": "B",
+      "end": "G"
+    }
+  },
+  {
+    "id": "104402",
+    "characterId": "1044",
+    "name": "Sweep Tosho",
+    "outfit": "\u30ea\u30a2\u30e9\u30a4\u30ba\u30fb\u30eb\u30fc\u30f3",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "A",
+      "medium": "A",
+      "long": "D",
+      "front": "G",
+      "pace": "G",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "108302",
+    "characterId": "1083",
+    "name": "Symboli Kris S",
+    "outfit": "Jetblack Automaton",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "108301",
+    "characterId": "1083",
+    "name": "Symboli Kris S",
+    "outfit": "Onyx Soldier",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "D"
+    }
+  },
+  {
+    "id": "101703",
+    "characterId": "1017",
+    "name": "Symboli Rudolf",
+    "outfit": "Adamant Sovereign",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "C",
+      "medium": "A",
+      "long": "A",
+      "front": "B",
+      "pace": "A",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "101003",
+    "characterId": "1010",
+    "name": "Taiki Shuttle",
+    "outfit": "Baa Baa Patisserie",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "B",
+      "sprint": "A",
+      "mile": "A",
+      "medium": "E",
+      "long": "G",
+      "front": "C",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "108401",
+    "characterId": "1084",
+    "name": "Tanino Gimlet",
+    "outfit": "Mantle of Keravnos",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "F",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "108402",
+    "characterId": "1084",
+    "name": "Tanino Gimlet",
+    "outfit": "With a Twist",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "F",
+      "mile": "A",
+      "medium": "A",
+      "long": "F",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "110701",
+    "characterId": "1107",
+    "name": "Tap Dance City",
+    "outfit": "GLITTER!",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "B",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "110702",
+    "characterId": "1107",
+    "name": "Tap Dance City",
+    "outfit": "Tap! Tap! Tap!",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "A",
+      "pace": "B",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "100303",
+    "characterId": "1003",
+    "name": "Tokai Teio",
+    "outfit": "\u7d2b\u96f2\u306e\u5922\u898b\u53d6\u308a",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "F",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "D",
+      "pace": "A",
+      "late": "C",
+      "end": "E"
+    }
+  },
+  {
+    "id": "104802",
+    "characterId": "1048",
+    "name": "Tosen Jordan",
+    "outfit": "Aurore\u2606Vacances",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "B",
+      "front": "C",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "104803",
+    "characterId": "1048",
+    "name": "Tosen Jordan",
+    "outfit": "Highkey\u2606Hallowed",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "B",
+      "front": "C",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "108001",
+    "characterId": "1080",
+    "name": "Transcend",
+    "outfit": "ZOKU-ZOKU GIZMO",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "F",
+      "dirt": "A",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "A",
+      "pace": "B",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "108002",
+    "characterId": "1080",
+    "name": "Transcend",
+    "outfit": "\u5bb5\u95c7\u30cd\u30aa\u30ab\u30b0\u30e9",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "F",
+      "dirt": "A",
+      "sprint": "G",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "A",
+      "pace": "B",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "107301",
+    "characterId": "1073",
+    "name": "Tsurumaru Tsuyoshi",
+    "outfit": "\u5fd7\u3001\u9ad8\u3057\u3001\u5f37\u3057\uff01",
+    "rarity": 2,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "F",
+      "sprint": "F",
+      "mile": "D",
+      "medium": "A",
+      "long": "C",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "109001",
+    "characterId": "1090",
+    "name": "Verxina",
+    "outfit": "Le beau sommet",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "front",
+    "strategyLabel": "Front Runner",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "A",
+      "pace": "A",
+      "late": "E",
+      "end": "G"
+    }
+  },
+  {
+    "id": "114301",
+    "characterId": "1143",
+    "name": "Victoire Pisa",
+    "outfit": "Lueur Ang\u00e9lique",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "A",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "A",
+      "late": "A",
+      "end": "E"
+    }
+  },
+  {
+    "id": "109101",
+    "characterId": "1091",
+    "name": "Vivlos",
+    "outfit": "Voyage \u00e9tincelant",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "109102",
+    "characterId": "1091",
+    "name": "Vivlos",
+    "outfit": "\u00c9clat d'\u00e9t\u00e9",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "E",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "G",
+      "pace": "D",
+      "late": "A",
+      "end": "C"
+    }
+  },
+  {
+    "id": "111701",
+    "characterId": "1117",
+    "name": "Win Variation",
+    "outfit": "\u30c9\u30e9\u30de\u30c6\u30a3\u30c3\u30af\u30fb\u30c1\u30e5\u30c1\u30e5",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "end",
+    "strategyLabel": "End Closer",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "E",
+      "medium": "A",
+      "long": "A",
+      "front": "G",
+      "pace": "E",
+      "late": "A",
+      "end": "A"
+    }
+  },
+  {
+    "id": "103503",
+    "characterId": "1035",
+    "name": "Winning Ticket",
+    "outfit": "Glorious Coat",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "late",
+    "strategyLabel": "Late Surger",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "G",
+      "sprint": "G",
+      "mile": "F",
+      "medium": "A",
+      "long": "B",
+      "front": "G",
+      "pace": "B",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "110002",
+    "characterId": "1100",
+    "name": "Wonder Acute",
+    "outfit": "\u67d4\u706f\u30fb\u6e6f\u306e\u9999\u306e\u88c5\u3044",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "G",
+      "dirt": "A",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "C",
+      "pace": "A",
+      "late": "B",
+      "end": "E"
+    }
+  },
+  {
+    "id": "107202",
+    "characterId": "1072",
+    "name": "Yaeno Muteki",
+    "outfit": "\u9ed2\u5c06Zen",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "E",
+      "sprint": "G",
+      "mile": "B",
+      "medium": "A",
+      "long": "E",
+      "front": "F",
+      "pace": "A",
+      "late": "A",
+      "end": "G"
+    }
+  },
+  {
+    "id": "107802",
+    "characterId": "1078",
+    "name": "Yamanin Zephyr",
+    "outfit": "Sugary Wind",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "D",
+      "sprint": "B",
+      "mile": "A",
+      "medium": "A",
+      "long": "G",
+      "front": "E",
+      "pace": "A",
+      "late": "C",
+      "end": "G"
+    }
+  },
+  {
+    "id": "102902",
+    "characterId": "1029",
+    "name": "Yukino Bijin",
+    "outfit": "\u8336\u306e\u5b50\u96ea\u3093\u5b50",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
+    "aptitudes": {
+      "turf": "A",
+      "dirt": "A",
+      "sprint": "D",
+      "mile": "A",
+      "medium": "A",
+      "long": "E",
+      "front": "C",
+      "pace": "A",
+      "late": "F",
+      "end": "G"
+    }
+  },
+  {
+    "id": "104702",
+    "characterId": "1047",
+    "name": "Zenno Rob Roy",
+    "outfit": "Inlaid Stories",
+    "rarity": 3,
+    "globalSince": null,
+    "region": "jp",
+    "strategy": "pace",
+    "strategyLabel": "Pace Chaser",
+    "aptitudesKnown": true,
     "aptitudes": {
       "turf": "A",
       "dirt": "G",

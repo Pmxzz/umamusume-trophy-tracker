@@ -42,6 +42,11 @@ export function PlannerPanel({
   const stale = solved && (solved.umaId !== uma.id || solved.target !== target);
 
   async function compute() {
+    if (uma.aptitudesKnown === false || !uma.aptitudes) {
+      setStatus("error");
+      setError("This outfit has no published aptitudes, so a spark plan would be a guess. Trophy checkboxes still use the Global race list.");
+      return;
+    }
     setStatus("solving");
     setError("");
     await new Promise((resolve) => setTimeout(resolve, 40));
@@ -77,6 +82,7 @@ export function PlannerPanel({
         </button>
       </div>
 
+      <p className="summary-line">Trophies and the career calendar are the Global graded set, including for Japan-only trainees.</p>
       <div className="callout">
         <strong>Lower bound before solving: {hole.bound} careers.</strong>
         <p>

@@ -26,23 +26,35 @@ export default function App() {
   const [selectedId, setSelectedId] = useState(initial.selectedUmaId && umas.some((uma) => uma.id === initial.selectedUmaId) ? initial.selectedUmaId : "100101");
   const [target, setTarget] = useState<TargetGrade>(initial.target ?? "A");
   const [affinity, setAffinity] = useState(initial.affinity ?? 100);
+  const [showJapan, setShowJapan] = useState(initial.showJapan === true);
   const [notice, setNotice] = useState("");
+  const visibleUmas = useMemo(
+    () => umas.filter((uma) => showJapan || uma.region !== "jp"),
+    [showJapan],
+  );
 
   useEffect(() => {
-    const save: SaveFile = { version: 1, progress, selectedUmaId: selectedId, target, affinity };
+    const save: SaveFile = { version: 1, progress, selectedUmaId: selectedId, target, affinity, showJapan };
     writeSave(save);
-  }, [progress, selectedId, target, affinity]);
+  }, [progress, selectedId, target, affinity, showJapan]);
+
+  useEffect(() => {
+    if (!visibleUmas.some((uma) => uma.id === selectedId)) {
+      const fallback = visibleUmas.find((uma) => uma.id === "100101") ?? visibleUmas[0];
+      if (fallback) setSelectedId(fallback.id);
+    }
+  }, [visibleUmas, selectedId]);
 
   const unlocked = useMemo(() => {
     const known = new Set(trophies.map((trophy) => trophy.id));
     let count = 0;
-    for (const uma of umas) {
+    for (const uma of visibleUmas) {
       for (const id of Object.keys(progress[uma.id] ?? {})) {
         if (known.has(id)) count += 1;
       }
     }
     return count;
-  }, [progress]);
+  }, [progress, visibleUmas]);
 
   function toggle(umaId: string, trophyId: string) {
     setProgress((current) => {
@@ -61,6 +73,7 @@ export default function App() {
         if (save.selectedUmaId && umas.some((uma) => uma.id === save.selectedUmaId)) setSelectedId(save.selectedUmaId);
         if (save.target) setTarget(save.target);
         if (typeof save.affinity === "number" && Number.isFinite(save.affinity)) setAffinity(save.affinity);
+        setShowJapan(save.showJapan === true);
         setNotice("Backup imported. It replaced the checklists in this browser.");
       } catch (reason) {
         setNotice(reason instanceof Error ? reason.message : "Could not read that file.");
@@ -76,13 +89,18 @@ export default function App() {
           <h1>Trophy room</h1>
         </div>
         <div className="top-stat">
-          <strong>{pct(unlocked, umas.length * trophies.length)}</strong>
+          <strong>{pct(unlocked, visibleUmas.length * trophies.length)}</strong>
           <span>
-            {unlocked.toLocaleString()} / {(umas.length * trophies.length).toLocaleString()} cells
+            {unlocked.toLocaleString()} / {(visibleUmas.length * trophies.length).toLocaleString()} cells
+            {showJapan ? " · global + Japan-only" : " · global outfits"}
           </span>
         </div>
         <div className="top-actions">
-          <button onClick={() => downloadSave({ version: 1, progress, selectedUmaId: selectedId, target, affinity })}>Export</button>
+          <label className={`jp-toggle ${showJapan ? "is-on" : ""}`}>
+            <input type="checkbox" checked={showJapan} onChange={(event) => setShowJapan(event.target.checked)} />
+            Show Japan-only outfits
+          </label>
+          <button onClick={() => downloadSave({ version: 1, progress, selectedUmaId: selectedId, target, affinity, showJapan })}>Export</button>
           <label className="file">
             Import
             <input
@@ -118,15 +136,15 @@ export default function App() {
         </p>
       )}
       {tab === "tracker" && (
-        <Tracker umas={umas} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
+        <Tracker umas={visibleUmas} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
       )}
       {tab === "shelf" && (
-        <Shelf umas={umas} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
+        <Shelf umas={visibleUmas} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
       )}
-      {tab === "planner" && <PlannerPanel umas={umas} trophies={trophies} selectedId={selectedId} onSelect={setSelectedId} target={target} />}
+      {tab === "planner" && <PlannerPanel umas={visibleUmas} trophies={trophies} selectedId={selectedId} onSelect={setSelectedId} target={target} />}
       {tab === "sparks" && (
         <SparkPanel
-          umas={umas}
+          umas={visibleUmas}
           trophies={trophies}
           selectedId={selectedId}
           onSelect={setSelectedId}

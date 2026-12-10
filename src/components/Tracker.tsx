@@ -249,7 +249,10 @@ export function Tracker({
                   >
                     <UmaFace id={uma.id} name={uma.name} />
                     <span className="row-copy">
-                      <span className="row-title">{uma.name}</span>
+                      <span className="row-title">
+                        {uma.name}
+                        {uma.region === "jp" && <span className="jp-badge">JP</span>}
+                      </span>
                       <span className="row-sub">
                         {uma.outfit} · {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}
                       </span>
