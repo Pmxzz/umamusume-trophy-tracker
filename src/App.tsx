@@ -107,7 +107,7 @@ export default function App() {
       <header className="top">
         <div className="brand">
           <p className="eyebrow">Umamusume Pretty Derby · Global</p>
-          <h1>Trophy room</h1>
+          <h1>Completionist Tracker</h1>
         </div>
         <div className="top-stat">
           <strong>{pct(unlocked, visibleCharacters.length * trophies.length)}</strong>
