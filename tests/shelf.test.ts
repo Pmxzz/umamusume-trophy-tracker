@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { trophies } from "../src/data";
 import { byDispOrder, DISP_ORDER } from "../src/lib/disp-order";
-import { fitShelf } from "../src/lib/shelf";
+import { fitSearchShelf, fitShelf } from "../src/lib/shelf";
 
 const G2_ROWS = [
   ["Nikkei Shinshun Hai", "Tokai S.", "American JCC"],
@@ -38,17 +38,27 @@ describe("in-game shelf order", () => {
 
 describe("auto-fit", () => {
   const full = [34, 42, 76];
+  const rooms = [
+    { width: 1236, height: 447 },
+    { width: 1876, height: 727 },
+  ];
 
-  it("keeps the full-shelf size when the visible list shrinks", () => {
-    for (const width of [1280, 1920]) {
-      const room = fitShelf(full, width, 640, "room");
-      const kyoto = fitShelf([5, 7, 11], width, 640, "room");
-      const derby = fitShelf([2], width, 640, "room");
-      const single = fitShelf([1], width, 640, "room");
-      expect(single.sprite).toBeGreaterThanOrEqual(room.sprite);
-      expect(derby.sprite).toBeGreaterThanOrEqual(room.sprite);
-      expect(kyoto.sprite).toBeGreaterThanOrEqual(room.sprite);
-      expect(single.sprite).toBeGreaterThan(16);
+  it("grows a search up to the Room sprite and never below the full shelf", () => {
+    for (const room of rooms) {
+      const baseline = fitShelf(full, room.width, room.height, "room");
+      const kyoto = fitSearchShelf([5, 7, 11], room.width, room.height, "room", baseline);
+      const derby = fitSearchShelf([2, 1], room.width, room.height, "room", baseline);
+      const single = fitSearchShelf([1], room.width, room.height, "room", baseline);
+      expect(baseline.sprite).toBeLessThan(112);
+      expect(kyoto.sprite).toBe(112);
+      expect(derby.sprite).toBe(112);
+      expect(single.sprite).toBe(112);
+      expect(kyoto.sprite).toBeGreaterThan(baseline.sprite);
+      expect(kyoto.cols).toBeGreaterThanOrEqual(6);
+      expect(kyoto.cols).toBeLessThanOrEqual(8);
+      expect(derby.cols).toBe(2);
+      expect(single.cols).toBe(1);
+      expect((room.width - 10 * (kyoto.cols - 1)) / kyoto.cols).toBeGreaterThan(170);
     }
   });
 });

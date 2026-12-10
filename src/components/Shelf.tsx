@@ -4,7 +4,7 @@ import { characterHaystack } from "../lib/characters";
 import type { Distance, Progress, RaceGrade, ShelfDensity, ShelfSort, Surface, Trophy } from "../lib/types";
 import { byDispOrder } from "../lib/disp-order";
 import { calendarRank, pct, trophyMatches } from "../lib/format";
-import { fitShelf, SHELF_DENSITY } from "../lib/shelf";
+import { fitSearchShelf, fitShelf, SHELF_DENSITY } from "../lib/shelf";
 import { TrophyArt } from "./TrophyGlyph";
 import { TrophySearch } from "./TrophySearch";
 import { UmaFace, UmaPicker } from "./UmaFace";
@@ -65,11 +65,14 @@ export function Shelf({
   ).filter((group) => group.length > 0);
   const done = shown.filter((trophy) => progress[character.id]?.[trophy.id]).length;
   const auto = shelfColumns === "auto";
+  const searching = trophyQuery.trim().length > 0;
   const layoutKey = GRADE_ORDER.map((raceGrade) => scoped.filter((trophy) => trophy.grade === raceGrade).length).join(",");
-  const fitted = useMemo(
-    () => fitShelf(layoutKey.split(",").map(Number), box.w, box.h, shelfDensity),
-    [layoutKey, box.w, box.h, shelfDensity],
-  );
+  const shownKey = sections.map((group) => group.length).join(",") || "0";
+  const fitted = useMemo(() => {
+    const baseline = fitShelf(layoutKey.split(",").map(Number), box.w, box.h, shelfDensity);
+    if (!searching) return baseline;
+    return fitSearchShelf(shownKey.split(",").map(Number), box.w, box.h, shelfDensity, baseline);
+  }, [layoutKey, shownKey, searching, box.w, box.h, shelfDensity]);
   const columns = auto ? fitted.cols : shelfColumns;
   const sprite = auto ? fitted.sprite : SHELF_DENSITY[shelfDensity].sprite;
 
