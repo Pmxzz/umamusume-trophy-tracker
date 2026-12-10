@@ -149,14 +149,59 @@ export type PackedNeed = AptNeed & {
   split: number[];
 };
 
+export type LegacySlot = {
+  role: "parent" | "grandparent";
+  spark: PackedSpark | null;
+};
+
+/** One borrowed parent: her pink spark plus one from each of her two parents. */
+export type Legacy = {
+  index: 1 | 2;
+  slots: [LegacySlot, LegacySlot, LegacySlot];
+  sparks: number;
+  stars: number;
+};
+
 export type PackResult = {
   needs: PackedNeed[];
   sparks: PackedSpark[];
+  legacies: [Legacy, Legacy];
   slotsUsed: number;
   starsBrought: number;
   inspirationGrades: number;
   fitsFullBudget: boolean;
 };
+
+/**
+ * Place sparks into 2 legacies × 3 slots (parent, grandparent, grandparent).
+ * Each slot is one pink spark of 1–3★, so a legacy is at most 9★ and a career at most 18★.
+ */
+export function assignLegacies(sparks: PackedSpark[]): [Legacy, Legacy] {
+  const parents = sparks.filter((spark) => spark.role === "parent");
+  const grandparents = sparks.filter((spark) => spark.role === "grandparent");
+  if (sparks.length > 6 || parents.length > 2 || grandparents.length > 4) {
+    throw new Error("A career has two legacies and six pink sparks");
+  }
+  const gpByLegacy: PackedSpark[][] = [[], []];
+  grandparents.forEach((spark, index) => gpByLegacy[index % 2].push(spark));
+  return [0, 1].map((index) => {
+    const slots: [LegacySlot, LegacySlot, LegacySlot] = [
+      { role: "parent", spark: parents[index] ?? null },
+      { role: "grandparent", spark: gpByLegacy[index][0] ?? null },
+      { role: "grandparent", spark: gpByLegacy[index][1] ?? null },
+    ];
+    for (const slot of slots) {
+      if (!slot.spark) continue;
+      if (slot.spark.role !== slot.role || slot.spark.stars < 1 || slot.spark.stars > 3) {
+        throw new Error("A legacy slot holds one pink spark of 1–3★");
+      }
+    }
+    const filled = slots.filter((slot) => slot.spark);
+    const stars = filled.reduce((sum, slot) => sum + (slot.spark?.stars ?? 0), 0);
+    if (filled.length > 3 || stars > 9) throw new Error("A legacy is at most 3 pink sparks and 9★");
+    return { index: (index + 1) as 1 | 2, slots, sparks: filled.length, stars };
+  }) as [Legacy, Legacy];
+}
 
 function applyCount(need: AptNeed, count: number): { starsUsed: number; inspireLeft: number } | null {
   if (need.plan.gap === 0) {
@@ -169,8 +214,8 @@ function applyCount(need: AptNeed, count: number): { starsUsed: number; inspireL
 }
 
 /**
- * Pack pink sparks into the 6 lineage slots (2 parents + 4 grandparents).
- * Exact DP: minimize grades still missing, then stars brought, then slots used.
+ * Pack pink sparks into 2 legacies × 3 slots (one parent spark and two grandparent sparks).
+ * Each slot is a single aptitude of 1–3★. Exact DP: minimize grades still missing, then stars, then slots.
  */
 export function packSparks(needs: AptNeed[], slots = 6): PackResult {
   const active = needs.filter((need) => need.plan.gap > 0);
@@ -265,11 +310,14 @@ export function packSparks(needs: AptNeed[], slots = 6): PackResult {
     stars: spark.stars,
     role: index < 2 ? "parent" : "grandparent",
   }));
+  const legacies = assignLegacies(sparks);
+  if (legacies[0].stars + legacies[1].stars > 18) throw new Error("A career is at most 18★");
 
   const fullSparks = active.reduce((sum, need) => sum + sparkCountForStars(need.plan.stars), 0);
   return {
     needs: packedNeeds,
     sparks,
+    legacies,
     slotsUsed: sparks.length,
     starsBrought: packedNeeds.reduce((sum, need) => sum + need.starsBrought, 0),
     inspirationGrades: packedNeeds.reduce((sum, need) => sum + need.inspireLeft, 0),
@@ -352,8 +400,8 @@ export const ASSUMPTIONS: { title: string; body: string }[] = [
     body: "Parents and grandparents contribute the stars of their pink sparks immediately, before the first turn. The total for one aptitude raises it by 1 grade at 1–3★, 2 grades at 4–6★, 3 grades at 7–9★, and 4 grades at 10–18★. One more grade always costs 3 additional stars after the first. The raise stops at A, and it stops after four grades even at 18★, so G can reach C and F can reach B, but neither can reach A before the career starts.",
   },
   {
-    title: "Six sparks, one aptitude each",
-    body: "The lineage is two parents and four grandparents. Each of those six veterans has exactly one pink spark, so a single career can bring at most six aptitude sparks and at most 18 stars. A 3★ spark is worth 3 stars. The panel packs the required aptitudes into those six slots. It minimizes grades still missing, then stars you have to farm, then slots used. If the full budget needs more than six sparks, one or more aptitudes are left short on purpose and the remainder is assigned to inspiration.",
+    title: "Two legacies, three pink sparks each",
+    body: "You borrow two legacies. Each legacy is one parent plus that parent’s two parents, and each of those three veterans has exactly one pink spark of 1–3★. A legacy is therefore at most 3 sparks and 9★, and a career is at most 6 sparks and 18★. The parent slot uses the parent proc rate. Each grandparent slot uses half of that. The panel fills those six slots. It minimizes grades still missing, then stars you have to farm, then slots used. If the full budget needs more than six sparks, one or more aptitudes are left short on purpose and the remainder is assigned to inspiration.",
   },
   {
     title: "Inspiration procs are probabilistic",

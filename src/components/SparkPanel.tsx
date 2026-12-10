@@ -4,7 +4,7 @@ import { assertFeasible, remainingTrophies, solveCover, solveForUma } from "../l
 import type { Character } from "../lib/characters";
 import { characterHaystack, trainingChoices } from "../lib/characters";
 import type { Progress, Trophy, Uma } from "../lib/types";
-import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport } from "../lib/sparks";
+import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport, type Legacy } from "../lib/sparks";
 import { GRADES } from "../lib/types";
 import { UmaPicker } from "./UmaFace";
 
@@ -178,20 +178,20 @@ export function SparkPanel({
         <>
           <div className="stat-row">
             <article>
-              <span>Pink sparks to bring · A | B</span>
+              <span>Pink sparks across all careers · A | B</span>
               <strong>
                 {totals.a.sparks} | {totals.b.sparks}
               </strong>
               <em>
-                {reports.minimumRuns} careers · {reports.styleA.label} for A, {reports.styleB.label} for B
+                {reports.minimumRuns} careers · 6 per career · {reports.styleA.label} for A, {reports.styleB.label} for B
               </em>
             </article>
             <article>
-              <span>Stars in those sparks · A | B</span>
+              <span>Stars across all careers · A | B</span>
               <strong>
                 {totals.a.stars} | {totals.b.stars}
               </strong>
-              <em>packed into the six lineage slots</em>
+              <em>each career at most 18★ · each legacy at most 9★</em>
             </article>
             <article>
               <span>Grades still up to chance · A | B</span>
@@ -236,12 +236,20 @@ export function SparkPanel({
                 <header>
                   <h3>Career {career.career + 1}</h3>
                   <span>
-                    A | B · {career.a.pack.slotsUsed}/{career.b.pack.slotsUsed} slots · {career.a.pack.starsBrought}|
-                    {career.b.pack.starsBrought}★ · {career.a.pack.inspirationGrades}|{career.b.pack.inspirationGrades} left
+                    A {career.a.pack.slotsUsed}/6 · {career.a.pack.starsBrought}/18★ · B {career.b.pack.slotsUsed}/6 ·{" "}
+                    {career.b.pack.starsBrought}/18★ · {career.a.pack.inspirationGrades}|{career.b.pack.inspirationGrades} left
                   </span>
                 </header>
-                <p className="spark-line">A: {sparkLine(career.a)}</p>
-                <p className="spark-line">B: {sparkLine(career.b)}</p>
+                {career.a.pack.legacies.map((legacy) => (
+                  <p key={`a-${legacy.index}`} className="spark-line">
+                    A {legacyText(legacy)}
+                  </p>
+                ))}
+                {career.b.pack.legacies.map((legacy) => (
+                  <p key={`b-${legacy.index}`} className="spark-line">
+                    B {legacyText(legacy)}
+                  </p>
+                ))}
               </article>
             ))}
           </div>
@@ -262,8 +270,12 @@ function addSide(sum: ReturnType<typeof emptySide>, career: CareerSparkReport) {
   sum.expected += career.procs.reduce((inner, proc) => inner + proc.estimate.expected, 0);
 }
 
-function sparkLine(career: CareerSparkReport) {
-  return career.pack.sparks.length ? career.pack.sparks.map((spark) => `${spark.label} ${spark.stars}★`).join(" · ") : "none";
+function legacyText(legacy: Legacy) {
+  const slots = legacy.slots.map((slot) => {
+    const tag = slot.role === "parent" ? "P" : "GP";
+    return slot.spark ? `${slot.spark.label} ${slot.spark.stars}★ (${tag})` : `— (${tag})`;
+  });
+  return `Legacy ${legacy.index}: ${slots.join(" · ")} — ${legacy.stars}/9★`;
 }
 
 function needText(need: CareerSparkReport["pack"]["needs"][number] | undefined) {

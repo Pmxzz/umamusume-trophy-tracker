@@ -6,6 +6,7 @@ import {
   gapBetween,
   gradesFromStars,
   initialPlan,
+  assignLegacies,
   packSparks,
   procChance,
   sparkCountForStars,
@@ -62,6 +63,8 @@ describe("inheritance thresholds", () => {
     expect(pack.inspirationGrades).toBe(1);
     expect(pack.fitsFullBudget).toBe(false);
     expect(pack.starsBrought).toBe(16);
+    expect(pack.legacies[0].stars + pack.legacies[1].stars).toBe(16);
+    for (const legacy of pack.legacies) expect(legacy.stars).toBeLessThanOrEqual(9);
   });
 
   it("fits a budget that sums to six sparks", () => {
@@ -69,6 +72,24 @@ describe("inheritance thresholds", () => {
     expect(pack.fitsFullBudget).toBe(true);
     expect(pack.inspirationGrades).toBe(2);
     expect(pack.slotsUsed).toBe(6);
+  });
+});
+
+describe("legacies", () => {
+  it("keeps each legacy to 3 slots and 9★", () => {
+    const pack = packSparks([need("dirt", "G", "A"), need("mile", "D", "A"), need("medium", "E", "A")]);
+    expect(pack.sparks.length).toBeLessThanOrEqual(6);
+    expect(pack.starsBrought).toBeLessThanOrEqual(18);
+    expect(pack.legacies).toEqual(assignLegacies(pack.sparks));
+    for (const legacy of pack.legacies) {
+      expect(legacy.slots.map((slot) => slot.role)).toEqual(["parent", "grandparent", "grandparent"]);
+      expect(legacy.sparks).toBeLessThanOrEqual(3);
+      expect(legacy.stars).toBeLessThanOrEqual(9);
+      expect(legacy.slots.reduce((sum, slot) => sum + (slot.spark?.stars ?? 0), 0)).toBe(legacy.stars);
+    }
+    const parents = pack.sparks.filter((spark) => spark.role === "parent");
+    expect(parents.length).toBeLessThanOrEqual(2);
+    expect(pack.legacies[0].stars + pack.legacies[1].stars).toBe(pack.starsBrought);
   });
 });
 
