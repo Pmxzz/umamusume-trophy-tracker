@@ -3,7 +3,7 @@ import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
 import type { Distance, Progress, RaceGrade, ShelfDensity, Surface, Trophy } from "../lib/types";
 import { calendarRank, pct } from "../lib/format";
-import { TrophyArt, useTrophyArt } from "./TrophyGlyph";
+import { TrophyArt } from "./TrophyGlyph";
 import { UmaFace, UmaPicker } from "./UmaFace";
 
 const GRADE_ORDER: RaceGrade[] = ["G1", "G2", "G3"];
@@ -59,7 +59,6 @@ export function Shelf({
       .sort((a, b) => calendarRank(a) - calendarRank(b) || a.name.localeCompare(b.name)),
   ).filter((group) => group.length > 0);
   const done = shown.filter((trophy) => progress[character.id]?.[trophy.id]).length;
-  const trophyArt = useTrophyArt();
   const auto = shelfColumns === "auto";
   const fitted = useMemo(
     () => fitShelf(sections.map((group) => group.length), box.w, box.h, shelfDensity),
@@ -149,7 +148,7 @@ export function Shelf({
         {pct(done, shown.length)} · {columns} per row · G1, then G2, then G3, in calendar order
       </p>
       <div
-        className={`room ${trophyArt === "original" ? "is-original" : "is-basic"} ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
+        className={`room ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
         ref={roomRef}
         style={{
           ["--shelf-cols" as string]: columns,

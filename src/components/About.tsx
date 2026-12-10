@@ -1,61 +1,81 @@
-import { characters, meta, trophies } from "../data";
+import { meta } from "../data";
 
 export function About() {
-  const grades = meta.grades as { G1: number; G2: number; G3: number };
-  const globalCount = characters.filter((character) => character.region === "global").length;
-  const japanCount = characters.filter((character) => character.region === "jp").length;
   return (
     <section className="panel about">
-      <h2>What is being tracked</h2>
+      <h2>How to use</h2>
+      <p>The page opens on the Shelf. The other tabs are Tracker, Planner, Sparks, and these notes.</p>
+      <h3>Shelf</h3>
       <p>
-        Rows are characters. A trophy won on an alternate outfit counts for the character it belongs to, so each
-        character has one checklist. The chibi is the original outfit. Aptitudes on the planner and spark pages use
-        that original outfit. Daiwa Scarlet, Haru Urara, and Vodka have global outfits whose grades differ, and a few
-        other characters change a grade on a later or Japan-only card. For those, the planner and spark pages add a
-        second menu for the outfit you are training. Older checklists that were saved per outfit are merged onto the
-        character, so a win on any of her cards stays unlocked.
+        Pick a character and click a trophy to mark it won or still locked. Won trophies stay in color. Locked ones are
+        grey. G1, G2, and G3 each start on their own row, in career-calendar order. Per row sets how many trophies sit
+        on a shelf (3 to 20). Auto-fit chooses a count that fits the window. Sprite size is Room, Medium, or Compact.
+        In Compact, the name shows when you hover.
       </p>
-      <h2>Trophy list</h2>
+      <h3>Tracker</h3>
       <p>
-        The twelve trophy-room screenshots contain {trophies.length} trophies. That matches the global graded calendar
-        exactly: {grades.G1} G1, {grades.G2} G2, and {grades.G3} G3. The pictures are the game’s own textures, extracted
-        from the client: a race with its own cup uses that texture, and the others use the racecourse’s stock trophy.
-        Open, Pre-OP, maiden, and debut races are not in the room and are not in this list. Names, grades, dates,
-        surfaces, distances, tracks, direction, and
-        inner/outer course come from Uma Musume Hub’s extract of global game data (race master date {meta.raceMasterDate}
-        ). Distance category is the game’s own course field: sprint through 1400m, mile through 1800m, medium through
-        2400m, long from 2500m. The same names and grades are the set published on GameTora’s race list.
+        The grid is one row per character and one column per trophy. Click a cell to toggle it. Filters cover grade,
+        surface, distance, and career year. Search matches the character’s name, and an outfit name still finds her.
       </p>
-      <h2>Trainees</h2>
+      <h3>Saving</h3>
       <p>
-        {globalCount} global characters and {japanCount} Japan-only characters ({meta.outfitCountAll} outfits in the
-        source), fetched {meta.characterFetchDate}. Japan-only characters stay hidden until “Show Japan-only
-        characters” is turned on. Completion counts in the header follow that toggle, so a hidden Japan-only checklist
-        is kept but not included in the percentage. Daiwa Scarlet’s outfit 陣風の花紺青 is the one card with no aptitude
-        block, so it is not offered as a training outfit. Every other card had confirmed grades. No original outfit in
-        this extract has a base S. Source: <a href={meta.sources.characters}>{meta.sources.characters}</a>.
+        Checklists stay in this browser. Export writes a JSON backup. Import replaces the checklists in this browser
+        with that file. Clear removes every checklist after you confirm.
       </p>
-      <h2>Planner</h2>
+      <h3>Japan-only characters</h3>
       <p>
-        A career may enter one race on a turn. A turn is a year plus a half-month. Each trophy keeps the years the game
-        actually schedules, so classic-only G1s (Oka Sho, Satsuki Sho, NHK Mile Cup, Japanese Oaks, Japanese Derby,
-        Shuka Sho, Kikuka Sho, Japan Dirt Derby) cannot move to Senior year, and junior graded races cannot move up.
-        The longest list of races locked to one turn is a lower bound. HiGHS solves a mixed-integer model with that
-        many careers; a feasible solution meets the bound and is optimal. A second model keeps that career count and
-        minimizes the pink sparks that will not fit in a six-spark lineage, then leftover inspiration grades, then
-        stars. Fan requirements are shown on each race and are not enforced. Fillies-only is recorded and does not
-        remove the race: completionist runs enter every graded race on the trainee you are raising.
+        They are hidden until Show Japan-only characters is on. The percentage in the header follows what is shown. A
+        hidden checklist is kept. Japan-only rows are marked JP.
       </p>
-      <h2>Scheduling reference</h2>
+
+      <h2>How trophies work</h2>
       <p>
-        The career-turn MILP idea was studied in{" "}
-        <a href="https://github.com/daftuyda/umamusume_trackblazer_scheduler">daftuyda/umamusume_trackblazer_scheduler</a>{" "}
-        (a fork of SkyeNat21’s scheduler). That repository has no license and says to contact the owner before reuse, so
-        none of its code or <code>races.json</code> is included here. This site uses HiGHS (MIT, University of
-        Edinburgh) through the <code>highs</code> package, and race rows from the Hub extract above.
+        Only graded races count: 34 G1, 42 G2, and 76 G3. Open, Pre-OP, maiden, and debut races are not on the shelf.
+        A win on any outfit counts for that character, so alternate outfits are not separate rows. The chibi is the
+        original outfit.
       </p>
-      <p className="summary-line">
-        {characters.length} characters · {trophies.length} trophies · progress stays in this browser unless you export it.
+      <p>
+        Some races have their own trophy. A G2 or G3 race without its own art shows that racecourse’s stock trophy, so
+        several races at the same track can share a cup.
+      </p>
+
+      <h2>Planner tips</h2>
+      <p>
+        Build minimum plan looks only at trophies this character has not won yet. A career can enter one graded race
+        per turn. Late February and Late March of Senior year each have six graded races that can only be run in that
+        year, so a full clear needs at least six careers. Once those races are won, the number can be smaller. If
+        every trophy is already unlocked, the planner says so and does not build a schedule.
+      </p>
+      <p>
+        Calendar and List are the same plan. Already-won races can appear grey on the calendar, but they are not
+        targets. If you toggle a trophy after building a plan, the page asks you to build it again.
+      </p>
+      <p>
+        Aptitudes normally follow the original outfit. When outfits disagree, a Training as menu appears. On Global
+        that is Daiwa Scarlet, Haru Urara, and Vodka. With Japan-only characters shown, a few more cards differ and
+        can be chosen there too.
+      </p>
+
+      <h2>Sparks explained</h2>
+      <p>
+        Pink sparks raise Turf, Dirt, distance, and running style. The schedule is grouped to minimize sparks for
+        Target A. Target B is scored on that same schedule, and both numbers are shown as A | B.
+      </p>
+      <p>
+        At career start, the stars you bring raise an aptitude by one grade at 1–3 stars, two at 4–6, three at 7–9,
+        and four at 10–18. The raise stops at A, and it never adds more than four grades.
+      </p>
+      <p>
+        Inspiration rolls twice in a career, in early April of Classic year and early April of Senior year. A parent
+        pink spark procs at about 1% for 1 star, 3% for 2 stars, and 5% for 3 stars. A grandparent uses half of that.
+        Affinity multiplies the chance by 1 + affinity ÷ 100, and the chance is capped at 100%.
+      </p>
+
+      <h2>Credits</h2>
+      <p>
+        Race names, dates, and character aptitudes come from{" "}
+        <a href={meta.sources.characters}>Uma Musume Hub</a>. Trophy art is extracted from the game client. This site
+        is fan-made and is not affiliated with Cygames.
       </p>
     </section>
   );

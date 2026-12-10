@@ -365,10 +365,10 @@ export const ASSUMPTIONS: { title: string; body: string }[] = [
   },
   {
     title: "One running style",
-    body: "A race does not force a style. The plan raises a single style: the one that reaches the target in the fewest grades, using the outfit’s default style to break ties. Surface and distance are required for every race that uses them. A target of A or B is met by anything already at that grade or higher. No global outfit in this dataset has a base S.",
+    body: "A race does not force a style. The plan raises a single style: the one that reaches the target in the fewest grades, using the outfit’s default style to break ties. Surface and distance are required for every race that uses them. A target of A or B is met by anything already at that grade or higher. No Global outfit in this dataset has a base S.",
   },
   {
     title: "Where the numbers come from",
-    body: "Initial star thresholds: Umamusume Wiki (Game:Inspiration) and umareference.com “Raising Aptitude” (reviewed 26 Aug 2026, Global). The worked example there is Mayano Top Gun, Dirt E and Mile D: Mile to A is 7 stars and Dirt to A is 10, and both cannot be finished together because 4 + 3 sparks exceed the six slots. This dataset has those same Dirt E and Mile D grades on both of her global outfits. Proc rates: uma.guide “Sparks & Inheritance” and umareference.com “Chance of Inheriting Sparks” (26 Aug 2026), both citing community measurements rather than a Cygames-published formula.",
+    body: "Initial star thresholds: Umamusume Wiki (Game:Inspiration) and umareference.com “Raising Aptitude” (reviewed 26 Aug 2026, Global). The worked example there is Mayano Top Gun, Dirt E and Mile D: Mile to A is 7 stars and Dirt to A is 10, and both cannot be finished together because 4 + 3 sparks exceed the six slots. This dataset has those same Dirt E and Mile D grades on both of her Global outfits. Proc rates: uma.guide “Sparks & Inheritance” and umareference.com “Chance of Inheriting Sparks” (26 Aug 2026), both citing community measurements rather than a Cygames-published formula.",
   },
 ];

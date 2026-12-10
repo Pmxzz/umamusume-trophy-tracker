@@ -6,8 +6,7 @@ import { Shelf } from "./components/Shelf";
 import { PlannerPanel } from "./components/PlannerPanel";
 import { SparkPanel } from "./components/SparkPanel";
 import { About } from "./components/About";
-import type { Progress, SaveFile, ShelfDensity, TargetGrade, TrophyArtMode } from "./lib/types";
-import { TrophyArtProvider } from "./components/TrophyGlyph";
+import type { Progress, SaveFile, ShelfDensity, TargetGrade } from "./lib/types";
 import { downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
 import { pct } from "./lib/format";
 
@@ -34,7 +33,6 @@ export default function App() {
   const [showJapan, setShowJapan] = useState(initial.showJapan === true);
   const [shelfColumns, setShelfColumns] = useState<number | "auto">(initial.shelfColumns ?? 3);
   const [shelfDensity, setShelfDensity] = useState<ShelfDensity>(initial.shelfDensity ?? "room");
-  const [trophyArt, setTrophyArt] = useState<TrophyArtMode>(initial.trophyArt ?? "original");
   const [notice, setNotice] = useState("");
   const visibleCharacters = useMemo(
     () => characters.filter((character) => showJapan || character.region !== "jp"),
@@ -54,10 +52,9 @@ export default function App() {
       shelfColumns,
       shelfDensity,
       trainingOutfitId,
-      trophyArt,
     };
     writeSave(save);
-  }, [progress, selectedId, target, affinity, showJapan, shelfColumns, shelfDensity, trainingOutfitId, trophyArt]);
+  }, [progress, selectedId, target, affinity, showJapan, shelfColumns, shelfDensity, trainingOutfitId]);
 
   useEffect(() => {
     if (!visibleCharacters.some((character) => character.id === selectedId)) {
@@ -98,7 +95,6 @@ export default function App() {
         setShowJapan(save.showJapan === true);
         if (save.shelfColumns) setShelfColumns(save.shelfColumns);
         if (save.shelfDensity) setShelfDensity(save.shelfDensity);
-        if (save.trophyArt) setTrophyArt(save.trophyArt);
         setNotice("Backup imported. It replaced the checklists in this browser.");
       } catch (reason) {
         setNotice(reason instanceof Error ? reason.message : "Could not read that file.");
@@ -117,7 +113,7 @@ export default function App() {
           <strong>{pct(unlocked, visibleCharacters.length * trophies.length)}</strong>
           <span>
             {unlocked.toLocaleString()} / {(visibleCharacters.length * trophies.length).toLocaleString()} cells
-            {showJapan ? " · global + Japan-only characters" : " · global characters"}
+            {showJapan ? " · Global + Japan-only characters" : " · Global characters"}
           </span>
         </div>
         <div className="top-actions">
@@ -125,22 +121,6 @@ export default function App() {
             <input type="checkbox" checked={showJapan} onChange={(event) => setShowJapan(event.target.checked)} />
             Show Japan-only characters
           </label>
-          <div className="chips" role="group" aria-label="Trophy art">
-            <button
-              className={`chip ${trophyArt === "original" ? "is-on" : ""}`}
-              aria-pressed={trophyArt === "original"}
-              onClick={() => setTrophyArt("original")}
-            >
-              Original sprites
-            </button>
-            <button
-              className={`chip ${trophyArt === "basic" ? "is-on" : ""}`}
-              aria-pressed={trophyArt === "basic"}
-              onClick={() => setTrophyArt("basic")}
-            >
-              Basic trophy
-            </button>
-          </div>
           <button
             onClick={() =>
               downloadSave({
@@ -153,7 +133,6 @@ export default function App() {
                 shelfColumns,
                 shelfDensity,
                 trainingOutfitId,
-                trophyArt,
               })
             }
           >
@@ -187,7 +166,6 @@ export default function App() {
           </button>
         ))}
       </nav>
-      <TrophyArtProvider mode={trophyArt}>
       {notice && (
         <p className="notice">
           {notice}
@@ -243,7 +221,6 @@ export default function App() {
         </div>
       )}
       {tab === "about" && <About />}
-      </TrophyArtProvider>
     </div>
   );
 }
