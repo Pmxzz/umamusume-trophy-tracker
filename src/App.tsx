@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { trophies, umas } from "./data";
+import { characters, trophies } from "./data";
+import { resolveTrainingOutfit } from "./lib/characters";
 import { Tracker } from "./components/Tracker";
 import { Shelf } from "./components/Shelf";
 import { PlannerPanel } from "./components/PlannerPanel";
 import { SparkPanel } from "./components/SparkPanel";
 import { About } from "./components/About";
-import type { Progress, SaveFile, TargetGrade } from "./lib/types";
+import type { Progress, SaveFile, ShelfDensity, TargetGrade } from "./lib/types";
 import { downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
 import { pct } from "./lib/format";
 
@@ -23,38 +24,55 @@ export default function App() {
   const initial = useMemo(() => loadSave(), []);
   const [tab, setTab] = useState<Tab>("tracker");
   const [progress, setProgress] = useState<Progress>(initial.progress);
-  const [selectedId, setSelectedId] = useState(initial.selectedUmaId && umas.some((uma) => uma.id === initial.selectedUmaId) ? initial.selectedUmaId : "100101");
+  const [selectedId, setSelectedId] = useState(
+    initial.selectedUmaId && characters.some((character) => character.id === initial.selectedUmaId) ? initial.selectedUmaId : "1001",
+  );
+  const [trainingOutfitId, setTrainingOutfitId] = useState(initial.trainingOutfitId);
   const [target, setTarget] = useState<TargetGrade>(initial.target ?? "A");
   const [affinity, setAffinity] = useState(initial.affinity ?? 100);
   const [showJapan, setShowJapan] = useState(initial.showJapan === true);
+  const [shelfColumns, setShelfColumns] = useState<number | "auto">(initial.shelfColumns ?? 3);
+  const [shelfDensity, setShelfDensity] = useState<ShelfDensity>(initial.shelfDensity ?? "room");
   const [notice, setNotice] = useState("");
-  const visibleUmas = useMemo(
-    () => umas.filter((uma) => showJapan || uma.region !== "jp"),
+  const visibleCharacters = useMemo(
+    () => characters.filter((character) => showJapan || character.region !== "jp"),
     [showJapan],
   );
+  const selectedCharacter = visibleCharacters.find((character) => character.id === selectedId) ?? visibleCharacters[0];
+  const trainingOutfit = selectedCharacter ? resolveTrainingOutfit(selectedCharacter, trainingOutfitId, showJapan) : undefined;
 
   useEffect(() => {
-    const save: SaveFile = { version: 1, progress, selectedUmaId: selectedId, target, affinity, showJapan };
+    const save: SaveFile = {
+      version: 1,
+      progress,
+      selectedUmaId: selectedId,
+      target,
+      affinity,
+      showJapan,
+      shelfColumns,
+      shelfDensity,
+      trainingOutfitId,
+    };
     writeSave(save);
-  }, [progress, selectedId, target, affinity, showJapan]);
+  }, [progress, selectedId, target, affinity, showJapan, shelfColumns, shelfDensity, trainingOutfitId]);
 
   useEffect(() => {
-    if (!visibleUmas.some((uma) => uma.id === selectedId)) {
-      const fallback = visibleUmas.find((uma) => uma.id === "100101") ?? visibleUmas[0];
+    if (!visibleCharacters.some((character) => character.id === selectedId)) {
+      const fallback = visibleCharacters.find((character) => character.id === "1001") ?? visibleCharacters[0];
       if (fallback) setSelectedId(fallback.id);
     }
-  }, [visibleUmas, selectedId]);
+  }, [visibleCharacters, selectedId]);
 
   const unlocked = useMemo(() => {
     const known = new Set(trophies.map((trophy) => trophy.id));
     let count = 0;
-    for (const uma of visibleUmas) {
-      for (const id of Object.keys(progress[uma.id] ?? {})) {
+    for (const character of visibleCharacters) {
+      for (const id of Object.keys(progress[character.id] ?? {})) {
         if (known.has(id)) count += 1;
       }
     }
     return count;
-  }, [progress, visibleUmas]);
+  }, [progress, visibleCharacters]);
 
   function toggle(umaId: string, trophyId: string) {
     setProgress((current) => {
@@ -70,10 +88,13 @@ export default function App() {
       try {
         const save = parseSave(text);
         setProgress(save.progress);
-        if (save.selectedUmaId && umas.some((uma) => uma.id === save.selectedUmaId)) setSelectedId(save.selectedUmaId);
+        if (save.selectedUmaId && characters.some((character) => character.id === save.selectedUmaId)) setSelectedId(save.selectedUmaId);
+        if (save.trainingOutfitId) setTrainingOutfitId(save.trainingOutfitId);
         if (save.target) setTarget(save.target);
         if (typeof save.affinity === "number" && Number.isFinite(save.affinity)) setAffinity(save.affinity);
         setShowJapan(save.showJapan === true);
+        if (save.shelfColumns) setShelfColumns(save.shelfColumns);
+        if (save.shelfDensity) setShelfDensity(save.shelfDensity);
         setNotice("Backup imported. It replaced the checklists in this browser.");
       } catch (reason) {
         setNotice(reason instanceof Error ? reason.message : "Could not read that file.");
@@ -89,18 +110,34 @@ export default function App() {
           <h1>Trophy room</h1>
         </div>
         <div className="top-stat">
-          <strong>{pct(unlocked, visibleUmas.length * trophies.length)}</strong>
+          <strong>{pct(unlocked, visibleCharacters.length * trophies.length)}</strong>
           <span>
-            {unlocked.toLocaleString()} / {(visibleUmas.length * trophies.length).toLocaleString()} cells
-            {showJapan ? " · global + Japan-only" : " · global outfits"}
+            {unlocked.toLocaleString()} / {(visibleCharacters.length * trophies.length).toLocaleString()} cells
+            {showJapan ? " · global + Japan-only characters" : " · global characters"}
           </span>
         </div>
         <div className="top-actions">
           <label className={`jp-toggle ${showJapan ? "is-on" : ""}`}>
             <input type="checkbox" checked={showJapan} onChange={(event) => setShowJapan(event.target.checked)} />
-            Show Japan-only outfits
+            Show Japan-only characters
           </label>
-          <button onClick={() => downloadSave({ version: 1, progress, selectedUmaId: selectedId, target, affinity, showJapan })}>Export</button>
+          <button
+            onClick={() =>
+              downloadSave({
+                version: 1,
+                progress,
+                selectedUmaId: selectedId,
+                target,
+                affinity,
+                showJapan,
+                shelfColumns,
+                shelfDensity,
+                trainingOutfitId,
+              })
+            }
+          >
+            Export
+          </button>
           <label className="file">
             Import
             <input
@@ -136,18 +173,44 @@ export default function App() {
         </p>
       )}
       {tab === "tracker" && (
-        <Tracker umas={visibleUmas} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
+        <Tracker characters={visibleCharacters} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
       )}
-      {tab === "shelf" && (
-        <Shelf umas={visibleUmas} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />
-      )}
-      {tab === "planner" && <PlannerPanel umas={visibleUmas} trophies={trophies} selectedId={selectedId} onSelect={setSelectedId} target={target} />}
-      {tab === "sparks" && (
-        <SparkPanel
-          umas={visibleUmas}
+      {tab === "shelf" && selectedCharacter && (
+        <Shelf
+          characters={visibleCharacters}
           trophies={trophies}
+          progress={progress}
           selectedId={selectedId}
           onSelect={setSelectedId}
+          onToggle={toggle}
+          shelfColumns={shelfColumns}
+          shelfDensity={shelfDensity}
+          onShelfColumns={setShelfColumns}
+          onShelfDensity={setShelfDensity}
+        />
+      )}
+      {tab === "planner" && selectedCharacter && trainingOutfit && (
+        <PlannerPanel
+          characters={visibleCharacters}
+          trophies={trophies}
+          character={selectedCharacter}
+          outfit={trainingOutfit}
+          onSelect={setSelectedId}
+          onOutfit={setTrainingOutfitId}
+          showJapan={showJapan}
+          target={target}
+          progress={progress}
+        />
+      )}
+      {tab === "sparks" && selectedCharacter && trainingOutfit && (
+        <SparkPanel
+          characters={visibleCharacters}
+          character={selectedCharacter}
+          outfit={trainingOutfit}
+          trophies={trophies}
+          onSelect={setSelectedId}
+          onOutfit={setTrainingOutfitId}
+          showJapan={showJapan}
           target={target}
           onTarget={setTarget}
           affinity={affinity}

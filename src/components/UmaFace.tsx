@@ -1,5 +1,4 @@
-import type { Uma } from "../lib/types";
-import { umaLabel } from "../lib/format";
+import type { Character } from "../lib/characters";
 import { umaIcons } from "../sprites";
 
 export function initials(name: string): string {
@@ -32,15 +31,15 @@ export function UmaPicker({
   onSelect,
 }: {
   label: string;
-  options: Uma[];
-  selected: Uma;
+  options: Character[];
+  selected: Character;
   onSelect: (id: string) => void;
 }) {
   return (
     <label className="field grow">
       {label}
       <span className="uma-picker">
-        <UmaFace id={selected.id} name={selected.name} />
+        <UmaFace id={selected.base.id} name={selected.name} />
         {selected.region === "jp" && <span className="jp-badge">JP</span>}
         <select value={selected.id} onChange={(event) => onSelect(event.target.value)} aria-label={label}>
           {options.some((item) => item.id === selected.id) ? null : (
@@ -57,8 +56,8 @@ export function UmaPicker({
   );
 }
 
-function optionLabel(uma: Uma): string {
-  return uma.region === "jp" ? `${umaLabel(uma)} · JP` : umaLabel(uma);
+function optionLabel(character: Character): string {
+  return character.region === "jp" ? `${character.name} · JP` : character.name;
 }
 
 function fallbackColor(id: string): string {

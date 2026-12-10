@@ -1,13 +1,16 @@
 import { useMemo, useState } from "react";
 import type { Plan } from "../lib/planner";
 import { assertFeasible, pigeonhole, solveCover, solveForUma } from "../lib/planner";
-import type { TargetGrade, Trophy, Uma } from "../lib/types";
+import type { Character } from "../lib/characters";
+import { characterHaystack, trainingChoices } from "../lib/characters";
+import type { Progress, TargetGrade, Trophy, Uma } from "../lib/types";
 import { DISTANCE_LABEL, MONTHS, SURFACE_LABEL, YEAR_LABEL, halfLabel } from "../lib/format";
 import { chooseStyle, reportCareer } from "../lib/sparks";
 import { UmaPicker } from "./UmaFace";
+import { CareerCalendar } from "./CareerCalendar";
 
 type Solved = {
-  umaId: string;
+  outfitId: string;
   target: TargetGrade;
   proof: string;
   minimumRuns: number;
@@ -16,33 +19,42 @@ type Solved = {
 };
 
 export function PlannerPanel({
-  umas,
+  characters,
   trophies,
-  selectedId,
+  character,
+  outfit,
   onSelect,
+  onOutfit,
+  showJapan,
   target,
+  progress,
 }: {
-  umas: Uma[];
+  characters: Character[];
   trophies: Trophy[];
-  selectedId: string;
+  character: Character;
+  outfit: Uma;
   onSelect: (id: string) => void;
+  onOutfit: (id: string) => void;
+  showJapan: boolean;
   target: TargetGrade;
+  progress: Progress;
 }) {
-  const uma = umas.find((item) => item.id === selectedId) ?? umas[0];
   const hole = useMemo(() => pigeonhole(trophies), [trophies]);
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<"calendar" | "list">("calendar");
   const [status, setStatus] = useState<"idle" | "solving" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [solved, setSolved] = useState<Solved | null>(null);
+  const choices = trainingChoices(character, showJapan);
 
-  const matches = umas.filter((item) => {
+  const matches = characters.filter((item) => {
     const q = query.trim().toLowerCase();
-    return !q || `${item.name} ${item.outfit}`.toLowerCase().includes(q);
+    return !q || characterHaystack(item).includes(q);
   });
-  const stale = solved && (solved.umaId !== uma.id || solved.target !== target);
+  const stale = solved && (solved.outfitId !== outfit.id || solved.target !== target);
 
   async function compute() {
-    if (uma.aptitudesKnown === false || !uma.aptitudes) {
+    if (outfit.aptitudesKnown === false || !outfit.aptitudes) {
       setStatus("error");
       setError("This outfit has no published aptitudes, so a spark plan would be a guess. Trophy checkboxes still use the Global race list.");
       return;
@@ -53,10 +65,10 @@ export function PlannerPanel({
     try {
       const cover = await solveCover(trophies);
       assertFeasible(trophies, cover.plan);
-      const optimized = await solveForUma(trophies, uma, target, cover.plan.runCount);
+      const optimized = await solveForUma(trophies, outfit, target, cover.plan.runCount);
       assertFeasible(trophies, optimized);
       setSolved({
-        umaId: uma.id,
+        outfitId: outfit.id,
         target,
         proof: cover.hole.proof,
         minimumRuns: cover.plan.runCount,
@@ -70,19 +82,34 @@ export function PlannerPanel({
     }
   }
 
-  const view = solved && !stale ? describe(solved, uma, trophies, target) : null;
+  const described = solved && !stale ? describe(solved, outfit, trophies, target) : null;
 
   return (
     <section className="panel">
       <div className="toolbar">
-        <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
-        <UmaPicker label="Plan for" options={matches} selected={uma} onSelect={onSelect} />
+        <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a character" aria-label="Find a character" />
+        <UmaPicker label="Plan for" options={matches} selected={character} onSelect={onSelect} />
+        {choices.length > 1 && (
+          <label className="field">
+            Training as
+            <select value={outfit.id} onChange={(event) => onOutfit(event.target.value)} aria-label="Training outfit">
+              {choices.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.region === "jp" ? `${item.outfit} · JP` : item.outfit}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <button className="primary" onClick={compute} disabled={status === "solving"}>
           {status === "solving" ? "Solving…" : "Build minimum plan"}
         </button>
       </div>
 
-      <p className="summary-line">Trophies and the career calendar are the Global graded set, including for Japan-only trainees.</p>
+      <p className="summary-line">
+        Trophies are tracked per character, and the career calendar is the Global graded set. Aptitudes follow{" "}
+        {choices.length > 1 ? outfit.outfit : `the original outfit, ${character.base.outfit}`}.
+      </p>
       <div className="callout">
         <strong>Lower bound before solving: {hole.bound} careers.</strong>
         <p>
@@ -96,73 +123,82 @@ export function PlannerPanel({
 
       {error && <p className="error">{error}</p>}
       {stale && status !== "solving" && (
-        <p className="summary-line">The target or trainee changed. Build the plan again to match them.</p>
+        <p className="summary-line">The trainee or outfit changed. Build the plan again to match them.</p>
       )}
 
-      {view && (
+      {described && (
         <>
           <div className="stat-row">
             <article>
               <span>Global minimum, aptitudes ignored</span>
-              <strong>{view.minimumRuns}</strong>
+              <strong>{described.minimumRuns}</strong>
               <em>careers, proved optimal</em>
             </article>
             <article>
-              <span>This outfit, same minimum</span>
-              <strong>{view.optimizedRunCount}</strong>
+              <span>This trainee, same minimum</span>
+              <strong>{described.optimizedRunCount}</strong>
               <em>careers, sparks grouped second</em>
             </article>
             <article>
               <span>Inspiration grades left</span>
-              <strong>{view.optimizedBurden.inspire}</strong>
+              <strong>{described.optimizedBurden.inspire}</strong>
               <em>
-                versus {view.blindBurden.inspire} in an aptitude-blind cover · {view.optimizedBurden.stars} stars vs{" "}
-                {view.blindBurden.stars}
+                versus {described.blindBurden.inspire} in an aptitude-blind cover · {described.optimizedBurden.stars} stars vs{" "}
+                {described.blindBurden.stars}
               </em>
             </article>
           </div>
-          <p className="proof">{view.proof}</p>
+          <p className="proof">{described.proof}</p>
           <p className="summary-line">
-            Method: mixed-integer linear program solved with HiGHS. Career count is fixed at the pigeonhole lower
-            bound; a feasible solution is therefore optimal. Among those schedules, a second model minimizes sparks
-            that do not fit in six lineage slots, then inspiration grades, then stars. Running style used for the
-            spark cost: {view.style.label} ({view.style.current} → {target}). Fan gates and fillies-only listings are
-            not hard constraints.
+            Method: mixed-integer program solved with HiGHS. Career count is fixed at the lower bound, so a feasible
+            schedule is optimal. A second model groups sparks. Running style: {described.style.label} ({described.style.current} → {target}).
           </p>
-          <div className="career-list">
-            {view.careers.map((career) => (
-              <article key={career.career} className="career-card">
-                <header>
-                  <h3>Career {career.career + 1}</h3>
-                  <span>
-                    {career.races.length} races · {career.report.pack.slotsUsed} pink sparks ·{" "}
-                    {career.report.pack.inspirationGrades} grades left to inspiration
-                  </span>
-                </header>
-                {(["junior", "classic", "senior"] as const).map((year) => {
-                  const races = career.races.filter((race) => race.year === year);
-                  if (!races.length) return null;
-                  return (
-                    <div key={year} className="year-block">
-                      <h4>{YEAR_LABEL[year]}</h4>
-                      <ol>
-                        {races.map((race) => (
-                          <li key={race.trophy.id}>
-                            <b className={`grade-${race.trophy.grade}`}>{race.trophy.grade}</b>
-                            {halfLabel(race.trophy.half)} {MONTHS[race.trophy.month]} · {race.trophy.name}
-                            <i>
-                              {SURFACE_LABEL[race.trophy.surface]} {DISTANCE_LABEL[race.trophy.distanceCategory]}{" "}
-                              {race.trophy.distance}m
-                            </i>
-                          </li>
-                        ))}
-                      </ol>
-                    </div>
-                  );
-                })}
-              </article>
-            ))}
+          <div className="chips" role="group" aria-label="Plan layout">
+            <button className={`chip ${view === "calendar" ? "is-on" : ""}`} aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>
+              Calendar
+            </button>
+            <button className={`chip ${view === "list" ? "is-on" : ""}`} aria-pressed={view === "list"} onClick={() => setView("list")}>
+              List
+            </button>
           </div>
+          {view === "calendar" ? (
+            <CareerCalendar careers={described.careers} trophies={trophies} progress={progress} characterId={character.id} />
+          ) : (
+            <div className="career-list">
+              {described.careers.map((career) => (
+                <article key={career.career} className="career-card">
+                  <header>
+                    <h3>Career {career.career + 1}</h3>
+                    <span>
+                      {career.races.length} races · {career.report.pack.slotsUsed} pink sparks ·{" "}
+                      {career.report.pack.inspirationGrades} grades left to inspiration
+                    </span>
+                  </header>
+                  {(["junior", "classic", "senior"] as const).map((year) => {
+                    const races = career.races.filter((race) => race.year === year);
+                    if (!races.length) return null;
+                    return (
+                      <div key={year} className="year-block">
+                        <h4>{YEAR_LABEL[year]}</h4>
+                        <ol>
+                          {races.map((race) => (
+                            <li key={race.trophy.id}>
+                              <b className={`grade-${race.trophy.grade}`}>{race.trophy.grade}</b>
+                              {halfLabel(race.trophy.half)} {MONTHS[race.trophy.month]} · {race.trophy.name}
+                              <i>
+                                {SURFACE_LABEL[race.trophy.surface]} {DISTANCE_LABEL[race.trophy.distanceCategory]}{" "}
+                                {race.trophy.distance}m
+                              </i>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    );
+                  })}
+                </article>
+              ))}
+            </div>
+          )}
         </>
       )}
     </section>

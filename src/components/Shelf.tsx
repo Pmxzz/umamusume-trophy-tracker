@@ -1,46 +1,81 @@
-import { useMemo, useState } from "react";
-import type { Distance, Progress, RaceGrade, Surface, Trophy, Uma } from "../lib/types";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Character } from "../lib/characters";
+import { characterHaystack } from "../lib/characters";
+import type { Distance, Progress, RaceGrade, ShelfDensity, Surface, Trophy } from "../lib/types";
 import { pct } from "../lib/format";
 import { TrophyArt } from "./TrophyGlyph";
 import { UmaFace, UmaPicker } from "./UmaFace";
 
+const DENSITY: Record<ShelfDensity, { sprite: number; label: number; gap: number; bar: number; pad: number }> = {
+  room: { sprite: 112, label: 14, gap: 10, bar: 8, pad: 8 },
+  medium: { sprite: 64, label: 11, gap: 6, bar: 6, pad: 4 },
+  compact: { sprite: 42, label: 11, gap: 3, bar: 4, pad: 2 },
+};
+
 export function Shelf({
-  umas,
+  characters,
   trophies,
   progress,
   selectedId,
   onSelect,
   onToggle,
+  shelfColumns,
+  shelfDensity,
+  onShelfColumns,
+  onShelfDensity,
 }: {
-  umas: Uma[];
+  characters: Character[];
   trophies: Trophy[];
   progress: Progress;
   selectedId: string;
   onSelect: (id: string) => void;
-  onToggle: (umaId: string, trophyId: string) => void;
+  onToggle: (characterId: string, trophyId: string) => void;
+  shelfColumns: number | "auto";
+  shelfDensity: ShelfDensity;
+  onShelfColumns: (value: number | "auto") => void;
+  onShelfDensity: (value: ShelfDensity) => void;
 }) {
   const [query, setQuery] = useState("");
   const [grade, setGrade] = useState<RaceGrade | "all">("all");
   const [surface, setSurface] = useState<Surface | "all">("all");
   const [distance, setDistance] = useState<Distance | "all">("all");
-  const uma = umas.find((item) => item.id === selectedId) ?? umas[0];
+  const roomRef = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  const character = characters.find((item) => item.id === selectedId) ?? characters[0];
   const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return umas.filter((item) => !q || `${item.name} ${item.outfit}`.toLowerCase().includes(q));
-  }, [umas, query]);
+    return characters.filter((item) => !q || characterHaystack(item).includes(q));
+  }, [characters, query]);
   const shown = trophies
     .filter((trophy) => (grade === "all" ? true : trophy.grade === grade))
     .filter((trophy) => (surface === "all" ? true : trophy.surface === surface))
     .filter((trophy) => (distance === "all" ? true : trophy.distanceCategory === distance))
     .slice()
     .sort((a, b) => a.roomOrder - b.roomOrder);
-  const done = shown.filter((trophy) => progress[uma.id]?.[trophy.id]).length;
+  const done = shown.filter((trophy) => progress[character.id]?.[trophy.id]).length;
+  const auto = shelfColumns === "auto";
+  const fitted = useMemo(
+    () => fitShelf(shown.length, box.w, box.h, shelfDensity),
+    [shown.length, box.w, box.h, shelfDensity],
+  );
+  const columns = auto ? fitted.cols : shelfColumns;
+  const sprite = auto ? fitted.sprite : DENSITY[shelfDensity].sprite;
+
+  useEffect(() => {
+    const el = roomRef.current;
+    if (!el) return;
+    const measure = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section className="panel">
+    <section className="panel shelf-panel">
       <div className="toolbar">
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
-        <UmaPicker label="Trophy shelf" options={matches} selected={uma} onSelect={onSelect} />
+        <UmaPicker label="Trophy shelf" options={matches} selected={character} onSelect={onSelect} />
         <label className="field">
           Grade
           <select value={grade} onChange={(event) => setGrade(event.target.value as RaceGrade | "all")}>
@@ -69,22 +104,66 @@ export function Shelf({
           </select>
         </label>
       </div>
+      <div className="shelf-controls">
+        <label className="field shelf-slider">
+          Per row
+          <span className="slider-line">
+            <input
+              type="range"
+              min={3}
+              max={20}
+              value={Math.min(20, Math.max(3, columns))}
+              aria-label="Trophies per shelf row"
+              onChange={(event) => onShelfColumns(Number(event.target.value))}
+            />
+            <b>{auto ? `Auto ${columns}` : columns}</b>
+          </span>
+        </label>
+        <label className={`jp-toggle ${auto ? "is-on" : ""}`}>
+          <input
+            type="checkbox"
+            checked={auto}
+            onChange={(event) => onShelfColumns(event.target.checked ? "auto" : Math.min(20, Math.max(3, columns)))}
+          />
+          Auto-fit
+        </label>
+        <label className="field">
+          Sprite
+          <select value={shelfDensity} onChange={(event) => onShelfDensity(event.target.value as ShelfDensity)}>
+            <option value="room">Room</option>
+            <option value="medium">Medium</option>
+            <option value="compact">Compact</option>
+          </select>
+        </label>
+      </div>
       <p className="summary-line">
-        <UmaFace id={uma.id} name={uma.name} /> {uma.name} · {uma.outfit}
-        {uma.region === "jp" && <span className="jp-badge">JP</span>} · {done}/{shown.length} on this shelf ·{" "}
-        {pct(done, shown.length)}
+        <UmaFace id={character.base.id} name={character.name} /> {character.name}
+        {character.region === "jp" && <span className="jp-badge">JP</span>} · {done}/{shown.length} on this shelf ·{" "}
+        {pct(done, shown.length)} · {columns} per row
       </p>
-      <div className="room">
-        {chunk(shown, 3).map((row, index) => (
+      <div
+        className={`room ${shelfDensity === "compact" ? "is-compact" : ""} ${shelfDensity === "medium" ? "is-medium" : ""}`}
+        ref={roomRef}
+        style={{
+          ["--shelf-cols" as string]: columns,
+          ["--shelf-sprite" as string]: `${sprite}px`,
+          ["--shelf-label" as string]: `${DENSITY[shelfDensity].label}px`,
+          ["--shelf-gap" as string]: `${DENSITY[shelfDensity].gap}px`,
+          ["--shelf-bar" as string]: `${DENSITY[shelfDensity].bar}px`,
+          ["--shelf-pad" as string]: `${DENSITY[shelfDensity].pad}px`,
+        }}
+      >
+        {chunk(shown, columns).map((row, index) => (
           <div className="shelf-row" key={index}>
             {row.map((trophy) => {
-              const on = Boolean(progress[uma.id]?.[trophy.id]);
+              const on = Boolean(progress[character.id]?.[trophy.id]);
               return (
                 <button
                   key={trophy.id}
                   className={`shelf-slot ${on ? "is-open" : "is-locked"}`}
-                  onClick={() => onToggle(uma.id, trophy.id)}
+                  onClick={() => onToggle(character.id, trophy.id)}
                   aria-pressed={on}
+                  title={trophy.name}
                 >
                   <span className="spot" />
                   <TrophyArt id={trophy.id} grade={trophy.grade} locked={!on} variant="shelf" />
@@ -99,8 +178,27 @@ export function Shelf({
   );
 }
 
+function fitShelf(count: number, width: number, height: number, density: ShelfDensity): { cols: number; sprite: number } {
+  const spec = DENSITY[density];
+  const safeCount = Math.max(1, count);
+  if (width < 80 || height < 80) return { cols: 3, sprite: spec.sprite };
+  const labelBlock = density === "compact" ? 0 : spec.label + 4;
+  const extra = spec.bar + spec.pad * 2 + spec.gap + labelBlock;
+  let best = { cols: 3, sprite: -1 };
+  for (let cols = 3; cols <= safeCount; cols += 1) {
+    const rows = Math.ceil(safeCount / cols);
+    const byWidth = width / cols - 8;
+    const byHeight = height / rows - extra;
+    const sprite = Math.floor(Math.min(spec.sprite, byWidth, byHeight));
+    if (sprite > best.sprite) best = { cols, sprite };
+    if (sprite >= spec.sprite) return { cols, sprite: spec.sprite };
+  }
+  return { cols: best.cols, sprite: Math.max(16, best.sprite) };
+}
+
 function chunk<T>(items: T[], size: number): T[][] {
   const rows: T[][] = [];
-  for (let i = 0; i < items.length; i += size) rows.push(items.slice(i, i + size));
+  const width = Math.max(1, size);
+  for (let i = 0; i < items.length; i += width) rows.push(items.slice(i, i + width));
   return rows;
 }

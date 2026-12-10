@@ -10,7 +10,7 @@ export function TrophyArt({
   id: string;
   grade: RaceGrade;
   locked: boolean;
-  variant: "shelf" | "grid" | "detail";
+  variant: "shelf" | "grid" | "detail" | "cal";
 }) {
   const src = trophySprites[id];
   if (!src) return <TrophyGlyph grade={grade} locked={locked} />;

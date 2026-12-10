@@ -57,9 +57,18 @@ export type SaveFile = {
   version: 1;
   exportedAt?: string;
   progress: Progress;
+  /** Character id. Older backups stored an outfit id; those are migrated on load. */
   selectedUmaId?: string;
+  /** Outfit used for aptitude math when that character's cards disagree. */
+  trainingOutfitId?: string;
   target?: TargetGrade;
   affinity?: number;
-  /** Absent or false keeps Japan-only outfits hidden, including in older backups. */
+  /** Absent or false keeps Japan-only characters hidden, including in older backups. */
   showJapan?: boolean;
+  /** 3–20, or "auto" to fit the trophies in the shelf viewport. Absent means 3. */
+  shelfColumns?: number | "auto";
+  /** Absent means the in-game room size. */
+  shelfDensity?: ShelfDensity;
 };
+
+export type ShelfDensity = "room" | "medium" | "compact";

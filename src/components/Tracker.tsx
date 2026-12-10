@@ -1,7 +1,9 @@
 import { useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import type { Progress, RaceGrade, Surface, Distance, Trophy, Uma, Year } from "../lib/types";
-import { calendarRank, courseLabel, directionLabel, pct, umaLabel, whenLabel } from "../lib/format";
+import type { Character } from "../lib/characters";
+import { characterHaystack } from "../lib/characters";
+import type { Progress, RaceGrade, Surface, Distance, Trophy, Year } from "../lib/types";
+import { calendarRank, courseLabel, directionLabel, pct, whenLabel } from "../lib/format";
 import { countUnlocked } from "../lib/storage";
 import { TrophyArt } from "./TrophyGlyph";
 import { UmaFace } from "./UmaFace";
@@ -15,19 +17,19 @@ const DISTANCES: Distance[] = ["sprint", "mile", "medium", "long"];
 const YEARS: Year[] = ["junior", "classic", "senior"];
 
 export function Tracker({
-  umas,
+  characters,
   trophies,
   progress,
   selectedId,
   onSelect,
   onToggle,
 }: {
-  umas: Uma[];
+  characters: Character[];
   trophies: Trophy[];
   progress: Progress;
   selectedId: string;
   onSelect: (id: string) => void;
-  onToggle: (umaId: string, trophyId: string) => void;
+  onToggle: (characterId: string, trophyId: string) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
@@ -60,10 +62,10 @@ export function Tracker({
 
   const filteredUmas = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = umas.filter((uma) => {
-      if (q && !`${uma.name} ${uma.outfit}`.toLowerCase().includes(q)) return false;
-      if (hideComplete && countUnlocked(progress, uma.id) >= filteredTrophies.length && filteredTrophies.length > 0) {
-        const done = filteredTrophies.every((trophy) => progress[uma.id]?.[trophy.id]);
+    const list = characters.filter((character) => {
+      if (q && !characterHaystack(character).includes(q)) return false;
+      if (hideComplete && countUnlocked(progress, character.id) >= filteredTrophies.length && filteredTrophies.length > 0) {
+        const done = filteredTrophies.every((trophy) => progress[character.id]?.[trophy.id]);
         if (done) return false;
       }
       return true;
@@ -75,10 +77,10 @@ export function Tracker({
         const diff = sortUma === "completion" ? bc - ac : ac - bc;
         if (diff !== 0) return diff;
       }
-      return a.name.localeCompare(b.name) || a.outfit.localeCompare(b.outfit);
+      return a.name.localeCompare(b.name);
     });
     return list;
-  }, [umas, query, hideComplete, progress, filteredTrophies, sortUma]);
+  }, [characters, query, hideComplete, progress, filteredTrophies, sortUma]);
 
   const rowVirtualizer = useVirtualizer({
     count: filteredUmas.length,
@@ -115,7 +117,7 @@ export function Tracker({
           className="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search trainee or outfit"
+          placeholder="Search character"
           aria-label="Search trainees"
         />
         <div className="chips" role="group" aria-label="Grade">
@@ -239,37 +241,37 @@ export function Tracker({
           </div>
           <div className="grid-body" style={{ height: rowVirtualizer.getTotalSize() }}>
             {rowVirtualizer.getVirtualItems().map((row) => {
-              const uma = filteredUmas[row.index];
-              const done = filteredTrophies.filter((trophy) => progress[uma.id]?.[trophy.id]).length;
+              const character = filteredUmas[row.index];
+              const done = filteredTrophies.filter((trophy) => progress[character.id]?.[trophy.id]).length;
               return (
-                <div key={uma.id} className="grid-row" style={{ transform: `translateY(${row.start}px)`, height: row.size }}>
+                <div key={character.id} className="grid-row" style={{ transform: `translateY(${row.start}px)`, height: row.size }}>
                   <button
-                    className={`row-name ${selectedId === uma.id ? "is-selected" : ""}`}
-                    onClick={() => onSelect(uma.id)}
+                    className={`row-name ${selectedId === character.id ? "is-selected" : ""}`}
+                    onClick={() => onSelect(character.id)}
                   >
-                    <UmaFace id={uma.id} name={uma.name} />
+                    <UmaFace id={character.base.id} name={character.name} />
                     <span className="row-copy">
                       <span className="row-title">
-                        {uma.name}
-                        {uma.region === "jp" && <span className="jp-badge">JP</span>}
+                        {character.name}
+                        {character.region === "jp" && <span className="jp-badge">JP</span>}
                       </span>
                       <span className="row-sub">
-                        {uma.outfit} · {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}
+                        {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}
                       </span>
                     </span>
                   </button>
                   <div className="row-cells" style={{ width: colVirtualizer.getTotalSize() }}>
                     {colVirtualizer.getVirtualItems().map((col) => {
                       const trophy = filteredTrophies[col.index];
-                      const on = Boolean(progress[uma.id]?.[trophy.id]);
+                      const on = Boolean(progress[character.id]?.[trophy.id]);
                       return (
                         <button
                           key={trophy.id}
                           className={`cell ${on ? "is-open" : "is-locked"} grade-${trophy.grade}`}
                           style={{ transform: `translateX(${col.start}px)`, width: col.size }}
                           aria-pressed={on}
-                          aria-label={`${umaLabel(uma)} ${trophy.name} ${on ? "unlocked" : "locked"}`}
-                          onClick={() => onToggle(uma.id, trophy.id)}
+                          aria-label={`${character.name} ${trophy.name} ${on ? "unlocked" : "locked"}`}
+                          onClick={() => onToggle(character.id, trophy.id)}
                         >
                           <TrophyArt id={trophy.id} grade={trophy.grade} locked={!on} variant="grid" />
                         </button>

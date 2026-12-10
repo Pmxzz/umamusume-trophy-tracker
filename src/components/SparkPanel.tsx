@@ -1,49 +1,57 @@
 import { useMemo, useState } from "react";
 import type { Plan } from "../lib/planner";
 import { assertFeasible, solveCover, solveForUma } from "../lib/planner";
+import type { Character } from "../lib/characters";
+import { characterHaystack, trainingChoices } from "../lib/characters";
 import type { TargetGrade, Trophy, Uma } from "../lib/types";
 import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport } from "../lib/sparks";
 import { GRADES } from "../lib/types";
 import { UmaPicker } from "./UmaFace";
 
 type Ready = {
-  umaId: string;
+  outfitId: string;
   target: TargetGrade;
   plan: Plan;
   minimumRuns: number;
 };
 
 export function SparkPanel({
-  umas,
+  characters,
+  character,
+  outfit,
   trophies,
-  selectedId,
   onSelect,
+  onOutfit,
+  showJapan,
   target,
   onTarget,
   affinity,
   onAffinity,
 }: {
-  umas: Uma[];
+  characters: Character[];
+  character: Character;
+  outfit: Uma;
   trophies: Trophy[];
-  selectedId: string;
   onSelect: (id: string) => void;
+  onOutfit: (id: string) => void;
+  showJapan: boolean;
   target: TargetGrade;
   onTarget: (target: TargetGrade) => void;
   affinity: number;
   onAffinity: (value: number) => void;
 }) {
-  const uma = umas.find((item) => item.id === selectedId) ?? umas[0];
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"idle" | "solving" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [ready, setReady] = useState<Ready | null>(null);
-  const matches = umas.filter((item) => {
+  const choices = trainingChoices(character, showJapan);
+  const matches = characters.filter((item) => {
     const q = query.trim().toLowerCase();
-    return !q || `${item.name} ${item.outfit}`.toLowerCase().includes(q);
+    return !q || characterHaystack(item).includes(q);
   });
 
   async function compute() {
-    if (uma.aptitudesKnown === false || !uma.aptitudes) {
+    if (outfit.aptitudesKnown === false || !outfit.aptitudes) {
       setStatus("error");
       setError("This outfit has no published aptitudes, so a spark plan would be a guess. Trophy checkboxes still use the Global race list.");
       return;
@@ -53,9 +61,9 @@ export function SparkPanel({
     await new Promise((resolve) => setTimeout(resolve, 40));
     try {
       const cover = await solveCover(trophies);
-      const plan = await solveForUma(trophies, uma, target, cover.plan.runCount);
+      const plan = await solveForUma(trophies, outfit, target, cover.plan.runCount);
       assertFeasible(trophies, plan);
-      setReady({ umaId: uma.id, target, plan, minimumRuns: cover.plan.runCount });
+      setReady({ outfitId: outfit.id, target, plan, minimumRuns: cover.plan.runCount });
       setStatus("done");
     } catch (reason) {
       setStatus("error");
@@ -64,9 +72,9 @@ export function SparkPanel({
   }
 
   const reports = useMemo(() => {
-    if (!ready || ready.umaId !== uma.id || ready.target !== target) return null;
+    if (!ready || ready.outfitId !== outfit.id || ready.target !== target) return null;
     const byId = new Map(trophies.map((trophy) => [trophy.id, trophy]));
-    const style = chooseStyle(uma, target);
+    const style = chooseStyle(outfit, target);
     const groups = new Map<number, Trophy[]>();
     for (const race of ready.plan.races) {
       const list = groups.get(race.career) ?? [];
@@ -75,9 +83,9 @@ export function SparkPanel({
     }
     const careers = [...groups.entries()]
       .sort((a, b) => a[0] - b[0])
-      .map(([career, races]) => reportCareer(uma, races, career, target, affinity, style));
+      .map(([career, races]) => reportCareer(outfit, races, career, target, affinity, style));
     return { style, careers, minimumRuns: ready.minimumRuns };
-  }, [ready, uma, target, affinity, trophies]);
+  }, [ready, outfit, target, affinity, trophies]);
 
   const totals = reports
     ? reports.careers.reduce(
@@ -92,11 +100,25 @@ export function SparkPanel({
       )
     : null;
 
+  const aptitudeRows = reports ? breakdownRows(reports.careers) : [];
+
   return (
-    <section className="panel">
+    <section className="panel sparks-panel">
       <div className="toolbar">
-        <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
-        <UmaPicker label="Trainee" options={matches} selected={uma} onSelect={onSelect} />
+        <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a character" aria-label="Find a character" />
+        <UmaPicker label="Trainee" options={matches} selected={character} onSelect={onSelect} />
+        {choices.length > 1 && (
+          <label className="field">
+            Training as
+            <select value={outfit.id} onChange={(event) => onOutfit(event.target.value)} aria-label="Training outfit">
+              {choices.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.region === "jp" ? `${item.outfit} · JP` : item.outfit}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <div className="chips" role="group" aria-label="Target aptitude">
           {(["A", "B"] as const).map((grade) => (
             <button key={grade} className={`chip ${target === grade ? "is-on" : ""}`} aria-pressed={target === grade} onClick={() => onTarget(grade)}>
@@ -119,11 +141,15 @@ export function SparkPanel({
         </button>
       </div>
 
-      <p className="summary-line">Spark plans use the Global trophy list. Japan-only trainees do not add Japan-only races.</p>
+      <p className="summary-line">
+        Spark plans use the Global trophy list and{" "}
+        {choices.length > 1 ? `${outfit.outfit} aptitudes` : `the original outfit (${character.base.outfit})`}. Japan-only
+        characters do not add Japan-only races.
+      </p>
       {error && <p className="error">{error}</p>}
 
-      <article className="assumptions">
-        <h2>How the spark numbers are calculated</h2>
+      <details className="assumptions">
+        <summary>How the spark numbers are calculated</summary>
         {ASSUMPTIONS.map((item) => (
           <section key={item.title}>
             <h3>{item.title}</h3>
@@ -134,7 +160,7 @@ export function SparkPanel({
           Grades run {GRADES.join(" < ")}. Affinity {affinity} multiplies parent proc rates by {(1 + affinity / 100).toFixed(2)} and
           grandparent rates by half of that, capped at 100% per roll.
         </p>
-      </article>
+      </details>
 
       {reports && totals && (
         <>
@@ -142,12 +168,12 @@ export function SparkPanel({
             <article>
               <span>Pink sparks to bring</span>
               <strong>{totals.sparks}</strong>
-              <em>across {reports.minimumRuns} minimum careers</em>
+              <em>across {reports.minimumRuns} minimum careers · {reports.style.label}</em>
             </article>
             <article>
               <span>Stars in those sparks</span>
               <strong>{totals.stars}</strong>
-              <em>style raised: {reports.style.label}</em>
+              <em>sum of the stars packed into the six lineage slots</em>
             </article>
             <article>
               <span>Grades still up to chance</span>
@@ -155,9 +181,50 @@ export function SparkPanel({
               <em>{totals.expected.toFixed(2)} expected inspiration procs</em>
             </article>
           </div>
-          <div className="career-list">
+          <div className="spark-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aptitude</th>
+                  <th>Now</th>
+                  {reports.careers.map((career) => (
+                    <th key={career.career}>C{career.career + 1}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {aptitudeRows.map((row) => (
+                  <tr key={row.key}>
+                    <td>{row.label}</td>
+                    <td>{row.current}</td>
+                    {row.cells.map((cell, index) => (
+                      <td key={index}>{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="spark-grid">
             {reports.careers.map((career) => (
-              <CareerCard key={career.career} career={career} target={target} />
+              <article key={career.career} className="career-card spark-mini">
+                <header>
+                  <h3>Career {career.career + 1}</h3>
+                  <span>
+                    {career.pack.slotsUsed}/6 · {career.pack.starsBrought}★ · {career.pack.inspirationGrades} left
+                  </span>
+                </header>
+                <p className="spark-line">
+                  {career.pack.sparks.length
+                    ? career.pack.sparks.map((spark) => `${spark.label} ${spark.stars}★`).join(" · ")
+                    : "No pink sparks needed"}
+                </p>
+                {career.procs.map((proc) => (
+                  <p key={proc.key} className="proc">
+                    {proc.label}: {proc.needed} grade{proc.needed === 1 ? "" : "s"} left, {(proc.estimate.probability * 100).toFixed(0)}% chance
+                  </p>
+                ))}
+              </article>
             ))}
           </div>
         </>
@@ -166,62 +233,22 @@ export function SparkPanel({
   );
 }
 
-function CareerCard({ career, target }: { career: CareerSparkReport; target: TargetGrade }) {
-  return (
-    <article className="career-card">
-      <header>
-        <h3>Career {career.career + 1}</h3>
-        <span>
-          {career.pack.slotsUsed}/6 slots · {career.pack.starsBrought} stars · {career.pack.inspirationGrades} grades left
-          {career.pack.fitsFullBudget ? " · full budget fits" : " · budget trimmed to six sparks"}
-        </span>
-      </header>
-      <table>
-        <thead>
-          <tr>
-            <th>Aptitude</th>
-            <th>Now</th>
-            <th>After sparks</th>
-            <th>Stars</th>
-            <th>Sparks</th>
-            <th>Still short</th>
-          </tr>
-        </thead>
-        <tbody>
-          {career.pack.needs.map((need) => {
-            const afterIndex = Math.min(GRADES.indexOf(need.current) + need.gradesGained, GRADES.indexOf("S"));
-            return (
-              <tr key={need.key}>
-                <td>{need.label}</td>
-                <td>{need.current}</td>
-                <td>{GRADES[afterIndex]}</td>
-                <td>{need.starsBrought}</td>
-                <td>{need.split.length ? need.split.map((star) => `${star}★`).join(" + ") : "—"}</td>
-                <td>{need.inspireLeft ? `${need.inspireLeft} to reach ${target}` : "—"}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      {career.pack.sparks.length > 0 && (
-        <ul className="lineage">
-          {career.pack.sparks.map((spark, index) => (
-            <li key={`${spark.aptitude}-${index}`}>
-              {spark.role === "parent" ? "Parent" : "Grandparent"} · {spark.label} {spark.stars}★
-            </li>
-          ))}
-        </ul>
-      )}
-      {career.procs.map((proc) => (
-        <p key={proc.key} className="proc">
-          {proc.label} still needs {proc.needed} inspiration grade{proc.needed === 1 ? "" : "s"}. Expected procs{" "}
-          {proc.estimate.expected.toFixed(2)} across {proc.estimate.trials} rolls. Chance of enough procs:{" "}
-          {(proc.estimate.probability * 100).toFixed(1)}%.
-          {proc.estimate.probability < 0.5
-            ? " That is unlikely in one career. Initial inheritance cannot cover more than four grades."
-            : ""}
-        </p>
-      ))}
-    </article>
-  );
+function breakdownRows(careers: CareerSparkReport[]) {
+  const order: string[] = [];
+  const rows = new Map<string, { key: string; label: string; current: string; cells: string[] }>();
+  careers.forEach((career, index) => {
+    for (const need of career.pack.needs) {
+      if (need.plan.gap <= 0 && need.starsBrought === 0) continue;
+      let row = rows.get(need.key);
+      if (!row) {
+        row = { key: need.key, label: need.label, current: need.current, cells: careers.map(() => "—") };
+        rows.set(need.key, row);
+        order.push(need.key);
+      }
+      const afterIndex = Math.min(GRADES.indexOf(need.current) + need.gradesGained, GRADES.indexOf("S"));
+      const stars = need.starsBrought > 0 ? `${need.starsBrought}★→${GRADES[afterIndex]}` : "—";
+      row.cells[index] = need.inspireLeft > 0 ? `${stars} +${need.inspireLeft}` : stars;
+    }
+  });
+  return order.map((key) => rows.get(key)!);
 }

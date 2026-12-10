@@ -1,18 +1,19 @@
-import { meta, trophies, umas } from "../data";
+import { characters, meta, trophies } from "../data";
 
 export function About() {
   const grades = meta.grades as { G1: number; G2: number; G3: number };
-  const differing = ["Daiwa Scarlet", "Haru Urara", "Vodka"];
+  const globalCount = characters.filter((character) => character.region === "global").length;
+  const japanCount = characters.filter((character) => character.region === "jp").length;
   return (
     <section className="panel about">
       <h2>What is being tracked</h2>
       <p>
-        Rows are trainable outfits, not a single account-wide checklist. The trophy room records a win from the career
-        you actually run, and the room can be filtered by uma. Uma Musume Hub’s game data treats each outfit as its own
-        version: aptitudes can differ, and a career is started on that card. {differing.join(", ")} each have two global
-        outfits whose grades are not the same, so one shared row would hide a real difference in the spark plan.
-        Checklists are stored separately and are not copied between outfits. Searching by name puts a character’s
-        outfits next to each other.
+        Rows are characters. A trophy won on an alternate outfit counts for the character it belongs to, so each
+        character has one checklist. The chibi is the original outfit. Aptitudes on the planner and spark pages use
+        that original outfit. Daiwa Scarlet, Haru Urara, and Vodka have global outfits whose grades differ, and a few
+        other characters change a grade on a later or Japan-only card. For those, the planner and spark pages add a
+        second menu for the outfit you are training. Older checklists that were saved per outfit are merged onto the
+        character, so a win on any of her cards stays unlocked.
       </p>
       <h2>Trophy list</h2>
       <p>
@@ -25,13 +26,12 @@ export function About() {
       </p>
       <h2>Trainees</h2>
       <p>
-        {meta.umaCount} global outfits of {meta.characterCount} characters, plus {meta.jpOutfitCount} Japan-only outfits
-        ({meta.jpOnlyCharacterCount} characters who have no Global outfit), fetched {meta.characterFetchDate}. Japan-only
-        rows stay hidden until “Show Japan-only outfits” is turned on. Completion counts in the header follow that
-        toggle, so a hidden Japan-only checklist is kept but not included in the percentage. Daiwa Scarlet’s outfit
-        陣風の花紺青 is the one Japan-only card with no aptitude block in the source, and it has no chibi either. Every
-        other outfit had confirmed grades. No outfit in this extract has a base S. Source:{" "}
-        <a href={meta.sources.characters}>{meta.sources.characters}</a>.
+        {globalCount} global characters and {japanCount} Japan-only characters ({meta.outfitCountAll} outfits in the
+        source), fetched {meta.characterFetchDate}. Japan-only characters stay hidden until “Show Japan-only
+        characters” is turned on. Completion counts in the header follow that toggle, so a hidden Japan-only checklist
+        is kept but not included in the percentage. Daiwa Scarlet’s outfit 陣風の花紺青 is the one card with no aptitude
+        block, so it is not offered as a training outfit. Every other card had confirmed grades. No original outfit in
+        this extract has a base S. Source: <a href={meta.sources.characters}>{meta.sources.characters}</a>.
       </p>
       <h2>Planner</h2>
       <p>
@@ -53,7 +53,7 @@ export function About() {
         Edinburgh) through the <code>highs</code> package, and race rows from the Hub extract above.
       </p>
       <p className="summary-line">
-        {umas.length} outfits · {trophies.length} trophies · progress stays in this browser unless you export it.
+        {characters.length} characters · {trophies.length} trophies · progress stays in this browser unless you export it.
       </p>
     </section>
   );
