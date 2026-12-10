@@ -1,4 +1,5 @@
 import highsLoader, { type Highs, type HighsSolution } from "highs";
+import highsWasmBase64 from "virtual:highs-wasm";
 import type { AptitudeKey, TargetGrade, Trophy, Uma, Year } from "./types";
 import { MONTHS, halfLabel } from "./format";
 import { chooseStyle, gapBetween, initialPlan, sparkCountForStars } from "./sparks";
@@ -29,9 +30,25 @@ export type Pigeonhole = {
 };
 
 let solverPromise: Promise<Highs> | null = null;
+let wasmUrl: string | null = null;
+
+/** Blob URL so the solver never fetches highs.wasm. file:// pages cannot fetch sibling files. */
+function browserWasmUrl(): string {
+  if (wasmUrl) return wasmUrl;
+  const binary = atob(highsWasmBase64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+  wasmUrl = URL.createObjectURL(new Blob([bytes], { type: "application/wasm" }));
+  return wasmUrl;
+}
 
 export function preloadSolver(): Promise<Highs> {
-  if (!solverPromise) solverPromise = highsLoader();
+  if (!solverPromise) {
+    solverPromise =
+      typeof window === "undefined"
+        ? highsLoader()
+        : highsLoader({ locateFile: () => browserWasmUrl() });
+  }
   return solverPromise;
 }
 

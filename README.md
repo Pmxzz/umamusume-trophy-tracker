@@ -9,6 +9,8 @@ npm run dev
 npm run build
 ```
 
+`npm run build` writes a single `dist/index.html`. Double-click that file to open it in Edge or Chrome. The HiGHS solver is embedded in the page, so the file does not need Node, a local server, or any other download. Progress is stored in the browser for that file. Use Export if you want a backup you can move to another computer.
+
 Race rows are the 152 G1/G2/G3 trophies in the attached trophy-room screenshots. Metadata is from [Uma Musume Hub](https://mihonostudios.com/database/races) (global game data, race master 2026-12-01), cross-checked with [GameTora’s race list](https://gametora.com/umamusume/races). Aptitudes for 118 global outfits are from [Uma Musume Hub’s character database](https://mihonostudios.com/database/characters), fetched 2026-12-10.
 
 The planner is a mixed-integer program solved with [HiGHS](https://highs.dev). Six Senior-year races share Late February and cannot move, so six careers is a lower bound; the solver finds a feasible six-career cover, which makes six optimal. A second model keeps that length and groups races to cut pink-spark cost.
