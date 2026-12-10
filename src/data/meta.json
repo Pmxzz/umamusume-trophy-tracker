@@ -1,0 +1,17 @@
+{
+  "raceMasterDate": "2026-12-01",
+  "characterFetchDate": "2026-12-10",
+  "trophyCount": 152,
+  "grades": {
+    "G2": 42,
+    "G3": 76,
+    "G1": 34
+  },
+  "umaCount": 118,
+  "characterCount": 74,
+  "sources": {
+    "races": "https://mihonostudios.com/database/races",
+    "characters": "https://mihonostudios.com/database/characters",
+    "gametoraRaces": "https://gametora.com/umamusume/races"
+  }
+}

@@ -1,0 +1,280 @@
+import { useMemo, useRef, useState } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import type { Progress, RaceGrade, Surface, Distance, Trophy, Uma, Year } from "../lib/types";
+import { calendarRank, courseLabel, directionLabel, pct, umaLabel, whenLabel } from "../lib/format";
+import { countUnlocked } from "../lib/storage";
+import { TrophyGlyph } from "./TrophyGlyph";
+
+type SortUma = "name" | "completion" | "remaining";
+type SortTrophy = "room" | "calendar" | "grade" | "name";
+
+const GRADES: RaceGrade[] = ["G1", "G2", "G3"];
+const SURFACES: Surface[] = ["turf", "dirt"];
+const DISTANCES: Distance[] = ["sprint", "mile", "medium", "long"];
+const YEARS: Year[] = ["junior", "classic", "senior"];
+
+export function Tracker({
+  umas,
+  trophies,
+  progress,
+  selectedId,
+  onSelect,
+  onToggle,
+}: {
+  umas: Uma[];
+  trophies: Trophy[];
+  progress: Progress;
+  selectedId: string;
+  onSelect: (id: string) => void;
+  onToggle: (umaId: string, trophyId: string) => void;
+}) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [query, setQuery] = useState("");
+  const [grades, setGrades] = useState<Set<RaceGrade>>(new Set());
+  const [surfaces, setSurfaces] = useState<Set<Surface>>(new Set());
+  const [distances, setDistances] = useState<Set<Distance>>(new Set());
+  const [years, setYears] = useState<Set<Year>>(new Set());
+  const [sortUma, setSortUma] = useState<SortUma>("name");
+  const [sortTrophy, setSortTrophy] = useState<SortTrophy>("room");
+  const [hideComplete, setHideComplete] = useState(false);
+  const [selectedTrophy, setSelectedTrophy] = useState<string | null>(trophies[0]?.id ?? null);
+
+  const filteredTrophies = useMemo(() => {
+    const list = trophies.filter((trophy) => {
+      if (grades.size && !grades.has(trophy.grade)) return false;
+      if (surfaces.size && !surfaces.has(trophy.surface)) return false;
+      if (distances.size && !distances.has(trophy.distanceCategory)) return false;
+      if (years.size && !trophy.years.some((year) => years.has(year))) return false;
+      return true;
+    });
+    const gradeRank = { G1: 0, G2: 1, G3: 2 };
+    list.sort((a, b) => {
+      if (sortTrophy === "name") return a.name.localeCompare(b.name);
+      if (sortTrophy === "grade") return gradeRank[a.grade] - gradeRank[b.grade] || a.roomOrder - b.roomOrder;
+      if (sortTrophy === "calendar") return calendarRank(a) - calendarRank(b) || a.name.localeCompare(b.name);
+      return a.roomOrder - b.roomOrder;
+    });
+    return list;
+  }, [trophies, grades, surfaces, distances, years, sortTrophy]);
+
+  const filteredUmas = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = umas.filter((uma) => {
+      if (q && !`${uma.name} ${uma.outfit}`.toLowerCase().includes(q)) return false;
+      if (hideComplete && countUnlocked(progress, uma.id) >= filteredTrophies.length && filteredTrophies.length > 0) {
+        const done = filteredTrophies.every((trophy) => progress[uma.id]?.[trophy.id]);
+        if (done) return false;
+      }
+      return true;
+    });
+    list.sort((a, b) => {
+      if (sortUma !== "name") {
+        const ac = countUnlocked(progress, a.id);
+        const bc = countUnlocked(progress, b.id);
+        const diff = sortUma === "completion" ? bc - ac : ac - bc;
+        if (diff !== 0) return diff;
+      }
+      return a.name.localeCompare(b.name) || a.outfit.localeCompare(b.outfit);
+    });
+    return list;
+  }, [umas, query, hideComplete, progress, filteredTrophies, sortUma]);
+
+  const rowVirtualizer = useVirtualizer({
+    count: filteredUmas.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => 40,
+    overscan: 8,
+  });
+  const colVirtualizer = useVirtualizer({
+    horizontal: true,
+    count: filteredTrophies.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => 52,
+    overscan: 8,
+  });
+
+  const detail = trophies.find((trophy) => trophy.id === selectedTrophy) ?? null;
+  const visibleDone = filteredUmas.reduce(
+    (sum, uma) => sum + filteredTrophies.filter((trophy) => progress[uma.id]?.[trophy.id]).length,
+    0,
+  );
+  const visibleTotal = filteredUmas.length * filteredTrophies.length;
+
+  function toggleSet<T>(set: Set<T>, value: T, update: (next: Set<T>) => void) {
+    const next = new Set(set);
+    if (next.has(value)) next.delete(value);
+    else next.add(value);
+    update(next);
+  }
+
+  return (
+    <section className="panel">
+      <div className="toolbar">
+        <input
+          className="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search trainee or outfit"
+          aria-label="Search trainees"
+        />
+        <div className="chips" role="group" aria-label="Grade">
+          {GRADES.map((grade) => (
+            <button
+              key={grade}
+              className={`chip grade-${grade} ${grades.has(grade) ? "is-on" : ""}`}
+              onClick={() => toggleSet(grades, grade, setGrades)}
+              aria-pressed={grades.has(grade)}
+            >
+              {grade}
+            </button>
+          ))}
+        </div>
+        <div className="chips" role="group" aria-label="Surface">
+          {SURFACES.map((surface) => (
+            <button
+              key={surface}
+              className={`chip ${surfaces.has(surface) ? "is-on" : ""}`}
+              onClick={() => toggleSet(surfaces, surface, setSurfaces)}
+              aria-pressed={surfaces.has(surface)}
+            >
+              {surface}
+            </button>
+          ))}
+        </div>
+        <div className="chips" role="group" aria-label="Distance">
+          {DISTANCES.map((distance) => (
+            <button
+              key={distance}
+              className={`chip ${distances.has(distance) ? "is-on" : ""}`}
+              onClick={() => toggleSet(distances, distance, setDistances)}
+              aria-pressed={distances.has(distance)}
+            >
+              {distance}
+            </button>
+          ))}
+        </div>
+        <div className="chips" role="group" aria-label="Career year">
+          {YEARS.map((year) => (
+            <button
+              key={year}
+              className={`chip ${years.has(year) ? "is-on" : ""}`}
+              onClick={() => toggleSet(years, year, setYears)}
+              aria-pressed={years.has(year)}
+            >
+              {year}
+            </button>
+          ))}
+        </div>
+        <label className="field">
+          Trainees
+          <select value={sortUma} onChange={(event) => setSortUma(event.target.value as SortUma)}>
+            <option value="name">Name</option>
+            <option value="completion">Most complete</option>
+            <option value="remaining">Least complete</option>
+          </select>
+        </label>
+        <label className="field">
+          Trophies
+          <select value={sortTrophy} onChange={(event) => setSortTrophy(event.target.value as SortTrophy)}>
+            <option value="room">Trophy room</option>
+            <option value="calendar">Calendar</option>
+            <option value="grade">Grade</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+        <label className="check">
+          <input type="checkbox" checked={hideComplete} onChange={(event) => setHideComplete(event.target.checked)} />
+          Hide complete rows
+        </label>
+      </div>
+
+      <p className="summary-line">
+        Showing {filteredUmas.length} trainees × {filteredTrophies.length} trophies · {visibleDone.toLocaleString()} unlocked ·{" "}
+        {pct(visibleDone, visibleTotal)} of this view
+      </p>
+
+      {detail && (
+        <div className="detail-strip">
+          <TrophyGlyph grade={detail.grade} locked={false} />
+          <div>
+            <strong>
+              {detail.grade} · {detail.name}
+            </strong>
+            <span>
+              {detail.track} · {directionLabel(detail.direction)} · {courseLabel(detail.course)} · {detail.surface} ·{" "}
+              {detail.distanceCategory} {detail.distance}m · {whenLabel(detail)}
+              {detail.fillyOnly ? " · fillies-only listing" : ""} · {detail.fansToEnter.toLocaleString()} fans to enter
+            </span>
+          </div>
+        </div>
+      )}
+
+      <div className="grid-scroll" ref={scrollRef}>
+        <div
+          className="grid-canvas"
+          style={{
+            width: 260 + colVirtualizer.getTotalSize(),
+            height: 156 + rowVirtualizer.getTotalSize(),
+          }}
+        >
+          <div className="grid-head">
+            <div className="corner">Trainee</div>
+            <div className="head-cols" style={{ width: colVirtualizer.getTotalSize() }}>
+              {colVirtualizer.getVirtualItems().map((col) => {
+                const trophy = filteredTrophies[col.index];
+                return (
+                  <button
+                    key={trophy.id}
+                    className={`col-head grade-${trophy.grade} ${selectedTrophy === trophy.id ? "is-selected" : ""}`}
+                    style={{ transform: `translateX(${col.start}px)`, width: col.size }}
+                    onClick={() => setSelectedTrophy(trophy.id)}
+                    title={trophy.name}
+                  >
+                    <span>{trophy.short}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <div className="grid-body" style={{ height: rowVirtualizer.getTotalSize() }}>
+            {rowVirtualizer.getVirtualItems().map((row) => {
+              const uma = filteredUmas[row.index];
+              const done = filteredTrophies.filter((trophy) => progress[uma.id]?.[trophy.id]).length;
+              return (
+                <div key={uma.id} className="grid-row" style={{ transform: `translateY(${row.start}px)`, height: row.size }}>
+                  <button
+                    className={`row-name ${selectedId === uma.id ? "is-selected" : ""}`}
+                    onClick={() => onSelect(uma.id)}
+                  >
+                    <span className="row-title">{uma.name}</span>
+                    <span className="row-sub">
+                      {uma.outfit} · {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}
+                    </span>
+                  </button>
+                  <div className="row-cells" style={{ width: colVirtualizer.getTotalSize() }}>
+                    {colVirtualizer.getVirtualItems().map((col) => {
+                      const trophy = filteredTrophies[col.index];
+                      const on = Boolean(progress[uma.id]?.[trophy.id]);
+                      return (
+                        <button
+                          key={trophy.id}
+                          className={`cell ${on ? "is-open" : "is-locked"} grade-${trophy.grade}`}
+                          style={{ transform: `translateX(${col.start}px)`, width: col.size }}
+                          aria-pressed={on}
+                          aria-label={`${umaLabel(uma)} ${trophy.name} ${on ? "unlocked" : "locked"}`}
+                          onClick={() => onToggle(uma.id, trophy.id)}
+                        >
+                          <TrophyGlyph grade={trophy.grade} locked={!on} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
