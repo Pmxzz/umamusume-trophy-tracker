@@ -237,8 +237,6 @@ export default function App() {
             onSelect={setSelectedId}
             onOutfit={setTrainingOutfitId}
             showJapan={showJapan}
-            target={target}
-            onTarget={setTarget}
             affinity={affinity}
             onAffinity={setAffinity}
           />

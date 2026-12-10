@@ -340,7 +340,8 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .sparks-panel { gap: 8px; }
 .sparks-panel .stat-row { gap: 8px; }
 .sparks-panel .stat-row article { padding: 8px 10px; }
-.sparks-panel .stat-row strong { font-size: 28px; margin: 2px 0; }
+.sparks-panel .stat-row strong { font-size: 26px; margin: 2px 0; letter-spacing: -0.02em; }
+.sparks-panel th { line-height: 1.15; }
 .sparks-panel .stat-row span, .sparks-panel .stat-row em { font-size: 12px; line-height: 1.25; }
 .sparks-panel .assumptions { padding: 8px 12px; }
 .sparks-panel .assumptions h3 { margin: 8px 0 0; font-size: 14px; }

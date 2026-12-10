@@ -3,14 +3,13 @@ import type { Plan } from "../lib/planner";
 import { assertFeasible, remainingTrophies, solveCover, solveForUma } from "../lib/planner";
 import type { Character } from "../lib/characters";
 import { characterHaystack, trainingChoices } from "../lib/characters";
-import type { Progress, TargetGrade, Trophy, Uma } from "../lib/types";
+import type { Progress, Trophy, Uma } from "../lib/types";
 import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport } from "../lib/sparks";
 import { GRADES } from "../lib/types";
 import { UmaPicker } from "./UmaFace";
 
 type Ready = {
   outfitId: string;
-  target: TargetGrade;
   wonKey: string;
   plan: Plan;
   minimumRuns: number;
@@ -25,8 +24,6 @@ export function SparkPanel({
   onSelect,
   onOutfit,
   showJapan,
-  target,
-  onTarget,
   affinity,
   onAffinity,
 }: {
@@ -38,8 +35,6 @@ export function SparkPanel({
   onSelect: (id: string) => void;
   onOutfit: (id: string) => void;
   showJapan: boolean;
-  target: TargetGrade;
-  onTarget: (target: TargetGrade) => void;
   affinity: number;
   onAffinity: (value: number) => void;
 }) {
@@ -73,9 +68,9 @@ export function SparkPanel({
     await new Promise((resolve) => setTimeout(resolve, 40));
     try {
       const cover = await solveCover(remaining);
-      const plan = await solveForUma(remaining, outfit, target, cover.plan.runCount);
+      const plan = await solveForUma(remaining, outfit, "A", cover.plan.runCount);
       assertFeasible(remaining, plan);
-      setReady({ outfitId: outfit.id, target, wonKey, plan, minimumRuns: cover.plan.runCount });
+      setReady({ outfitId: outfit.id, wonKey, plan, minimumRuns: cover.plan.runCount });
       setStatus("done");
     } catch (reason) {
       setStatus("error");
@@ -84,9 +79,10 @@ export function SparkPanel({
   }
 
   const reports = useMemo(() => {
-    if (!ready || ready.outfitId !== outfit.id || ready.target !== target || ready.wonKey !== wonKey) return null;
+    if (!ready || ready.outfitId !== outfit.id || ready.wonKey !== wonKey) return null;
     const byId = new Map(trophies.map((trophy) => [trophy.id, trophy]));
-    const style = chooseStyle(outfit, target);
+    const styleA = chooseStyle(outfit, "A");
+    const styleB = chooseStyle(outfit, "B");
     const groups = new Map<number, Trophy[]>();
     for (const race of ready.plan.races) {
       const list = groups.get(race.career) ?? [];
@@ -95,20 +91,22 @@ export function SparkPanel({
     }
     const careers = [...groups.entries()]
       .sort((a, b) => a[0] - b[0])
-      .map(([career, races]) => reportCareer(outfit, races, career, target, affinity, style));
-    return { style, careers, minimumRuns: ready.minimumRuns };
-  }, [ready, outfit, target, affinity, trophies, wonKey]);
+      .map(([career, races]) => ({
+        career,
+        a: reportCareer(outfit, races, career, "A", affinity, styleA),
+        b: reportCareer(outfit, races, career, "B", affinity, styleB),
+      }));
+    return { styleA, styleB, careers, minimumRuns: ready.minimumRuns };
+  }, [ready, outfit, affinity, trophies, wonKey]);
 
   const totals = reports
     ? reports.careers.reduce(
         (sum, career) => {
-          sum.stars += career.pack.starsBrought;
-          sum.inspire += career.pack.inspirationGrades;
-          sum.sparks += career.pack.slotsUsed;
-          sum.expected += career.procs.reduce((inner, proc) => inner + proc.estimate.expected, 0);
+          addSide(sum.a, career.a);
+          addSide(sum.b, career.b);
           return sum;
         },
-        { stars: 0, inspire: 0, sparks: 0, expected: 0 },
+        { a: emptySide(), b: emptySide() },
       )
     : null;
 
@@ -131,13 +129,6 @@ export function SparkPanel({
             </select>
           </label>
         )}
-        <div className="chips" role="group" aria-label="Target aptitude">
-          {(["A", "B"] as const).map((grade) => (
-            <button key={grade} className={`chip ${target === grade ? "is-on" : ""}`} aria-pressed={target === grade} onClick={() => onTarget(grade)}>
-              Target {grade}
-            </button>
-          ))}
-        </div>
         <label className="field">
           Affinity
           <input
@@ -154,8 +145,9 @@ export function SparkPanel({
       </div>
 
       <p className="summary-line">
-        {unlockedCount} of {trophies.length} already unlocked, {remaining.length} remaining. Spark plans use only the
-        locked races and {choices.length > 1 ? `${outfit.outfit} aptitudes` : `the original outfit (${character.base.outfit})`}.
+        {unlockedCount} of {trophies.length} already unlocked, {remaining.length} remaining. Races are grouped to
+        minimize sparks for Target A, and Target B is scored on that same schedule. Aptitudes follow{" "}
+        {choices.length > 1 ? outfit.outfit : `the original outfit, ${character.base.outfit}`}.
       </p>
       {remaining.length === 0 && (
         <div className="callout">
@@ -186,19 +178,29 @@ export function SparkPanel({
         <>
           <div className="stat-row">
             <article>
-              <span>Pink sparks to bring</span>
-              <strong>{totals.sparks}</strong>
-              <em>across {reports.minimumRuns} minimum careers · {reports.style.label}</em>
+              <span>Pink sparks to bring · A | B</span>
+              <strong>
+                {totals.a.sparks} | {totals.b.sparks}
+              </strong>
+              <em>
+                {reports.minimumRuns} careers · {reports.styleA.label} for A, {reports.styleB.label} for B
+              </em>
             </article>
             <article>
-              <span>Stars in those sparks</span>
-              <strong>{totals.stars}</strong>
-              <em>sum of the stars packed into the six lineage slots</em>
+              <span>Stars in those sparks · A | B</span>
+              <strong>
+                {totals.a.stars} | {totals.b.stars}
+              </strong>
+              <em>packed into the six lineage slots</em>
             </article>
             <article>
-              <span>Grades still up to chance</span>
-              <strong>{totals.inspire}</strong>
-              <em>{totals.expected.toFixed(2)} expected inspiration procs</em>
+              <span>Grades still up to chance · A | B</span>
+              <strong>
+                {totals.a.inspire} | {totals.b.inspire}
+              </strong>
+              <em>
+                {totals.a.expected.toFixed(2)} | {totals.b.expected.toFixed(2)} expected procs
+              </em>
             </article>
           </div>
           <div className="spark-table-wrap">
@@ -208,7 +210,10 @@ export function SparkPanel({
                   <th>Aptitude</th>
                   <th>Now</th>
                   {reports.careers.map((career) => (
-                    <th key={career.career}>C{career.career + 1}</th>
+                    <th key={career.career}>
+                      C{career.career + 1}
+                      <br />A | B
+                    </th>
                   ))}
                 </tr>
               </thead>
@@ -231,19 +236,12 @@ export function SparkPanel({
                 <header>
                   <h3>Career {career.career + 1}</h3>
                   <span>
-                    {career.pack.slotsUsed}/6 · {career.pack.starsBrought}★ · {career.pack.inspirationGrades} left
+                    A | B · {career.a.pack.slotsUsed}/{career.b.pack.slotsUsed} slots · {career.a.pack.starsBrought}|
+                    {career.b.pack.starsBrought}★ · {career.a.pack.inspirationGrades}|{career.b.pack.inspirationGrades} left
                   </span>
                 </header>
-                <p className="spark-line">
-                  {career.pack.sparks.length
-                    ? career.pack.sparks.map((spark) => `${spark.label} ${spark.stars}★`).join(" · ")
-                    : "No pink sparks needed"}
-                </p>
-                {career.procs.map((proc) => (
-                  <p key={proc.key} className="proc">
-                    {proc.label}: {proc.needed} grade{proc.needed === 1 ? "" : "s"} left, {(proc.estimate.probability * 100).toFixed(0)}% chance
-                  </p>
-                ))}
+                <p className="spark-line">A: {sparkLine(career.a)}</p>
+                <p className="spark-line">B: {sparkLine(career.b)}</p>
               </article>
             ))}
           </div>
@@ -253,21 +251,48 @@ export function SparkPanel({
   );
 }
 
-function breakdownRows(careers: CareerSparkReport[]) {
+function emptySide() {
+  return { stars: 0, inspire: 0, sparks: 0, expected: 0 };
+}
+
+function addSide(sum: ReturnType<typeof emptySide>, career: CareerSparkReport) {
+  sum.stars += career.pack.starsBrought;
+  sum.inspire += career.pack.inspirationGrades;
+  sum.sparks += career.pack.slotsUsed;
+  sum.expected += career.procs.reduce((inner, proc) => inner + proc.estimate.expected, 0);
+}
+
+function sparkLine(career: CareerSparkReport) {
+  return career.pack.sparks.length ? career.pack.sparks.map((spark) => `${spark.label} ${spark.stars}★`).join(" · ") : "none";
+}
+
+function needText(need: CareerSparkReport["pack"]["needs"][number] | undefined) {
+  if (!need || (need.plan.gap <= 0 && need.starsBrought === 0)) return "—";
+  const afterIndex = Math.min(GRADES.indexOf(need.current) + need.gradesGained, GRADES.indexOf("S"));
+  const stars = need.starsBrought > 0 ? `${need.starsBrought}★→${GRADES[afterIndex]}` : "—";
+  return need.inspireLeft > 0 ? `${stars}+${need.inspireLeft}` : stars;
+}
+
+function breakdownRows(careers: { a: CareerSparkReport; b: CareerSparkReport }[]) {
   const order: string[] = [];
   const rows = new Map<string, { key: string; label: string; current: string; cells: string[] }>();
   careers.forEach((career, index) => {
-    for (const need of career.pack.needs) {
-      if (need.plan.gap <= 0 && need.starsBrought === 0) continue;
-      let row = rows.get(need.key);
+    const keys = new Set([...career.a.pack.needs, ...career.b.pack.needs].map((need) => need.key));
+    for (const key of keys) {
+      const a = career.a.pack.needs.find((need) => need.key === key);
+      const b = career.b.pack.needs.find((need) => need.key === key);
+      const sample = a ?? b;
+      if (!sample) continue;
+      const left = needText(a);
+      const right = needText(b);
+      if (left === "—" && right === "—") continue;
+      let row = rows.get(key);
       if (!row) {
-        row = { key: need.key, label: need.label, current: need.current, cells: careers.map(() => "—") };
-        rows.set(need.key, row);
-        order.push(need.key);
+        row = { key, label: sample.label, current: sample.current, cells: careers.map(() => "— | —") };
+        rows.set(key, row);
+        order.push(key);
       }
-      const afterIndex = Math.min(GRADES.indexOf(need.current) + need.gradesGained, GRADES.indexOf("S"));
-      const stars = need.starsBrought > 0 ? `${need.starsBrought}★→${GRADES[afterIndex]}` : "—";
-      row.cells[index] = need.inspireLeft > 0 ? `${stars} +${need.inspireLeft}` : stars;
+      row.cells[index] = `${left} | ${right}`;
     }
   });
   return order.map((key) => rows.get(key)!);
