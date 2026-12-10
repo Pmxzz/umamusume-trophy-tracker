@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { Plan } from "../lib/planner";
-import { assertFeasible, pigeonhole, solveCover, solveForUma } from "../lib/planner";
+import { assertFeasible, pigeonhole, remainingTrophies, solveCover, solveForUma } from "../lib/planner";
 import type { Character } from "../lib/characters";
 import { characterHaystack, trainingChoices } from "../lib/characters";
 import type { Progress, TargetGrade, Trophy, Uma } from "../lib/types";
@@ -12,6 +12,7 @@ import { CareerCalendar } from "./CareerCalendar";
 type Solved = {
   outfitId: string;
   target: TargetGrade;
+  wonKey: string;
   proof: string;
   minimumRuns: number;
   blind: Plan;
@@ -39,7 +40,14 @@ export function PlannerPanel({
   target: TargetGrade;
   progress: Progress;
 }) {
-  const hole = useMemo(() => pigeonhole(trophies), [trophies]);
+  const won = progress[character.id] ?? {};
+  const wonKey = useMemo(
+    () => trophies.filter((trophy) => won[trophy.id]).map((trophy) => trophy.id).sort().join(","),
+    [trophies, won],
+  );
+  const remaining = useMemo(() => remainingTrophies(trophies, won), [trophies, won]);
+  const unlockedCount = trophies.length - remaining.length;
+  const hole = useMemo(() => pigeonhole(remaining), [remaining]);
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"calendar" | "list">("calendar");
   const [status, setStatus] = useState<"idle" | "solving" | "done" | "error">("idle");
@@ -51,9 +59,11 @@ export function PlannerPanel({
     const q = query.trim().toLowerCase();
     return !q || characterHaystack(item).includes(q);
   });
-  const stale = solved && (solved.outfitId !== outfit.id || solved.target !== target);
+  const progressStale = Boolean(solved && solved.wonKey !== wonKey);
+  const stale = Boolean(solved && (solved.outfitId !== outfit.id || solved.target !== target || progressStale));
 
   async function compute() {
+    if (remaining.length === 0) return;
     if (outfit.aptitudesKnown === false || !outfit.aptitudes) {
       setStatus("error");
       setError("This outfit has no published aptitudes, so a spark plan would be a guess. Trophy checkboxes still use the Global race list.");
@@ -63,13 +73,14 @@ export function PlannerPanel({
     setError("");
     await new Promise((resolve) => setTimeout(resolve, 40));
     try {
-      const cover = await solveCover(trophies);
-      assertFeasible(trophies, cover.plan);
-      const optimized = await solveForUma(trophies, outfit, target, cover.plan.runCount);
-      assertFeasible(trophies, optimized);
+      const cover = await solveCover(remaining);
+      assertFeasible(remaining, cover.plan);
+      const optimized = await solveForUma(remaining, outfit, target, cover.plan.runCount);
+      assertFeasible(remaining, optimized);
       setSolved({
         outfitId: outfit.id,
         target,
+        wonKey,
         proof: cover.hole.proof,
         minimumRuns: cover.plan.runCount,
         blind: cover.plan,
@@ -82,7 +93,7 @@ export function PlannerPanel({
     }
   }
 
-  const described = solved && !stale ? describe(solved, outfit, trophies, target) : null;
+  const described = solved && !stale ? describe(solved, outfit, remaining, target) : null;
 
   return (
     <section className="panel">
@@ -101,28 +112,36 @@ export function PlannerPanel({
             </select>
           </label>
         )}
-        <button className="primary" onClick={compute} disabled={status === "solving"}>
-          {status === "solving" ? "Solving…" : "Build minimum plan"}
+        <button className="primary" onClick={compute} disabled={status === "solving" || remaining.length === 0}>
+          {status === "solving" ? "Solving…" : remaining.length === 0 ? "Nothing left" : "Build minimum plan"}
         </button>
       </div>
 
       <p className="summary-line">
-        Trophies are tracked per character, and the career calendar is the Global graded set. Aptitudes follow{" "}
-        {choices.length > 1 ? outfit.outfit : `the original outfit, ${character.base.outfit}`}.
+        {unlockedCount} of {trophies.length} already unlocked, {remaining.length} remaining. Aptitudes follow{" "}
+        {choices.length > 1 ? outfit.outfit : `the original outfit, ${character.base.outfit}`}. Won races are not
+        scheduled.
       </p>
-      <div className="callout">
-        <strong>Lower bound before solving: {hole.bound} careers.</strong>
-        <p>
-          {hole.year[0].toUpperCase()}
-          {hole.year.slice(1)} {halfLabel(hole.half)} {MONTHS[hole.month]} locks {hole.pureBound} graded races to one
-          turn. The full slot check (classic-only, senior-only, and races that can move between those years) also
-          comes out to {hole.combinedBound}. The solver looks for a schedule of that length. If it finds one, the
-          length is optimal.
-        </p>
-      </div>
+      {remaining.length === 0 ? (
+        <div className="callout">
+          <strong>Every graded trophy is already unlocked for {character.name}.</strong>
+          <p>Nothing left to schedule. The number of careers still required is 0.</p>
+        </div>
+      ) : (
+        <div className="callout">
+          <strong>Lower bound for the {remaining.length} locked trophies: {hole.bound} {hole.bound === 1 ? "career" : "careers"}.</strong>
+          <p>
+            {hole.proof} Already-won races are left out, so the bound can be lower than the six careers needed for a
+            full room. A feasible schedule of that length is optimal.
+          </p>
+        </div>
+      )}
 
       {error && <p className="error">{error}</p>}
-      {stale && status !== "solving" && (
+      {progressStale && status !== "solving" && remaining.length > 0 && (
+        <p className="summary-line">Progress changed. Build the plan again so it covers only the remaining trophies.</p>
+      )}
+      {stale && !progressStale && status !== "solving" && (
         <p className="summary-line">The trainee or outfit changed. Build the plan again to match them.</p>
       )}
 
@@ -130,7 +149,7 @@ export function PlannerPanel({
         <>
           <div className="stat-row">
             <article>
-              <span>Global minimum, aptitudes ignored</span>
+              <span>Minimum for the races still locked</span>
               <strong>{described.minimumRuns}</strong>
               <em>careers, proved optimal</em>
             </article>
@@ -162,7 +181,13 @@ export function PlannerPanel({
             </button>
           </div>
           {view === "calendar" ? (
-            <CareerCalendar careers={described.careers} trophies={trophies} progress={progress} characterId={character.id} />
+            <CareerCalendar
+              careers={described.careers}
+              trophies={trophies}
+              progress={progress}
+              characterId={character.id}
+              won={trophies.filter((trophy) => won[trophy.id])}
+            />
           ) : (
             <div className="career-list">
               {described.careers.map((career) => (

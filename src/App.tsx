@@ -211,33 +211,38 @@ export default function App() {
           onShelfDensity={setShelfDensity}
         />
       )}
-      {tab === "planner" && selectedCharacter && trainingOutfit && (
-        <PlannerPanel
-          characters={visibleCharacters}
-          trophies={trophies}
-          character={selectedCharacter}
-          outfit={trainingOutfit}
-          onSelect={setSelectedId}
-          onOutfit={setTrainingOutfitId}
-          showJapan={showJapan}
-          target={target}
-          progress={progress}
-        />
+      {selectedCharacter && trainingOutfit && (
+        <div hidden={tab !== "planner"}>
+          <PlannerPanel
+            characters={visibleCharacters}
+            trophies={trophies}
+            character={selectedCharacter}
+            outfit={trainingOutfit}
+            onSelect={setSelectedId}
+            onOutfit={setTrainingOutfitId}
+            showJapan={showJapan}
+            target={target}
+            progress={progress}
+          />
+        </div>
       )}
-      {tab === "sparks" && selectedCharacter && trainingOutfit && (
-        <SparkPanel
-          characters={visibleCharacters}
-          character={selectedCharacter}
-          outfit={trainingOutfit}
-          trophies={trophies}
-          onSelect={setSelectedId}
-          onOutfit={setTrainingOutfitId}
-          showJapan={showJapan}
-          target={target}
-          onTarget={setTarget}
-          affinity={affinity}
-          onAffinity={setAffinity}
-        />
+      {selectedCharacter && trainingOutfit && (
+        <div hidden={tab !== "sparks"}>
+          <SparkPanel
+            characters={visibleCharacters}
+            character={selectedCharacter}
+            outfit={trainingOutfit}
+            trophies={trophies}
+            progress={progress}
+            onSelect={setSelectedId}
+            onOutfit={setTrainingOutfitId}
+            showJapan={showJapan}
+            target={target}
+            onTarget={setTarget}
+            affinity={affinity}
+            onAffinity={setAffinity}
+          />
+        </div>
       )}
       {tab === "about" && <About />}
       </TrophyArtProvider>

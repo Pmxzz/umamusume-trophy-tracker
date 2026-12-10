@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { trophies, umas } from "../src/data";
-import { assertFeasible, pigeonhole, solveCover, solveForUma } from "../src/lib/planner";
+import { assertFeasible, pigeonhole, remainingTrophies, solveCover, solveForUma } from "../src/lib/planner";
 import { chooseStyle, reportCareer } from "../src/lib/sparks";
 
 describe("minimum careers", () => {
@@ -38,5 +38,27 @@ describe("minimum careers", () => {
       return inspire;
     };
     expect(burden(optimized.races)).toBeLessThanOrEqual(burden(cover.plan.races));
+  });
+
+  it("drops below six careers once every six-race senior turn is already won", async () => {
+    const yearLocked = (month: number) =>
+      trophies.filter(
+        (trophy) => trophy.years.length === 1 && trophy.years[0] === "senior" && trophy.month === month && trophy.half === "late",
+      );
+    const february = yearLocked(2);
+    const march = yearLocked(3);
+    expect(february).toHaveLength(6);
+    expect(march).toHaveLength(6);
+    const februaryOnly = pigeonhole(remainingTrophies(trophies, Object.fromEntries(february.map((trophy) => [trophy.id, true as const]))));
+    expect(februaryOnly.bound).toBe(6);
+    expect(februaryOnly.month).toBe(3);
+
+    const won = Object.fromEntries([...february, ...march].map((trophy) => [trophy.id, true as const]));
+    const remaining = remainingTrophies(trophies, won);
+    const hole = pigeonhole(remaining);
+    expect(hole.bound).toBe(5);
+    const cover = await solveCover(remaining);
+    expect(cover.plan.runCount).toBe(5);
+    assertFeasible(remaining, cover.plan);
   });
 });

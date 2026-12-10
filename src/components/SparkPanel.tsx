@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import type { Plan } from "../lib/planner";
-import { assertFeasible, solveCover, solveForUma } from "../lib/planner";
+import { assertFeasible, remainingTrophies, solveCover, solveForUma } from "../lib/planner";
 import type { Character } from "../lib/characters";
 import { characterHaystack, trainingChoices } from "../lib/characters";
-import type { TargetGrade, Trophy, Uma } from "../lib/types";
+import type { Progress, TargetGrade, Trophy, Uma } from "../lib/types";
 import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport } from "../lib/sparks";
 import { GRADES } from "../lib/types";
 import { UmaPicker } from "./UmaFace";
@@ -11,6 +11,7 @@ import { UmaPicker } from "./UmaFace";
 type Ready = {
   outfitId: string;
   target: TargetGrade;
+  wonKey: string;
   plan: Plan;
   minimumRuns: number;
 };
@@ -20,6 +21,7 @@ export function SparkPanel({
   character,
   outfit,
   trophies,
+  progress,
   onSelect,
   onOutfit,
   showJapan,
@@ -32,6 +34,7 @@ export function SparkPanel({
   character: Character;
   outfit: Uma;
   trophies: Trophy[];
+  progress: Progress;
   onSelect: (id: string) => void;
   onOutfit: (id: string) => void;
   showJapan: boolean;
@@ -40,17 +43,26 @@ export function SparkPanel({
   affinity: number;
   onAffinity: (value: number) => void;
 }) {
+  const won = progress[character.id] ?? {};
+  const wonKey = useMemo(
+    () => trophies.filter((trophy) => won[trophy.id]).map((trophy) => trophy.id).sort().join(","),
+    [trophies, won],
+  );
+  const remaining = useMemo(() => remainingTrophies(trophies, won), [trophies, won]);
+  const unlockedCount = trophies.length - remaining.length;
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<"idle" | "solving" | "done" | "error">("idle");
   const [error, setError] = useState("");
   const [ready, setReady] = useState<Ready | null>(null);
   const choices = trainingChoices(character, showJapan);
+  const progressStale = Boolean(ready && ready.wonKey !== wonKey);
   const matches = characters.filter((item) => {
     const q = query.trim().toLowerCase();
     return !q || characterHaystack(item).includes(q);
   });
 
   async function compute() {
+    if (remaining.length === 0) return;
     if (outfit.aptitudesKnown === false || !outfit.aptitudes) {
       setStatus("error");
       setError("This outfit has no published aptitudes, so a spark plan would be a guess. Trophy checkboxes still use the Global race list.");
@@ -60,10 +72,10 @@ export function SparkPanel({
     setError("");
     await new Promise((resolve) => setTimeout(resolve, 40));
     try {
-      const cover = await solveCover(trophies);
-      const plan = await solveForUma(trophies, outfit, target, cover.plan.runCount);
-      assertFeasible(trophies, plan);
-      setReady({ outfitId: outfit.id, target, plan, minimumRuns: cover.plan.runCount });
+      const cover = await solveCover(remaining);
+      const plan = await solveForUma(remaining, outfit, target, cover.plan.runCount);
+      assertFeasible(remaining, plan);
+      setReady({ outfitId: outfit.id, target, wonKey, plan, minimumRuns: cover.plan.runCount });
       setStatus("done");
     } catch (reason) {
       setStatus("error");
@@ -72,7 +84,7 @@ export function SparkPanel({
   }
 
   const reports = useMemo(() => {
-    if (!ready || ready.outfitId !== outfit.id || ready.target !== target) return null;
+    if (!ready || ready.outfitId !== outfit.id || ready.target !== target || ready.wonKey !== wonKey) return null;
     const byId = new Map(trophies.map((trophy) => [trophy.id, trophy]));
     const style = chooseStyle(outfit, target);
     const groups = new Map<number, Trophy[]>();
@@ -85,7 +97,7 @@ export function SparkPanel({
       .sort((a, b) => a[0] - b[0])
       .map(([career, races]) => reportCareer(outfit, races, career, target, affinity, style));
     return { style, careers, minimumRuns: ready.minimumRuns };
-  }, [ready, outfit, target, affinity, trophies]);
+  }, [ready, outfit, target, affinity, trophies, wonKey]);
 
   const totals = reports
     ? reports.careers.reduce(
@@ -136,16 +148,24 @@ export function SparkPanel({
             onChange={(event) => onAffinity(Number(event.target.value))}
           />
         </label>
-        <button className="primary" onClick={compute} disabled={status === "solving"}>
-          {status === "solving" ? "Solving…" : "Calculate sparks"}
+        <button className="primary" onClick={compute} disabled={status === "solving" || remaining.length === 0}>
+          {status === "solving" ? "Solving…" : remaining.length === 0 ? "Nothing left" : "Calculate sparks"}
         </button>
       </div>
 
       <p className="summary-line">
-        Spark plans use the Global trophy list and{" "}
-        {choices.length > 1 ? `${outfit.outfit} aptitudes` : `the original outfit (${character.base.outfit})`}. Japan-only
-        characters do not add Japan-only races.
+        {unlockedCount} of {trophies.length} already unlocked, {remaining.length} remaining. Spark plans use only the
+        locked races and {choices.length > 1 ? `${outfit.outfit} aptitudes` : `the original outfit (${character.base.outfit})`}.
       </p>
+      {remaining.length === 0 && (
+        <div className="callout">
+          <strong>Every graded trophy is already unlocked for {character.name}.</strong>
+          <p>There is no remaining career to pack sparks for.</p>
+        </div>
+      )}
+      {progressStale && status !== "solving" && remaining.length > 0 && (
+        <p className="summary-line">Progress changed. Calculate sparks again so the plan uses only the remaining races.</p>
+      )}
       {error && <p className="error">{error}</p>}
 
       <details className="assumptions">

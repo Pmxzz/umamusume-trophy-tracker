@@ -14,11 +14,13 @@ export function CareerCalendar({
   trophies,
   progress,
   characterId,
+  won = [],
 }: {
   careers: { career: number; races: { trophy: Trophy; year: Year }[] }[];
   trophies: Trophy[];
   progress: Progress;
   characterId: string;
+  won?: Trophy[];
 }) {
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState<{ year: Year; month: number; half: Half } | null>(null);
@@ -74,7 +76,7 @@ export function CareerCalendar({
                 year={year}
                 half={half}
                 onThisCareer={onThisCareer}
-                unlocked={unlocked}
+                won={won}
                 open={open}
                 onOpen={setOpen}
               />
@@ -97,16 +99,21 @@ export function CareerCalendar({
               {alternatives.map((trophy) => {
                 const slot = placed.get(trophy.id);
                 const here = slot?.career === career?.career && slot.year === open.year;
-                const won = Boolean(unlocked[trophy.id]);
+                const already = Boolean(unlocked[trophy.id]);
                 return (
                   <li key={trophy.id} className={here ? "is-scheduled" : ""}>
-                    <TrophyArt id={trophy.id} grade={trophy.grade} locked={won} variant="cal" />
+                    <TrophyArt id={trophy.id} grade={trophy.grade} locked={already} variant="cal" />
                     <div>
                       <b className={`grade-${trophy.grade}`}>{trophy.grade}</b> {trophy.name}
                       <span>
                         {SURFACE_LABEL[trophy.surface]} · {DISTANCE_LABEL[trophy.distanceCategory]} {trophy.distance}m
-                        {here ? " · in this career" : slot ? ` · career ${slot.career + 1}, ${YEAR_LABEL[slot.year]}` : ""}
-                        {won ? " · already unlocked" : ""}
+                        {already
+                          ? " · already unlocked, not a target"
+                          : here
+                            ? " · in this career"
+                            : slot
+                              ? ` · career ${slot.career + 1}, ${YEAR_LABEL[slot.year]}`
+                              : ""}
                       </span>
                     </div>
                   </li>
@@ -124,14 +131,14 @@ function HalfRow({
   year,
   half,
   onThisCareer,
-  unlocked,
+  won,
   open,
   onOpen,
 }: {
   year: Year;
   half: Half;
   onThisCareer: Map<string, Trophy>;
-  unlocked: Record<string, true>;
+  won: Trophy[];
   open: { year: Year; month: number; half: Half } | null;
   onOpen: (turn: { year: Year; month: number; half: Half }) => void;
 }) {
@@ -139,22 +146,34 @@ function HalfRow({
     <>
       <span className="cal-half">{halfLabel(half)}</span>
       {MONTH_NUMBERS.map((month) => {
-        const trophy = onThisCareer.get(turnKey(year, month, half));
-        const won = trophy ? Boolean(unlocked[trophy.id]) : false;
+        const planned = onThisCareer.get(turnKey(year, month, half));
+        const context = won.filter((trophy) => trophy.years.includes(year) && trophy.month === month && trophy.half === half);
+        const trophy = planned ?? context[0];
+        const isContext = !planned && context.length > 0;
         const selected = open?.year === year && open.month === month && open.half === half;
         return (
           <button
             key={month}
-            className={`turn-cell ${trophy ? `has-race grade-${trophy.grade}` : "is-empty"} ${won ? "is-done" : ""} ${selected ? "is-selected" : ""}`}
+            className={`turn-cell ${trophy ? `has-race grade-${trophy.grade}` : "is-empty"} ${isContext ? "is-context" : ""} ${selected ? "is-selected" : ""}`}
             onClick={() => onOpen({ year, month, half })}
-            title={trophy ? trophy.name : `${YEAR_LABEL[year]} ${halfLabel(half)} ${MONTHS[month]}`}
+            title={
+              planned
+                ? planned.name
+                : isContext
+                  ? `Already unlocked: ${context.map((item) => item.name).join(", ")}`
+                  : `${YEAR_LABEL[year]} ${halfLabel(half)} ${MONTHS[month]}`
+            }
           >
             {trophy ? (
               <>
-                <TrophyArt id={trophy.id} grade={trophy.grade} locked={won} variant="cal" />
+                <TrophyArt id={trophy.id} grade={trophy.grade} locked={isContext} variant="cal" />
                 <span className="turn-name">{trophy.short}</span>
                 <span className="turn-meta">
-                  {trophy.grade} · {SURFACE_LABEL[trophy.surface].slice(0, 1)} {DISTANCE_LABEL[trophy.distanceCategory].slice(0, 3)}
+                  {isContext
+                    ? context.length > 1
+                      ? `Won +${context.length - 1}`
+                      : "Already won"
+                    : `${trophy.grade} · ${SURFACE_LABEL[trophy.surface].slice(0, 1)} ${DISTANCE_LABEL[trophy.distanceCategory].slice(0, 3)}`}
                 </span>
               </>
             ) : (

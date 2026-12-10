@@ -315,6 +315,7 @@ th { color: var(--muted); font-weight: 600; font-size: 12px; }
   gap: 1px;
 }
 .turn-cell.is-empty { opacity: 0.38; }
+.turn-cell.is-context { opacity: 0.72; }
 .turn-cell.grade-G1 { border-color: var(--gold); }
 .turn-cell.grade-G2 { border-color: var(--silver); }
 .turn-cell.grade-G3 { border-color: var(--bronze); }

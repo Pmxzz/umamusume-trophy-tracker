@@ -85,13 +85,23 @@ export function pigeonhole(trophies: Trophy[]): Pigeonhole {
     combinedBound = Math.max(combinedBound, mix.junior, classicSenior);
   }
   const pureBound = pure.names.length;
-  const bound = Math.max(pureBound, combinedBound);
+  const bound = trophies.length === 0 ? 0 : Math.max(1, pureBound, combinedBound);
   const when = `${halfLabel(pure.half)} ${MONTHS[pure.month]} of ${pure.year[0].toUpperCase()}${pure.year.slice(1)} year`;
   const proof =
-    pureBound === bound
-      ? `${when} has ${pureBound} graded races that can only be run in that year: ${pure.names.join(", ")}. A career can enter one race per turn, so at least ${pureBound} careers are required. A mixed-integer program found a feasible schedule with ${pureBound} careers, which matches the lower bound.`
-      : `Slot capacity across the calendar requires at least ${bound} careers. The fullest single turn is ${when} with ${pureBound} year-locked races. A mixed-integer program found a feasible schedule with ${bound} careers.`;
+    trophies.length === 0
+      ? "No graded races are left to schedule."
+      : pureBound > 0 && pureBound === bound
+        ? `${when} has ${pureBound} graded races that can only be run in that year: ${pure.names.join(", ")}. A career can enter one race per turn, so at least ${pureBound} careers are required.`
+        : pureBound > 0
+          ? `Slot capacity across the calendar requires at least ${bound} careers. The fullest year-locked turn is ${when} with ${pureBound} races: ${pure.names.join(", ")}.`
+          : `Slot capacity across the calendar requires at least ${bound} careers. No single year-locked turn is fuller than the races that can move between years.`;
   return { bound, pureBound, combinedBound, year: pure.year, month: pure.month, half: pure.half, names: pure.names.slice(), proof };
+}
+
+/** Trophies the selected character has not unlocked. Won races are not scheduling targets. */
+export function remainingTrophies(trophies: Trophy[], won: Record<string, true> | undefined): Trophy[] {
+  if (!won) return trophies;
+  return trophies.filter((trophy) => !won[trophy.id]);
 }
 
 type SolveKind = "cover" | "sparks";
