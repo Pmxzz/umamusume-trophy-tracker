@@ -53,6 +53,8 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 }
 .notice, .error { margin: 0; padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; }
 .error { color: var(--danger); }
+.tab-frame { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.tab-frame[hidden] { display: none !important; }
 .panel { display: flex; flex-direction: column; gap: 12px; min-height: 0; flex: 1; overflow: auto; }
 .shelf-panel { overflow: hidden; }
 .toolbar .search, .field input, .field select {
@@ -286,18 +288,32 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .stat-row article { padding: 14px; }
 .stat-row span, .stat-row em { display: block; color: var(--muted); font-style: normal; font-size: 13px; }
 .stat-row strong { display: block; font-family: var(--serif); font-size: 42px; line-height: 1; margin: 4px 0; color: var(--gold); }
-.career-list { display: flex; flex-direction: column; gap: 12px; }
+.career-list { display: flex; flex-direction: column; gap: 6px; }
 .career-card { padding: 14px 16px 8px; }
+.career-list .career-card { padding: 7px 10px 5px; }
 .career-card header { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.career-list .career-card header { gap: 8px; }
+.career-list .career-card header span { font-size: 12px; line-height: 1.3; }
 .career-card h3, .about h2, .assumptions h2 { font-family: var(--serif); font-weight: 600; margin: 0; }
+.career-list .career-card h3 { font-size: 18px; line-height: 1.2; }
 .career-card h4 { margin: 12px 0 4px; color: var(--accent); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-.year-block ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
-.year-block li { display: grid; grid-template-columns: 36px 1fr; gap: 4px 8px; font-size: 14px; }
-.year-block i { grid-column: 2; color: var(--muted); font-style: normal; font-size: 12px; }
+.career-list .year-block h4 { margin: 5px 0 1px; font-size: 11px; }
+.year-block ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+.year-block li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  padding: 1px 0;
+}
+.year-block .race-when { flex: none; width: 7.2rem; color: var(--muted); }
+.year-block .race-name { flex: 1; min-width: 0; }
+.year-block .race-meta { flex: none; color: var(--muted); font-size: 12px; }
 .grade-G1 { color: var(--gold); }
 .grade-G2 { color: var(--silver); }
 .grade-G3 { color: var(--bronze); }
-.year-block b { font-size: 12px; }
+.year-block b { flex: none; min-width: 1.6rem; font-size: 12px; }
 table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
 th { color: var(--muted); font-weight: 600; font-size: 12px; }

@@ -206,7 +206,7 @@ export default function App() {
         />
       )}
       {selectedCharacter && trainingOutfit && (
-        <div hidden={tab !== "planner"}>
+        <div className="tab-frame" hidden={tab !== "planner"}>
           <PlannerPanel
             characters={visibleCharacters}
             trophies={trophies}
@@ -223,7 +223,7 @@ export default function App() {
         </div>
       )}
       {selectedCharacter && trainingOutfit && (
-        <div hidden={tab !== "sparks"}>
+        <div className="tab-frame" hidden={tab !== "sparks"}>
           <SparkPanel
             characters={visibleCharacters}
             character={selectedCharacter}

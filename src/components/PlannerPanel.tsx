@@ -220,11 +220,13 @@ export function PlannerPanel({
                           {races.map((race) => (
                             <li key={race.trophy.id}>
                               <b className={`grade-${race.trophy.grade}`}>{race.trophy.grade}</b>
-                              {halfLabel(race.trophy.half)} {MONTHS[race.trophy.month]} · {race.trophy.name}
-                              <i>
-                                {SURFACE_LABEL[race.trophy.surface]} {DISTANCE_LABEL[race.trophy.distanceCategory]}{" "}
-                                {race.trophy.distance}m
-                              </i>
+                              <span className="race-when">
+                                {halfLabel(race.trophy.half)} {MONTHS[race.trophy.month]}
+                              </span>
+                              <span className="race-name">{race.trophy.name}</span>
+                              <span className="race-meta">
+                                {SURFACE_LABEL[race.trophy.surface]} {DISTANCE_LABEL[race.trophy.distanceCategory]} {race.trophy.distance}m
+                              </span>
                             </li>
                           ))}
                         </ol>
