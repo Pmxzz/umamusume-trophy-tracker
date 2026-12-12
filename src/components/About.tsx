@@ -31,10 +31,12 @@ export function About() {
         and their trophy_ids are shown after the import. Turn on Replace checklists first if the file should become
         the whole checklist. You can drop the file on that button.
       </p>
-      <h3>Japan-only characters</h3>
+      <h3>Japan server characters</h3>
       <p>
-        They are hidden until Show Japan-only characters is on. The percentage in the header follows what is shown. A
-        hidden checklist is kept. Japan-only rows are marked JP.
+        They are hidden until Show Japan server characters is on. The percentage in the header follows what is shown. A
+        hidden checklist is kept. Japan server rows are marked Japan server. When a Global date is filled in, that
+        character joins the Global list on that day in this browser, with no new download. Until then the badge shows
+        the date. "Global est." is an estimate. A date without "est." has been announced.
       </p>
 
       <h2>How trophies work</h2>
@@ -63,7 +65,7 @@ export function About() {
       </p>
       <p>
         Aptitudes normally follow the original outfit. When outfits disagree, a Training as menu appears. On Global
-        that is Daiwa Scarlet, Haru Urara, and Vodka. With Japan-only characters shown, a few more cards differ and
+        that is Daiwa Scarlet, Haru Urara, and Vodka. With Japan server characters shown, a few more cards differ and
         can be chosen there too.
       </p>
 

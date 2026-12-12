@@ -6,7 +6,7 @@ import { characterHaystack, trainingChoices } from "../lib/characters";
 import type { Progress, Trophy, Uma } from "../lib/types";
 import { ASSUMPTIONS, chooseStyle, reportCareer, type CareerSparkReport, type Legacy } from "../lib/sparks";
 import { GRADES } from "../lib/types";
-import { UmaPicker } from "./UmaFace";
+import { outfitOptionLabel, UmaPicker } from "./UmaFace";
 
 type Ready = {
   outfitId: string;
@@ -123,7 +123,7 @@ export function SparkPanel({
             <select value={outfit.id} onChange={(event) => onOutfit(event.target.value)} aria-label="Training outfit">
               {choices.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.region === "jp" ? `${item.outfit} · JP` : item.outfit}
+                  {outfitOptionLabel(item, character)}
                 </option>
               ))}
             </select>

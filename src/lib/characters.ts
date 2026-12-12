@@ -1,15 +1,20 @@
 import type { Progress, Uma } from "./types";
+import { releaseHasArrived, todayISO, type GlobalRelease } from "./release";
 
 /** One checklist row. Alternate outfits stay on the character, not as extra rows. */
 export type Character = {
   id: string;
   name: string;
   region: "global" | "jp";
+  /** Set for a Japan server character with a known Global date. Absent once they are filed as Global. */
+  globalRelease?: GlobalRelease;
   base: Uma;
   outfits: Uma[];
 };
 
-export function buildCharacters(umas: Uma[]): Character[] {
+export type ReleaseMap = Record<string, GlobalRelease>;
+
+export function buildCharacters(umas: Uma[], releases: ReleaseMap = {}): Character[] {
   const groups = new Map<string, Uma[]>();
   for (const uma of umas) {
     const list = groups.get(uma.characterId) ?? [];
@@ -21,7 +26,8 @@ export function buildCharacters(umas: Uma[]): Character[] {
     outfits.sort((a, b) => a.id.localeCompare(b.id));
     const base = outfits.find((outfit) => outfit.id.endsWith("01")) ?? outfits[0];
     const region = outfits.some((outfit) => outfit.region === "global") ? "global" : "jp";
-    characters.push({ id, name: base.name, region, base, outfits });
+    const scheduled = region === "jp" ? releases[id] : undefined;
+    characters.push({ id, name: base.name, region, globalRelease: scheduled, base, outfits });
   }
   characters.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
   return characters;
@@ -36,20 +42,25 @@ function aptitudeSignature(uma: Uma): string | null {
 }
 
 /** Outfits the planner may train as. Empty when every visible card shares the original grades. */
-export function trainingChoices(character: Character, showJapan: boolean): Uma[] {
-  const visible = character.outfits.filter((outfit) => outfit.aptitudes && (showJapan || outfit.region !== "jp"));
+export function trainingChoices(character: Character, showJapan: boolean, today = todayISO()): Uma[] {
+  const visible = character.outfits.filter((outfit) => outfit.aptitudes && outfitAvailable(outfit, character, showJapan, today));
   const signatures = new Set(visible.map((outfit) => aptitudeSignature(outfit)));
   if (signatures.size <= 1) return [];
   return visible;
 }
 
-export function resolveTrainingOutfit(character: Character, outfitId: string | undefined, showJapan: boolean): Uma {
-  const choices = trainingChoices(character, showJapan);
+export function resolveTrainingOutfit(character: Character, outfitId: string | undefined, showJapan: boolean, today = todayISO()): Uma {
+  const choices = trainingChoices(character, showJapan, today);
   if (choices.length > 0) {
     return choices.find((outfit) => outfit.id === outfitId) ?? choices.find((outfit) => outfit.id === character.base.id) ?? choices[0];
   }
-  const pool = character.outfits.filter((outfit) => outfit.aptitudes && (showJapan || outfit.region !== "jp"));
+  const pool = character.outfits.filter((outfit) => outfit.aptitudes && outfitAvailable(outfit, character, showJapan, today));
   return pool.find((outfit) => outfit.id === character.base.id) ?? pool[0] ?? character.base;
+}
+
+function outfitAvailable(outfit: Uma, character: Character, showJapan: boolean, today: string): boolean {
+  if (showJapan || outfit.region !== "jp") return true;
+  return character.region === "jp" && releaseHasArrived(character.globalRelease, today);
 }
 
 /** Union outfit-keyed checklists onto the character. Character keys are kept and merged. */

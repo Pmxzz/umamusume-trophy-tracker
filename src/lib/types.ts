@@ -63,7 +63,7 @@ export type SaveFile = {
   trainingOutfitId?: string;
   target?: TargetGrade;
   affinity?: number;
-  /** Absent or false keeps Japan-only characters hidden, including in older backups. */
+  /** Absent or false keeps Japan server characters hidden. The key stays showJapan so older backups still load. */
   showJapan?: boolean;
   /** 3–20, or "auto" to fit the trophies in the shelf viewport. Absent means 3. */
   shelfColumns?: number | "auto";

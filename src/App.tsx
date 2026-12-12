@@ -10,6 +10,7 @@ import type { Progress, RaceGrade, SaveFile, ShelfDensity, ShelfSort, TargetGrad
 import { applyGrade, downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
 import { applyTrophyData, parseTrophyData, type TrophyImportMode, type TrophyImportSummary } from "./lib/trophy-data";
 import { pct } from "./lib/format";
+import { playsOnGlobal, todayISO } from "./lib/release";
 
 type Tab = "tracker" | "shelf" | "planner" | "sparks" | "about";
 
@@ -42,9 +43,10 @@ export default function App() {
   const [trophyReport, setTrophyReport] = useState<{ summary: TrophyImportSummary; mode: TrophyImportMode } | null>(null);
   const [replaceTrophies, setReplaceTrophies] = useState(false);
   const [trophyDrop, setTrophyDrop] = useState(false);
+  const today = todayISO();
   const visibleCharacters = useMemo(
-    () => characters.filter((character) => showJapan || character.region !== "jp"),
-    [showJapan],
+    () => characters.filter((character) => showJapan || playsOnGlobal(character, today)),
+    [showJapan, today],
   );
   const selectedCharacter = visibleCharacters.find((character) => character.id === selectedId) ?? visibleCharacters[0];
   const trainingOutfit = selectedCharacter ? resolveTrainingOutfit(selectedCharacter, trainingOutfitId, showJapan) : undefined;
@@ -160,13 +162,13 @@ export default function App() {
           <strong>{pct(unlocked, visibleCharacters.length * trophies.length)}</strong>
           <span>
             {unlocked.toLocaleString()} / {(visibleCharacters.length * trophies.length).toLocaleString()} cells
-            {showJapan ? " · Global + Japan-only characters" : " · Global characters"}
+            {showJapan ? " · Global + Japan server characters" : " · Global characters"}
           </span>
         </div>
         <div className="top-actions">
           <label className={`jp-toggle ${showJapan ? "is-on" : ""}`}>
             <input type="checkbox" checked={showJapan} onChange={(event) => setShowJapan(event.target.checked)} />
-            Show Japan-only characters
+            Show Japan server characters
           </label>
           <button
             onClick={() =>

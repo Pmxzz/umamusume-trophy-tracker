@@ -124,8 +124,9 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
   border-radius: 4px;
   color: #e6c15a;
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
   vertical-align: 1px;
 }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; }

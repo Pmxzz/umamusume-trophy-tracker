@@ -7,7 +7,7 @@ import { calendarRank, pct, trophyMatches } from "../lib/format";
 import { fitSearchShelf, fitShelf, SHELF_DENSITY } from "../lib/shelf";
 import { TrophyArt } from "./TrophyGlyph";
 import { TrophySearch } from "./TrophySearch";
-import { UmaFace, UmaPicker } from "./UmaFace";
+import { JapanServerBadge, UmaFace, UmaPicker } from "./UmaFace";
 
 const GRADE_ORDER: RaceGrade[] = ["G1", "G2", "G3"];
 
@@ -171,7 +171,7 @@ export function Shelf({
       </div>
       <p className="summary-line">
         <UmaFace id={character.base.id} name={character.name} /> {character.name}
-        {character.region === "jp" && <span className="jp-badge">JP</span>} · {done}/{shown.length} on this shelf ·{" "}
+        <JapanServerBadge character={character} /> · {done}/{shown.length} on this shelf ·{" "}
         {pct(done, shown.length)} · {columns} per row · G1, then G2, then G3,{" "}
         {shelfSort === "ingame" ? "in the in-game trophy room order" : "in calendar order"}
       </p>

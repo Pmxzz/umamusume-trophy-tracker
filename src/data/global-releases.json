@@ -1,0 +1,327 @@
+{
+  "checked": "2026-12-12",
+  "sources": [
+    {
+      "name": "GameTora Foresight Timeline",
+      "url": "https://gametora.com/umamusume/foresight-timeline",
+      "note": "Each date is GameTora's predicted Global release for that character's earliest card (en/foresight/predicted_releases). status confirmed means GameTora set is_confirmed. Every other date is an estimate from the same table."
+    },
+    {
+      "name": "GameTora",
+      "url": "https://gametora.com/umamusume",
+      "note": "Character pages show the same release date, for example Daiichi Ruby on 2026-12-14."
+    },
+    {
+      "name": "Game8 December 2026 Release Schedule",
+      "url": "https://game8.co/games/Umamusume-Pretty-Derby/archives/641411",
+      "note": "Announced December 2026 banners. Used to check the two confirmed dates: Daiichi Ruby on 2026-12-14 and Symboli Kris S on 2026-12-20."
+    }
+  ],
+  "releases": {
+    "1085": {
+      "name": "Daiichi Ruby",
+      "date": "2026-12-14",
+      "status": "confirmed"
+    },
+    "1083": {
+      "name": "Symboli Kris S",
+      "date": "2026-12-20",
+      "status": "confirmed"
+    },
+    "1076": {
+      "name": "Sakura Laurel",
+      "date": "2027-01-05",
+      "status": "estimated"
+    },
+    "1105": {
+      "name": "Neo Universe",
+      "date": "2027-01-11",
+      "status": "estimated"
+    },
+    "1106": {
+      "name": "Hishi Miracle",
+      "date": "2027-01-25",
+      "status": "estimated"
+    },
+    "1084": {
+      "name": "Tanino Gimlet",
+      "date": "2027-01-31",
+      "status": "estimated"
+    },
+    "1055": {
+      "name": "Marvelous Sunday",
+      "date": "2027-02-21",
+      "status": "estimated"
+    },
+    "1104": {
+      "name": "Katsuragi Ace",
+      "date": "2027-03-07",
+      "status": "estimated"
+    },
+    "1070": {
+      "name": "Sirius Symboli",
+      "date": "2027-03-15",
+      "status": "estimated"
+    },
+    "1077": {
+      "name": "Narita Top Road",
+      "date": "2027-04-07",
+      "status": "estimated"
+    },
+    "1093": {
+      "name": "K.S.Miracle",
+      "date": "2027-04-25",
+      "status": "estimated"
+    },
+    "1086": {
+      "name": "Mejiro Ramonu",
+      "date": "2027-05-15",
+      "status": "estimated"
+    },
+    "1107": {
+      "name": "Tap Dance City",
+      "date": "2027-06-06",
+      "status": "estimated"
+    },
+    "1088": {
+      "name": "Satono Crown",
+      "date": "2027-06-20",
+      "status": "estimated"
+    },
+    "1089": {
+      "name": "Cheval Grand",
+      "date": "2027-06-26",
+      "status": "estimated"
+    },
+    "1091": {
+      "name": "Vivlos",
+      "date": "2027-07-16",
+      "status": "estimated"
+    },
+    "1054": {
+      "name": "Biko Pegasus",
+      "date": "2027-08-03",
+      "status": "estimated"
+    },
+    "1108": {
+      "name": "Duramente",
+      "date": "2027-08-10",
+      "status": "estimated"
+    },
+    "1063": {
+      "name": "Ikuno Dictus",
+      "date": "2027-08-10",
+      "status": "estimated"
+    },
+    "1080": {
+      "name": "Transcend",
+      "date": "2027-08-21",
+      "status": "estimated"
+    },
+    "1109": {
+      "name": "Rhein Kraft",
+      "date": "2027-08-27",
+      "status": "estimated"
+    },
+    "1102": {
+      "name": "Sounds of Earth",
+      "date": "2027-09-16",
+      "status": "estimated"
+    },
+    "1082": {
+      "name": "North Flight",
+      "date": "2027-10-07",
+      "status": "estimated"
+    },
+    "1094": {
+      "name": "Jungle Pocket",
+      "date": "2027-10-23",
+      "status": "estimated"
+    },
+    "1119": {
+      "name": "Dream Journey",
+      "date": "2027-11-01",
+      "status": "estimated"
+    },
+    "1120": {
+      "name": "Calstone Light O",
+      "date": "2027-11-16",
+      "status": "estimated"
+    },
+    "1116": {
+      "name": "Gentildonna",
+      "date": "2027-12-11",
+      "status": "estimated"
+    },
+    "1110": {
+      "name": "Cesario",
+      "date": "2027-12-22",
+      "status": "estimated"
+    },
+    "1121": {
+      "name": "Durandal",
+      "date": "2027-12-29",
+      "status": "estimated"
+    },
+    "1124": {
+      "name": "Bubble Gum Fellow",
+      "date": "2028-01-12",
+      "status": "estimated"
+    },
+    "1111": {
+      "name": "Air Messiah",
+      "date": "2028-02-07",
+      "status": "estimated"
+    },
+    "1117": {
+      "name": "Win Variation",
+      "date": "2028-02-22",
+      "status": "estimated"
+    },
+    "1079": {
+      "name": "Furioso",
+      "date": "2028-03-21",
+      "status": "estimated"
+    },
+    "1073": {
+      "name": "Tsurumaru Tsuyoshi",
+      "date": "2028-04-07",
+      "status": "estimated"
+    },
+    "1115": {
+      "name": "Orfevre",
+      "date": "2028-04-14",
+      "status": "estimated"
+    },
+    "1131": {
+      "name": "Gran Alegria",
+      "date": "2028-04-24",
+      "status": "estimated"
+    },
+    "1096": {
+      "name": "No Reason",
+      "date": "2028-04-30",
+      "status": "estimated"
+    },
+    "1127": {
+      "name": "Fenomeno",
+      "date": "2028-05-21",
+      "status": "estimated"
+    },
+    "1090": {
+      "name": "Verxina",
+      "date": "2028-06-05",
+      "status": "estimated"
+    },
+    "1132": {
+      "name": "Loves Only You",
+      "date": "2028-06-11",
+      "status": "estimated"
+    },
+    "1133": {
+      "name": "Chrono Genesis",
+      "date": "2028-06-26",
+      "status": "estimated"
+    },
+    "1113": {
+      "name": "Fusaichi Pandora",
+      "date": "2028-07-23",
+      "status": "estimated"
+    },
+    "1097": {
+      "name": "Still in Love",
+      "date": "2028-08-14",
+      "status": "estimated"
+    },
+    "1081": {
+      "name": "Espoir City",
+      "date": "2028-08-25",
+      "status": "estimated"
+    },
+    "1095": {
+      "name": "Believe",
+      "date": "2028-09-01",
+      "status": "estimated"
+    },
+    "1092": {
+      "name": "Dantsu Flame",
+      "date": "2028-09-20",
+      "status": "estimated"
+    },
+    "1114": {
+      "name": "Buena Vista",
+      "date": "2028-10-12",
+      "status": "estimated"
+    },
+    "1135": {
+      "name": "Stay Gold",
+      "date": "2028-11-03",
+      "status": "estimated"
+    },
+    "1137": {
+      "name": "Kiseki",
+      "date": "2028-11-22",
+      "status": "estimated"
+    },
+    "1103": {
+      "name": "Royce and Royce",
+      "date": "2028-12-10",
+      "status": "estimated"
+    },
+    "1129": {
+      "name": "Almond Eye",
+      "date": "2028-12-17",
+      "status": "estimated"
+    },
+    "1143": {
+      "name": "Victoire Pisa",
+      "date": "2029-01-01",
+      "status": "estimated"
+    },
+    "1130": {
+      "name": "Lucky Lilac",
+      "date": "2029-01-16",
+      "status": "estimated"
+    },
+    "1118": {
+      "name": "Admire Groove",
+      "date": "2029-01-23",
+      "status": "estimated"
+    },
+    "1112": {
+      "name": "Daring Heart",
+      "date": "2029-02-06",
+      "status": "estimated"
+    },
+    "1136": {
+      "name": "Red Desire",
+      "date": "2029-02-12",
+      "status": "estimated"
+    },
+    "1134": {
+      "name": "Curren Bouquetd'or",
+      "date": "2029-03-02",
+      "status": "estimated"
+    },
+    "1145": {
+      "name": "Rulership",
+      "date": "2029-03-26",
+      "status": "estimated"
+    },
+    "1141": {
+      "name": "Epiphaneia",
+      "date": "2029-04-18",
+      "status": "estimated"
+    },
+    "1149": {
+      "name": "Phalaenopsis",
+      "date": "2029-05-01",
+      "status": "estimated"
+    },
+    "1144": {
+      "name": "Rose Kingdom",
+      "date": "2029-05-05",
+      "status": "estimated"
+    }
+  }
+}

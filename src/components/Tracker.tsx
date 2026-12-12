@@ -8,7 +8,7 @@ import { calendarRank, courseLabel, directionLabel, pct, trophyMatches, whenLabe
 import { countUnlocked } from "../lib/storage";
 import { TrophyArt } from "./TrophyGlyph";
 import { TrophySearch } from "./TrophySearch";
-import { UmaFace } from "./UmaFace";
+import { JapanServerBadge, UmaFace } from "./UmaFace";
 
 type SortUma = "name" | "completion" | "remaining";
 type SortTrophy = "room" | "calendar" | "grade" | "ingame" | "name";
@@ -280,7 +280,7 @@ export function Tracker({
                     <span className="row-copy">
                       <span className="row-title">
                         {character.name}
-                        {character.region === "jp" && <span className="jp-badge">JP</span>}
+                        <JapanServerBadge character={character} />
                       </span>
                       <span className="row-sub">
                         {done}/{filteredTrophies.length} · {pct(done, filteredTrophies.length)}

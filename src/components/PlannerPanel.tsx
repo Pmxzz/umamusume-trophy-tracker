@@ -6,7 +6,7 @@ import { characterHaystack, trainingChoices } from "../lib/characters";
 import type { Progress, TargetGrade, Trophy, Uma } from "../lib/types";
 import { DISTANCE_LABEL, MONTHS, SURFACE_LABEL, YEAR_LABEL, halfLabel } from "../lib/format";
 import { chooseStyle, reportCareer } from "../lib/sparks";
-import { UmaPicker } from "./UmaFace";
+import { outfitOptionLabel, UmaPicker } from "./UmaFace";
 import { CareerCalendar } from "./CareerCalendar";
 
 type Solved = {
@@ -110,7 +110,7 @@ export function PlannerPanel({
             <select value={outfit.id} onChange={(event) => onOutfit(event.target.value)} aria-label="Training outfit">
               {choices.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.region === "jp" ? `${item.outfit} · JP` : item.outfit}
+                  {outfitOptionLabel(item, character)}
                 </option>
               ))}
             </select>

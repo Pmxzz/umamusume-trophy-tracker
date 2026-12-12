@@ -1,4 +1,6 @@
 import type { Character } from "../lib/characters";
+import type { Uma } from "../lib/types";
+import { japanServerPhrase, japanServerTitle, outfitServerPhrase, todayISO } from "../lib/release";
 import { umaIcons } from "../sprites";
 
 export function initials(name: string): string {
@@ -35,19 +37,20 @@ export function UmaPicker({
   selected: Character;
   onSelect: (id: string) => void;
 }) {
+  const today = todayISO();
   return (
     <label className="field grow">
       {label}
       <span className="uma-picker">
         <UmaFace id={selected.base.id} name={selected.name} />
-        {selected.region === "jp" && <span className="jp-badge">JP</span>}
+        <JapanServerBadge character={selected} today={today} />
         <select value={selected.id} onChange={(event) => onSelect(event.target.value)} aria-label={label}>
           {options.some((item) => item.id === selected.id) ? null : (
-            <option value={selected.id}>{optionLabel(selected)}</option>
+            <option value={selected.id}>{characterOptionLabel(selected, today)}</option>
           )}
           {options.map((item) => (
             <option key={item.id} value={item.id}>
-              {optionLabel(item)}
+              {characterOptionLabel(item, today)}
             </option>
           ))}
         </select>
@@ -56,8 +59,24 @@ export function UmaPicker({
   );
 }
 
-function optionLabel(character: Character): string {
-  return character.region === "jp" ? `${character.name} · JP` : character.name;
+export function JapanServerBadge({ character, today = todayISO() }: { character: Character; today?: string }) {
+  const phrase = japanServerPhrase(character, today);
+  if (!phrase) return null;
+  return (
+    <span className="jp-badge" title={japanServerTitle(character)}>
+      {phrase}
+    </span>
+  );
+}
+
+export function characterOptionLabel(character: Character, today = todayISO()): string {
+  const phrase = japanServerPhrase(character, today);
+  return phrase ? `${character.name} · ${phrase}` : character.name;
+}
+
+export function outfitOptionLabel(outfit: Uma, character: Character, today = todayISO()): string {
+  const phrase = outfitServerPhrase(outfit, character, today);
+  return phrase ? `${outfit.outfit} · ${phrase}` : outfit.outfit;
 }
 
 function fallbackColor(id: string): string {
