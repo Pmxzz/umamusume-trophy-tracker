@@ -34,9 +34,9 @@ export function About() {
       <h3>Japan server characters</h3>
       <p>
         They are hidden until Show Japan server characters is on. The percentage in the header follows what is shown. A
-        hidden checklist is kept. Japan server rows are marked Japan server. When a Global date is filled in, that
-        character joins the Global list on that day in this browser, with no new download. Until then the badge shows
-        the date. "Global est." is an estimate. A date without "est." has been announced.
+        hidden checklist is kept. On the shelf, tracker, and planner those rows are marked JP. When a Global date is filled in, that
+        character joins the Global list on that day in this browser, with no new download. Until then the badge reads
+        "JP, Global est. 2027-01-15" for an estimate, or "JP, Global 2026-12-14" when the date has been announced.
       </p>
 
       <h2>How trophies work</h2>

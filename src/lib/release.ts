@@ -27,22 +27,22 @@ export function playsOnGlobal(character: ReleaseCarrier, today: string): boolean
   return character.region === "global" || releaseHasArrived(character.globalRelease, today);
 }
 
-/** Badge and menu text. Null once the character counts as Global. */
+/** Short label on Shelf, Tracker, Planner, and Sparks. Null once the character counts as Global. */
 export function japanServerPhrase(character: ReleaseCarrier, today: string): string | null {
   if (character.region !== "jp" || releaseHasArrived(character.globalRelease, today)) return null;
   const release = character.globalRelease;
-  if (!release) return "Japan server";
-  if (release.status === "estimated") return `Japan server, Global est. ${release.date}`;
-  return `Japan server, Global ${release.date}`;
+  if (!release) return "JP";
+  if (release.status === "estimated") return `JP, Global est. ${release.date}`;
+  return `JP, Global ${release.date}`;
 }
 
 export function japanServerTitle(character: ReleaseCarrier): string {
   const release = character.globalRelease;
-  if (!release) return "Japan server. No Global date yet.";
+  if (!release) return "Japan server character. No Global date yet.";
   if (release.status === "estimated") {
-    return `Estimated Global release ${release.date}. Not an official announcement.`;
+    return `Japan server. Estimated Global release ${release.date}. Not an official announcement.`;
   }
-  return `Announced Global release ${release.date}.`;
+  return `Japan server. Announced Global release ${release.date}.`;
 }
 
 /** Label for one outfit. A Japan server character shares its date. A Global character's Japan server outfit does not. */
@@ -53,5 +53,5 @@ export function outfitServerPhrase(
 ): string | null {
   if (outfit.region !== "jp") return null;
   if (character.region === "jp") return japanServerPhrase(character, today);
-  return "Japan server";
+  return "JP";
 }

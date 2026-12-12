@@ -49,9 +49,9 @@ describe("global release dates", () => {
   });
 
   it("uses announced and estimated wording, then treats the character as Global on the date", () => {
-    expect(japanServerPhrase(ruby, "2026-12-13")).toBe("Japan server, Global 2026-12-14");
-    expect(japanServerPhrase(kris, "2026-12-19")).toBe("Japan server, Global 2026-12-20");
-    expect(japanServerPhrase(laurel, "2026-12-12")).toBe("Japan server, Global est. 2027-01-05");
+    expect(japanServerPhrase(ruby, "2026-12-13")).toBe("JP, Global 2026-12-14");
+    expect(japanServerPhrase(kris, "2026-12-19")).toBe("JP, Global 2026-12-20");
+    expect(japanServerPhrase(laurel, "2026-12-12")).toBe("JP, Global est. 2027-01-05");
     expect(playsOnGlobal(ruby, "2026-12-13")).toBe(false);
     expect(playsOnGlobal(ruby, "2026-12-14")).toBe(true);
     expect(japanServerPhrase(ruby, "2026-12-14")).toBeNull();
@@ -75,7 +75,7 @@ describe("global release dates", () => {
     };
     expect(trainingChoices(character, false, "2027-01-14")).toEqual([]);
     expect(trainingChoices(character, false, "2027-01-15").map((item) => item.id)).toEqual(["01", "02"]);
-    expect(japanServerPhrase(character, "2027-01-14")).toBe("Japan server, Global est. 2027-01-15");
-    expect(outfitServerPhrase({ region: "jp" }, { region: "global" }, "2026-12-12")).toBe("Japan server");
+    expect(japanServerPhrase(character, "2027-01-14")).toBe("JP, Global est. 2027-01-15");
+    expect(outfitServerPhrase({ region: "jp" }, { region: "global" }, "2026-12-12")).toBe("JP");
   });
 });
