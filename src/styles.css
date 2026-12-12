@@ -45,6 +45,14 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
 .primary:disabled { opacity: 0.6; cursor: progress; }
 .file { position: relative; overflow: hidden; }
 .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file.is-drop { outline: 2px solid var(--gold); }
+.replace-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
 .tabs button.is-on, .chip.is-on { background: var(--text); color: #241418; border-color: var(--text); }
 .notice, .error, .callout, .proof, .assumptions, .detail-strip, .career-card, .stat-row article {
   background: var(--bg-2);
@@ -52,6 +60,9 @@ h1 { margin: 2px 0 0; font-family: var(--serif); font-weight: 600; font-size: 40
   border-radius: 16px;
 }
 .notice, .error { margin: 0; padding: 10px 14px; display: flex; justify-content: space-between; gap: 12px; }
+.import-result { align-items: flex-start; }
+.import-result p { margin: 0 0 6px; }
+.import-result .unmatched { color: var(--muted); max-height: 7.5rem; overflow: auto; }
 .error { color: var(--danger); }
 .tab-frame { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .tab-frame[hidden] { display: none !important; }

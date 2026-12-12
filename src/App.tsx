@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { characters, trophies } from "./data";
 import { resolveTrainingOutfit } from "./lib/characters";
 import { Tracker } from "./components/Tracker";
@@ -8,6 +8,7 @@ import { SparkPanel } from "./components/SparkPanel";
 import { About } from "./components/About";
 import type { Progress, RaceGrade, SaveFile, ShelfDensity, ShelfSort, TargetGrade } from "./lib/types";
 import { applyGrade, downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
+import { applyTrophyData, parseTrophyData, type TrophyImportMode, type TrophyImportSummary } from "./lib/trophy-data";
 import { pct } from "./lib/format";
 
 type Tab = "tracker" | "shelf" | "planner" | "sparks" | "about";
@@ -35,7 +36,12 @@ export default function App() {
   const [shelfDensity, setShelfDensity] = useState<ShelfDensity>(initial.shelfDensity ?? "room");
   const [shelfSort, setShelfSort] = useState<ShelfSort>(initial.shelfSort ?? "calendar");
   const [hideWon, setHideWon] = useState(initial.hideWon === true);
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
   const [notice, setNotice] = useState("");
+  const [trophyReport, setTrophyReport] = useState<{ summary: TrophyImportSummary; mode: TrophyImportMode } | null>(null);
+  const [replaceTrophies, setReplaceTrophies] = useState(false);
+  const [trophyDrop, setTrophyDrop] = useState(false);
   const visibleCharacters = useMemo(
     () => characters.filter((character) => showJapan || character.region !== "jp"),
     [showJapan],
@@ -106,6 +112,7 @@ export default function App() {
         if (save.shelfDensity) setShelfDensity(save.shelfDensity);
         if (save.shelfSort) setShelfSort(save.shelfSort);
         setHideWon(save.hideWon === true);
+        setTrophyReport(null);
         setNotice("Backup imported. It replaced the checklists in this browser.");
       } catch (reason) {
         setNotice(reason instanceof Error ? reason.message : "Could not read that file.");
@@ -113,8 +120,37 @@ export default function App() {
     });
   }
 
+  function onTrophyData(file: File) {
+    const mode: TrophyImportMode = replaceTrophies ? "replace" : "merge";
+    if (mode === "replace" && !confirm("Replace every checklist with this file? Wins that are not in it will be cleared.")) return;
+    file.text().then((text) => {
+      try {
+        const entries = parseTrophyData(text);
+        const knownTrophies = new Set(trophies.map((trophy) => trophy.id));
+        const knownCharacters = new Set(characters.map((character) => character.id));
+        const result = applyTrophyData(progressRef.current, entries, mode, knownTrophies, knownCharacters);
+        setProgress(result.progress);
+        setTrophyReport({ summary: result.summary, mode });
+        setNotice("");
+      } catch (reason) {
+        setTrophyReport(null);
+        setNotice(reason instanceof Error ? reason.message : "Could not read that file.");
+      }
+    }, () => {
+      setNotice("Could not read that file.");
+    });
+  }
+
   return (
-    <div className="app">
+    <div
+      className="app"
+      onDragOver={(event) => {
+        if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+      }}
+      onDrop={(event) => {
+        if (event.dataTransfer.types.includes("Files")) event.preventDefault();
+      }}
+    >
       <header className="top">
         <div className="brand">
           <p className="eyebrow">Umamusume Pretty Derby · Global</p>
@@ -155,13 +191,48 @@ export default function App() {
             Import
             <input
               type="file"
-              accept="application/json"
+              accept="application/json,.json"
               onChange={(event) => {
                 const file = event.target.files?.[0];
                 if (file) onImport(file);
                 event.target.value = "";
               }}
             />
+          </label>
+          <label
+            className={`file ${trophyDrop ? "is-drop" : ""}`}
+            onDragOver={(event) => {
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "copy";
+              setTrophyDrop(true);
+            }}
+            onDragLeave={(event) => {
+              if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+              setTrophyDrop(false);
+            }}
+            onDrop={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setTrophyDrop(false);
+              const file = event.dataTransfer.files?.[0];
+              if (file) onTrophyData(file);
+            }}
+          >
+            Import trophy_data.json
+            <input
+              type="file"
+              accept="application/json,.json"
+              aria-label="Import trophy_data.json"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (file) onTrophyData(file);
+                event.target.value = "";
+              }}
+            />
+          </label>
+          <label className="replace-toggle" title="Replace existing checklists with the file. Leave this off to merge.">
+            <input type="checkbox" checked={replaceTrophies} onChange={(event) => setReplaceTrophies(event.target.checked)} />
+            Replace checklists
           </label>
           <button
             onClick={() => {
@@ -184,6 +255,30 @@ export default function App() {
           {notice}
           <button onClick={() => setNotice("")}>Dismiss</button>
         </p>
+      )}
+      {trophyReport && (
+        <div className="notice import-result">
+          <div>
+            {trophyReport.mode === "replace" && <p>Existing checklists were replaced. Wins that were not in the file were cleared.</p>}
+            <p>
+              Marked {trophyReport.summary.marked.toLocaleString()} {trophyReport.summary.marked === 1 ? "cell" : "cells"} as won.{" "}
+              {trophyReport.summary.already.toLocaleString()} {trophyReport.summary.already === 1 ? "was" : "were"} already won.{" "}
+              {trophyReport.summary.matchedTrophies.toLocaleString()}{" "}
+              {trophyReport.summary.matchedTrophies === 1 ? "trophy matches" : "trophies match"} this tracker.
+            </p>
+            {trophyReport.summary.unmatchedTrophyIds.length > 0 ? (
+              <p className="unmatched">
+                Could not match {trophyReport.summary.unmatchedTrophyIds.length} trophy_ids: {trophyReport.summary.unmatchedTrophyIds.join(", ")}
+              </p>
+            ) : (
+              <p>Every trophy_id in the file is in this tracker.</p>
+            )}
+            {trophyReport.summary.unknownCharacterIds.length > 0 && (
+              <p>Skipped characters this tracker does not list: {trophyReport.summary.unknownCharacterIds.join(", ")}</p>
+            )}
+          </div>
+          <button onClick={() => setTrophyReport(null)}>Dismiss</button>
+        </div>
       )}
       {tab === "tracker" && (
         <Tracker characters={visibleCharacters} trophies={trophies} progress={progress} selectedId={selectedId} onSelect={setSelectedId} onToggle={toggle} />

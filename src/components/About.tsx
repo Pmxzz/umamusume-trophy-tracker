@@ -25,6 +25,12 @@ export function About() {
         Checklists stay in this browser. Export writes a JSON backup. Import replaces the checklists in this browser
         with that file. Clear removes every checklist after you confirm.
       </p>
+      <p>
+        Import trophy_data.json reads the file exported by umadump. Each graded-race win is marked for the character
+        who earned it, and trophies you checked by hand stay checked. Races this tracker does not list are skipped,
+        and their trophy_ids are shown after the import. Turn on Replace checklists first if the file should become
+        the whole checklist. You can drop the file on that button.
+      </p>
       <h3>Japan-only characters</h3>
       <p>
         They are hidden until Show Japan-only characters is on. The percentage in the header follows what is shown. A
