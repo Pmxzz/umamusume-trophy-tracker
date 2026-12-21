@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import type { Character } from "../lib/characters";
 import { characterHaystack } from "../lib/characters";
@@ -9,6 +9,7 @@ import { countUnlocked } from "../lib/storage";
 import { TrophyArt } from "./TrophyGlyph";
 import { TrophySearch } from "./TrophySearch";
 import { JapanServerBadge, UmaFace } from "./UmaFace";
+import { Fold } from "./Fold";
 
 type SortUma = "name" | "completion" | "remaining";
 type SortTrophy = "room" | "calendar" | "grade" | "ingame" | "name";
@@ -17,6 +18,21 @@ const GRADES: RaceGrade[] = ["G1", "G2", "G3"];
 const SURFACES: Surface[] = ["turf", "dirt"];
 const DISTANCES: Distance[] = ["sprint", "mile", "medium", "long"];
 const YEARS: Year[] = ["junior", "classic", "senior"];
+
+function useTrackerMetrics() {
+  const read = () => {
+    const compact = typeof window !== "undefined" && window.innerWidth <= 700;
+    return { compact, nameWidth: compact ? 132 : 292, headHeight: compact ? 112 : 156, colWidth: compact ? 44 : 52 };
+  };
+  const [metrics, setMetrics] = useState(read);
+  useEffect(() => {
+    const update = () => setMetrics(read());
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return metrics;
+}
 
 export function Tracker({
   characters,
@@ -34,6 +50,7 @@ export function Tracker({
   onToggle: (characterId: string, trophyId: string) => void;
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { nameWidth, headHeight, colWidth } = useTrackerMetrics();
   const [query, setQuery] = useState("");
   const [trophyQuery, setTrophyQuery] = useState("");
   const [grades, setGrades] = useState<Set<RaceGrade>>(new Set());
@@ -109,9 +126,12 @@ export function Tracker({
     horizontal: true,
     count: filteredTrophies.length,
     getScrollElement: () => scrollRef.current,
-    estimateSize: () => 52,
+    estimateSize: () => colWidth,
     overscan: 8,
   });
+  useEffect(() => {
+    colVirtualizer.measure();
+  }, [colWidth, colVirtualizer]);
 
   const visibleTrophyId = filteredTrophies.some((trophy) => trophy.id === selectedTrophy)
     ? selectedTrophy
@@ -132,6 +152,7 @@ export function Tracker({
 
   return (
     <section className="panel">
+      <Fold className="filter-fold" summary="Tracker filters">
       <div className="toolbar">
         <input
           className="search"
@@ -217,6 +238,7 @@ export function Tracker({
           Hide complete rows
         </label>
       </div>
+      </Fold>
 
       <p className="summary-line">
         Showing {filteredUmas.length} trainees × {filteredTrophies.length} trophies · {visibleDone.toLocaleString()} unlocked ·{" "}
@@ -239,12 +261,19 @@ export function Tracker({
         </div>
       )}
 
-      <div className="grid-scroll" ref={scrollRef}>
+      <div
+        className="grid-scroll"
+        ref={scrollRef}
+        style={{
+          ["--tracker-name" as string]: `${nameWidth}px`,
+          ["--tracker-head" as string]: `${headHeight}px`,
+        }}
+      >
         <div
           className="grid-canvas"
           style={{
-            width: 292 + colVirtualizer.getTotalSize(),
-            height: 156 + rowVirtualizer.getTotalSize(),
+            width: nameWidth + colVirtualizer.getTotalSize(),
+            height: headHeight + rowVirtualizer.getTotalSize(),
           }}
         >
           <div className="grid-head">

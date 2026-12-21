@@ -6,6 +6,7 @@ import { Shelf } from "./components/Shelf";
 import { PlannerPanel } from "./components/PlannerPanel";
 import { SparkPanel } from "./components/SparkPanel";
 import { About } from "./components/About";
+import { Fold } from "./components/Fold";
 import type { Progress, RaceGrade, SaveFile, ShelfDensity, ShelfSort, TargetGrade } from "./lib/types";
 import { applyGrade, downloadSave, loadSave, parseSave, writeSave } from "./lib/storage";
 import { applyTrophyData, parseTrophyData, type TrophyImportMode, type TrophyImportSummary } from "./lib/trophy-data";
@@ -170,6 +171,7 @@ export default function App() {
             <input type="checkbox" checked={showJapan} onChange={(event) => setShowJapan(event.target.checked)} />
             Show Japan server characters
           </label>
+          <Fold className="save-fold" summary="Save and import">
           <button
             onClick={() =>
               downloadSave({
@@ -243,6 +245,7 @@ export default function App() {
           >
             Clear
           </button>
+          </Fold>
         </div>
       </header>
       <nav className="tabs">

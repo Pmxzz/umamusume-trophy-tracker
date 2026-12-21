@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { trophies, umas } from "../src/data";
-import { assertFeasible, pigeonhole, remainingTrophies, solveCover, solveForUma } from "../src/lib/planner";
+import { assertFeasible, greedyCover, pigeonhole, remainingTrophies, solveCover, solveForUma } from "../src/lib/planner";
 import { chooseStyle, reportCareer } from "../src/lib/sparks";
 
 describe("minimum careers", () => {
@@ -15,6 +15,7 @@ describe("minimum careers", () => {
     expect(hole.half).toBe("late");
 
     const cover = await solveCover(trophies);
+    expect(cover.engine).toBe("highs");
     expect(cover.plan.status).toBe("Optimal");
     expect(cover.plan.runCount).toBe(6);
     assertFeasible(trophies, cover.plan);
@@ -58,7 +59,14 @@ describe("minimum careers", () => {
     const hole = pigeonhole(remaining);
     expect(hole.bound).toBe(5);
     const cover = await solveCover(remaining);
+    expect(cover.engine).toBe("highs");
     expect(cover.plan.runCount).toBe(5);
     assertFeasible(remaining, cover.plan);
+  });
+
+  it("packs a feasible fallback schedule without the WASM solver", () => {
+    const plan = greedyCover(trophies, 6);
+    expect(plan.runCount).toBeGreaterThanOrEqual(6);
+    assertFeasible(trophies, plan);
   });
 });
