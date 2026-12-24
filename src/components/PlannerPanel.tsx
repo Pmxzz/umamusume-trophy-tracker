@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import type { Plan } from "../lib/planner";
+import type { Plan, SolveEngine } from "../lib/planner";
 import { assertFeasible, pigeonhole, remainingTrophies, solveCover, solveForUma } from "../lib/planner";
 import type { Character } from "../lib/characters";
 import { characterHaystack, trainingChoices } from "../lib/characters";
@@ -17,6 +17,7 @@ type Solved = {
   minimumRuns: number;
   blind: Plan;
   optimized: Plan;
+  engine: SolveEngine;
 };
 
 export function PlannerPanel({
@@ -89,6 +90,7 @@ export function PlannerPanel({
         minimumRuns: cover.plan.runCount,
         blind: cover.plan,
         optimized,
+        engine: cover.engine,
       });
       setStatus("done");
     } catch (reason) {
@@ -159,12 +161,12 @@ export function PlannerPanel({
             <article>
               <span>Minimum for the races still locked</span>
               <strong>{described.minimumRuns}</strong>
-              <em>careers, proved optimal</em>
+              <em>{solved?.engine === "greedy" ? "careers, feasible schedule" : "careers, proved optimal"}</em>
             </article>
             <article>
               <span>This trainee, same minimum</span>
               <strong>{described.optimizedRunCount}</strong>
-              <em>careers, sparks grouped second</em>
+              <em>{solved?.engine === "greedy" ? "careers on the same schedule" : "careers, sparks grouped second"}</em>
             </article>
             <article>
               <span>Inspiration grades left</span>
@@ -177,8 +179,9 @@ export function PlannerPanel({
           </div>
           <p className="proof">{described.proof}</p>
           <p className="summary-line">
-            Method: mixed-integer program solved with HiGHS. Career count is fixed at the lower bound, so a feasible
-            schedule is optimal. A second model groups sparks. Running style: {described.style.label} ({described.style.current} → {target}).
+            {solved?.engine === "greedy"
+              ? `Method: feasible schedule packed without the WebAssembly solver. Career count is ${described.minimumRuns === hole.bound ? "at the lower bound" : "above the lower bound"}. Running style: ${described.style.label} (${described.style.current} → ${target}).`
+              : `Method: mixed-integer program solved with HiGHS. Career count is fixed at the lower bound, so a feasible schedule is optimal. A second model groups sparks. Running style: ${described.style.label} (${described.style.current} → ${target}).`}
           </p>
           <div className="chips" role="group" aria-label="Plan layout">
             <button className={`chip ${view === "calendar" ? "is-on" : ""}`} aria-pressed={view === "calendar"} onClick={() => setView("calendar")}>

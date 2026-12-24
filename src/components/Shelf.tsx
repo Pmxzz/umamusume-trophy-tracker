@@ -8,6 +8,7 @@ import { fitSearchShelf, fitShelf, SHELF_DENSITY } from "../lib/shelf";
 import { TrophyArt } from "./TrophyGlyph";
 import { TrophySearch } from "./TrophySearch";
 import { JapanServerBadge, UmaFace, UmaPicker } from "./UmaFace";
+import { Fold } from "./Fold";
 
 const GRADE_ORDER: RaceGrade[] = ["G1", "G2", "G3"];
 
@@ -98,6 +99,10 @@ export function Shelf({
 
   return (
     <section className="panel shelf-panel">
+      <div className="mobile-picker">
+        <UmaPicker label="Trophy shelf" options={matches} selected={character} onSelect={onSelect} />
+      </div>
+      <Fold className="filter-fold" summary="Shelf filters and layout">
       <div className="toolbar">
         <input className="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find a trainee" aria-label="Find a trainee" />
         <TrophySearch value={trophyQuery} onChange={setTrophyQuery} matched={shown.length} total={scoped.length} />
@@ -169,6 +174,7 @@ export function Shelf({
           </select>
         </label>
       </div>
+      </Fold>
       <p className="summary-line">
         <UmaFace id={character.base.id} name={character.name} /> {character.name}
         <JapanServerBadge character={character} /> · {done}/{shown.length} on this shelf ·{" "}
